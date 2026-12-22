@@ -1,5 +1,5 @@
 {
-  "_readme": "One entry per barrel photo. crop = [left, right] as fractions of image width (full height is used). rotate = degrees anticlockwise so the NOSE POINTS LEFT. nose / rear = pixel columns, after rotation, where the barrel starts and ends (excludes point and stem). Optional, for small or pale photos: enlarge = whole-number upscale applied after rotation (nose / rear are then in enlarged pixels), threshold = edge sensitivity (default 22, lower for pale barrels), levels = [black, white] tone stretch.",
+  "_readme": "One entry per barrel photo. crop = [left, right] as fractions of image width (full height is used). rotate = degrees anticlockwise so the NOSE POINTS LEFT. nose / rear = pixel columns, after rotation, where the barrel starts and ends (excludes point and stem). Optional, for small or pale photos: enlarge = whole-number upscale applied after rotation (nose / rear are then in enlarged pixels), threshold = edge sensitivity (default 22, lower for pale barrels), levels = [black, white] tone stretch. width = shrink the finished cut-out to this many pixels long.",
   "bolide-01":        {"src": "B1",    "crop": [0.79, 0.94],  "rotate": -90, "nose": 170, "rear": 1167},
   "bolide-02":        {"src": "B2",    "crop": [0.79, 0.94],  "rotate": -90, "nose": 218, "rear": 1120},
   "bolide-03":        {"src": "B3",    "crop": [0.79, 0.94],  "rotate": -90, "nose": 217, "rear": 1119},
@@ -14,5 +14,5 @@
   "humphries-tx1-sp": {"src": "tx0",   "crop": [0.80, 1.0],   "rotate": -90, "nose": 190, "rear": 1693},
   "zen-tanto":        {"src": "tan0",  "crop": [0.78, 0.98],  "rotate": -90, "nose": 66,  "rear": 1120},
   "kestrel":          {"src": "kesa0", "crop": [0.555, 0.755],"rotate": -90, "nose": 0,   "rear": 1600},
-  "goodwin-gen1": {"src": "goodwin", "crop": [0.4, 0.57], "rotate": 90, "enlarge": 3, "threshold": 9, "levels": [95, 250], "nose": 868, "rear": 2218}
+  "goodwin-gen1": {"src": "goodwin2", "crop": [0.2, 0.72], "rotate": 90, "threshold": 14, "nose": 1561, "rear": 4055, "width": 1600}
 }

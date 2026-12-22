@@ -46,5 +46,5 @@ Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns
 ## Known limits
 
 - Outlines are traced from product photos. The ends are exact, but widths in between are estimates. See `docs/DATA.md`.
-- Goodwin Gen1 is a custom dart with no published specs. Size and weight came from its owner. Tungsten, balance and point system are still unknown, so they are `null`. Its photo is small (about 450 px along the barrel), so it looks softer than the others when zoomed in.
+- Goodwin Gen1 is a custom dart with no published specs. Size and weight came from its owner. Tungsten, balance and point system are still unknown, so they are `null`.
 - Grip descriptions (`gripZones`) were written by looking at the photos, not taken from the makers.

@@ -61,6 +61,12 @@
       "image": "assets/barrels/goodwin-gen1.webp",
       "photos": [
         {
+          "src": "assets/photos/goodwin-gen1-2.webp",
+          "w": 1800,
+          "h": 258,
+          "credit": "Cuesoul"
+        },
+        {
           "src": "assets/photos/goodwin-gen1-1.webp",
           "w": 521,
           "h": 750,

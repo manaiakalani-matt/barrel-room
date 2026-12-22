@@ -71,6 +71,8 @@ def main():
     profiles = json.loads(pfile.read_text()) if pfile.exists() else {}
     for i in ids:
         img, prof, ratio = cut(config[i], folder)
+        if config[i].get("width"):  # large original: no need to ship more pixels than a phone shows
+            img = img.resize((config[i]["width"], round(img.height * config[i]["width"] / img.width)), Image.LANCZOS)
         img.save(ROOT / f"assets/barrels/{i}.webp", quality=90, method=6)
         profiles[i] = {"photoRatio": round(ratio, 3), "r": prof}
         print(f"{i:24s} {img.size}  length/diameter in photo = {ratio:.2f}")
