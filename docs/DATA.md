@@ -15,6 +15,7 @@
 | `point.system` | `Fixed`, `Swiss Point` or `Switch Point` |
 | `colour` | `field` background, `ink` text (contrast 4.5 or better, tested), `accent` |
 | `notes` | Where sources disagree and which was used |
+| `custom` | `true` for one-off darts. `balance` and a source's `url` may then be `null` |
 | `sources` | `{ name, url, covers }` |
 
 ## Outlines

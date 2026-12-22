@@ -20,12 +20,12 @@ for (const d of darts) {
     assert.match(d.colour.field, /^#[0-9a-f]{6}$/i);
     assert.match(d.colour.ink, /^#[0-9a-f]{6}$/i);
     assert.ok(contrast(d.colour.field, d.colour.ink) >= 4.5, 'text must be readable on the colour');
-    d.sources.forEach((s) => assert.match(s.url, /^https:\/\//));
-    if (d.custom) return;
+    d.sources.forEach((s) => (d.custom && s.url === null ? assert.ok(s.name) : assert.match(s.url, /^https:\/\//)));
     assert.ok(d.length > 30 && d.length < 65, 'length in mm');
     assert.ok(d.diameter > 5 && d.diameter < 10, 'diameter in mm');
     assert.ok(SHAPES.includes(d.shape), `shape must be one of ${SHAPES}`);
-    assert.ok(['Front', 'Centre', 'Rear'].includes(d.balance));
+    // A custom dart has no published balance, so it may be unknown.
+    assert.ok(['Front', 'Centre', 'Rear', ...(d.custom ? [null] : [])].includes(d.balance));
     assert.ok(d.sources.length, 'needs a source');
     const own = d.variants.find((v) => v.weight === d.weight);
     assert.deepEqual([own.length, own.diameter], [d.length, d.diameter], 'headline size must match its own weight in variants');
@@ -38,7 +38,7 @@ for (const d of darts) {
     assert.ok(Math.max(...r) <= 1.001 && Math.max(...r) > 0.98 && Math.min(...r) > 0.2);
   });
 
-  if (!d.custom) test(`${d.name}: outline, size and tungsten agree with the weight`, () => {
+  if (d.tungsten) test(`${d.name}: outline, size and tungsten agree with the weight`, () => {
     // Solid barrel at roughly the alloy's density. Real ones are drilled, so they weigh a bit less than this.
     const density = { 80: 0.0150, 90: 0.0171, 95: 0.0180 }[d.tungsten];
     const solid = volume({ ...d, profile: profiles[d.id].r }) * density;

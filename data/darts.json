@@ -16,18 +16,68 @@
       "player": null,
       "custom": true,
       "weight": 23,
+      "length": 48,
+      "diameter": 7,
+      "tungsten": null,
+      "shape": "Tapered",
+      "balance": null,
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Square-cut rings",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Fine steps climbing a rounded nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Square rings split by deep grooves"
+        },
+        {
+          "at": "Rear",
+          "what": "Shallower square bands, narrowing gently to the engraved name"
+        }
+      ],
+      "finish": "Natural, silver",
+      "finishGroup": "Silver",
       "sku": null,
-      "variants": [],
-      "summary": "Your own custom barrel. There is no published spec sheet, so add its length, diameter and shape and it will join the comparisons.",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 7,
+          "sku": null
+        }
+      ],
+      "summary": "Your own custom barrel. It is the same length, width and weight as the Bolide 02, with a rounder nose and square-cut rings.",
       "colour": {
         "field": "#2357c5",
         "ink": "#ffffff",
         "accent": "#b9d0ff"
       },
-      "notes": [
-        "Custom dart: specs have to come from the owner."
+      "image": "assets/barrels/goodwin-gen1.webp",
+      "photos": [
+        {
+          "src": "assets/photos/goodwin-gen1-1.webp",
+          "w": 521,
+          "h": 750,
+          "credit": "Cuesoul"
+        }
       ],
-      "sources": []
+      "notes": [
+        "Custom dart, so there is no public spec sheet. The size and weight are from the order details.",
+        "Tungsten, balance and point system are not confirmed yet. Shape and grip are described from the photo."
+      ],
+      "sources": [
+        {
+          "name": "Cuesoul order details",
+          "url": null,
+          "covers": "48 x 7 mm, 23g"
+        }
+      ]
     },
     {
       "id": "humphries-tx1-sp",

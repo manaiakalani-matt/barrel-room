@@ -32,11 +32,13 @@ def cut(cfg, folder):
     w, h = im.size
     im = im.crop((int(cfg["crop"][0] * w), 0, int(cfg["crop"][1] * w), h))
     im = im.rotate(cfg["rotate"], expand=True)
+    if cfg.get("enlarge"):  # small photo: enlarge first so the edge is traced smoothly
+        im = im.resize((im.width * cfg["enlarge"], im.height * cfg["enlarge"]), Image.LANCZOS)
     im = im.crop((cfg["nose"], 0, cfg["rear"], im.size[1]))
     px = np.asarray(im).astype(float)
     bg = np.median(np.concatenate([px[:3], px[-3:]]).reshape(-1, 3), axis=0)
     diff = np.abs(px - bg).max(axis=2)
-    mask = diff > THRESHOLD
+    mask = diff > cfg.get("threshold", THRESHOLD)
     H, W = mask.shape
     top = np.where(mask.any(0), mask.argmax(0), H // 2).astype(float)
     bot = np.where(mask.any(0), H - 1 - mask[::-1].argmax(0), H // 2).astype(float)
@@ -44,6 +46,9 @@ def cut(cfg, folder):
     rows = np.arange(H)[:, None]
     # half a pixel in from the detected edge, so no light background fringe survives
     alpha = np.clip(np.minimum(rows - top[None, :] + 0.5, bot[None, :] - rows + 0.5), 0, 1)
+    if "levels" in cfg:  # overexposed photo: stretch the tones so the metal has some depth
+        lo, hi = cfg["levels"]
+        px = np.clip((px - lo) / (hi - lo), 0, 1) * 255
     rgba = np.dstack([px, alpha * 255]).astype(np.uint8)
     r = (bot - top + 1) / 2
     centre = np.median((top + bot) / 2)
