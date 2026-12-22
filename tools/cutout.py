@@ -49,7 +49,10 @@ def cut(cfg, folder):
     centre = np.median((top + bot) / 2)
     rmax = np.percentile(r, 99.5)
     y0, y1 = int(round(centre - rmax)), int(round(centre + rmax)) + 1
-    out = Image.fromarray(rgba, "RGBA").crop((0, max(0, y0), W, min(H, y1)))
+    # Trim to the rows you can actually see. Any empty row left in would be stretched along with
+    # the barrel and draw it thinner than its published diameter.
+    seen = np.where((alpha[max(0, y0):min(H, y1)] > 0.5).any(1))[0] + max(0, y0)
+    out = Image.fromarray(rgba, "RGBA").crop((0, int(seen[0]), W, int(seen[-1]) + 1))
     idx = np.linspace(0, W - 1, SAMPLES)
     prof = np.interp(idx, np.arange(W), r) / rmax
     return out, [round(float(min(1, v)), 4) for v in prof], W / (2 * rmax)

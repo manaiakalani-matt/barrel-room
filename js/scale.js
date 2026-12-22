@@ -20,6 +20,8 @@ export function lifeSize() {
   } catch { /* storage blocked */ }
   return guess();
 }
+/** True when the default is dependable: iPhones have a known screen. Computers and Android phones don't. */
+export const knownScreen = () => /iPhone/.test(navigator.userAgent);
 export function isCalibrated() {
   try { return !!localStorage.getItem(KEY); } catch { return false; }
 }

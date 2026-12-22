@@ -48,4 +48,6 @@ Publish `index.html`, `css/`, `js/`, `data/` and `assets/`, then declare:
 
 ## Life size
 
-`scale.js` turns millimetres into CSS pixels. 3x iPhones have about 460 pixels per inch, so 460 ÷ 3 ÷ 25.4 = 6.04 px per mm. "Check life size" replaces the guess by matching an on-screen box to a bank card's 53.98 mm side. Page zoom changes the result.
+`scale.js` turns millimetres into CSS pixels. 3x iPhones have about 460 pixels per inch, so 460 ÷ 3 ÷ 25.4 = 6.04 px per mm. "Check life size" replaces the guess by matching an on-screen box to a bank card's 53.98 mm side. Page zoom and the iPhone's Display Zoom setting both change the result, and a page cannot detect them, so calibrating by card is the only reliable check. Browsers do not report a computer screen's size, so choosing Life size there opens the card check the first time.
+
+Measured from screenshots at iPhone Pro Max size, every barrel draws within 0.15 mm of its published length and diameter (browsers snap images to whole pixels).

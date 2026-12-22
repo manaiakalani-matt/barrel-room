@@ -4,7 +4,7 @@ import { view, remember } from '../session.js';
 import { FACETS, RANGES, SORTS, apply, facetCounts, activeCount, bounds, emptyFilters } from '../filters.js';
 import { barrel } from '../barrel.js';
 import { hasSize } from '../geometry.js';
-import { lifeSize } from '../scale.js';
+import { lifeSize, isCalibrated, knownScreen } from '../scale.js';
 import { esc, field, num, shortName, $, $$, debounce } from '../util.js';
 import { openDialog, pick, ruler } from '../ui.js';
 import { openEditor } from './edit.js';
@@ -84,7 +84,12 @@ export function render(el) {
   $('#q', el).oninput = debounce((e) => { f.q = e.target.value; remember(); draw(); }, 120);
   $('#sort', el).onchange = (e) => { f.sort = e.target.value; remember(); draw(); };
   $('#openFilters', el).onclick = () => openFilters(() => render(el));
-  $$('[data-scale]', el).forEach((b) => { b.onclick = () => { view.scale = b.dataset.scale; remember(); render(el); }; });
+  $$('[data-scale]', el).forEach((b) => { b.onclick = () => {
+      view.scale = b.dataset.scale; remember(); render(el);
+      // Browsers don't say how big a computer screen is, so life size there has to be set by hand once.
+      if (view.scale === 'life' && !isCalibrated() && !knownScreen()) openCalibrate(() => render(el));
+    };
+  });
   $$('[data-quick]', el).forEach((b) => {
     b.onclick = () => {
       const q = QUICK[b.dataset.quick][1];
