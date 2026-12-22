@@ -1,0 +1,60 @@
+// Guards data/darts.json. If you add a dart and something is missing or implausible, this says so.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { SHAPES, SAMPLES, volume, presetProfile } from '../js/geometry.js';
+
+const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
+const { darts } = read('data/darts.json');
+const profiles = read('data/profiles.json');
+const here = (p) => existsSync(new URL(`../${p}`, import.meta.url));
+
+test('ids are unique and safe in a link', () => {
+  assert.equal(new Set(darts.map((d) => d.id)).size, darts.length);
+  darts.forEach((d) => assert.match(d.id, /^[a-z0-9-]+$/));
+});
+
+for (const d of darts) {
+  test(`${d.brand} ${d.name}`, () => {
+    assert.ok(d.brand && d.name && d.weight && d.summary);
+    assert.match(d.colour.field, /^#[0-9a-f]{6}$/i);
+    assert.match(d.colour.ink, /^#[0-9a-f]{6}$/i);
+    assert.ok(contrast(d.colour.field, d.colour.ink) >= 4.5, 'text must be readable on the colour');
+    d.sources.forEach((s) => assert.match(s.url, /^https:\/\//));
+    if (d.custom) return;
+    assert.ok(d.length > 30 && d.length < 65, 'length in mm');
+    assert.ok(d.diameter > 5 && d.diameter < 10, 'diameter in mm');
+    assert.ok(SHAPES.includes(d.shape), `shape must be one of ${SHAPES}`);
+    assert.ok(['Front', 'Centre', 'Rear'].includes(d.balance));
+    assert.ok(d.sources.length, 'needs a source');
+    const own = d.variants.find((v) => v.weight === d.weight);
+    assert.deepEqual([own.length, own.diameter], [d.length, d.diameter], 'headline size must match its own weight in variants');
+    const heavier = [...d.variants].sort((a, b) => a.weight - b.weight);
+    heavier.slice(1).forEach((v, i) => assert.ok(v.length * v.diameter ** 2 >= heavier[i].length * heavier[i].diameter ** 2, 'heavier versions should be bigger'));
+    assert.ok(here(d.image), d.image);
+    d.photos.forEach((p) => assert.ok(here(p.src), p.src));
+    const r = profiles[d.id].r;
+    assert.equal(r.length, SAMPLES);
+    assert.ok(Math.max(...r) <= 1.001 && Math.max(...r) > 0.98 && Math.min(...r) > 0.2);
+  });
+
+  if (!d.custom) test(`${d.name}: outline, size and tungsten agree with the weight`, () => {
+    // Solid barrel at roughly the alloy's density. Real ones are drilled, so they weigh a bit less than this.
+    const density = { 80: 0.0150, 90: 0.0171, 95: 0.0180 }[d.tungsten];
+    const solid = volume({ ...d, profile: profiles[d.id].r }) * density;
+    assert.ok(solid / d.weight > 0.95 && solid / d.weight < 1.2, `solid weight ${solid.toFixed(1)} g against ${d.weight} g`);
+  });
+}
+
+test('preset shapes are valid profiles', () => SHAPES.forEach((s) => {
+  const p = presetProfile(s);
+  assert.equal(p.length, SAMPLES);
+  assert.ok(Math.max(...p) > 0.99 && Math.max(...p) <= 1);
+}));
+
+function contrast(a, b) {
+  const L = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const [x, y] = [L(a), L(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+}

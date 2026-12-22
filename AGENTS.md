@@ -1,0 +1,50 @@
+# Notes for developers and AI coding tools
+
+Read this before changing anything. `docs/` has the detail.
+
+## Rules that must hold
+
+1. **True scale is the point of the app.** A barrel is always drawn `length × s` by `diameter × s` pixels, where `s` is one pixels-per-mm value shared by everything on that screen. Never size a barrel to fit its container, and never let CSS `max-width` or `object-fit` touch `.barrel`.
+2. **Never invent a spec.** Every figure in `data/darts.json` needs a source. Unknown is `null`, and the interface says "Not published". If sources disagree, choose one and explain it in `notes`.
+3. **Use the size for the owner's weight.** Other weights of the same dart have different diameters. The headline `length` and `diameter` must equal the matching row in `variants` (a test checks this).
+4. **Keep manufacturer photos private.** No GitHub Pages and no public deploy of the repository root. Use `npm run build:public`.
+5. **Escape everything from data.** Views build HTML strings, so every value goes through `esc()`, colours through `hex()`, and links through `safeUrl()`.
+6. **No build step or dependencies.** Plain ES modules, one CSS file.
+
+## Commands
+
+```sh
+npm start             # serve on :8080
+npm test              # data checks and logic tests
+npm run build:public  # dist-public/, without manufacturer photos
+python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles (needs Pillow and numpy)
+```
+
+## Where to change things
+
+| To change | Edit |
+| --- | --- |
+| A dart's specs, colour or sources | `data/darts.json` |
+| Measuring, balance or similarity | `js/geometry.js` (pure, tested) |
+| A filter or sort | `FACETS`, `RANGES`, `SORTS` in `js/filters.js` (pure, tested) |
+| Life size | `js/scale.js` |
+| How a barrel is drawn | `js/barrel.js` |
+| Saving and syncing | `js/store.js` |
+| A screen | `js/views/<name>.js` |
+
+Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns routing and decides when to redraw.
+
+## Traps
+
+- **Redraws while typing.** Saved data can arrive at any moment. `app.js` holds a redraw while a field has focus or the dialog is open. Forms save with `{ quiet: true }`. If you save from somewhere that may keep focus, update your own part of the page yourself, as `gallery()` does.
+- **Hash routes** may only use letters, digits and hyphens (`#dart-bolide-01`). The Claude host drops anything else.
+- **Inside Claude** there is no `alert`, `confirm`, `window.open`, download link or service worker. Deletes use "tap again" buttons.
+- **`claude.use()` may return `null`** or take a long time. Everything must work without it.
+- **Row clicks:** the link in a rack row covers the row with `::after`. Anything placed above it needs `pointer-events: none`, or taps stop working.
+- **Test at 360 px wide** and in dark mode. Life size overflows if a barrel is longer than about 55 mm.
+
+## Known limits
+
+- Outlines are traced from product photos. The ends are exact, but widths in between are estimates. See `docs/DATA.md`.
+- Goodwin Gen1 is a custom dart with no published specs. Its owner has to supply them.
+- Grip descriptions (`gripZones`) were written by looking at the photos, not taken from the makers.

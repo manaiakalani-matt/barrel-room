@@ -1,0 +1,1635 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "units": {
+    "weight": "g",
+    "length": "mm",
+    "diameter": "mm (maximum)"
+  },
+  "darts": [
+    {
+      "id": "goodwin-gen1",
+      "listOrder": 1,
+      "brand": "Cuesoul",
+      "name": "Goodwin Gen1",
+      "range": "Custom",
+      "player": null,
+      "custom": true,
+      "weight": 23,
+      "sku": null,
+      "variants": [],
+      "summary": "Your own custom barrel. There is no published spec sheet, so add its length, diameter and shape and it will join the comparisons.",
+      "colour": {
+        "field": "#2357c5",
+        "ink": "#ffffff",
+        "accent": "#b9d0ff"
+      },
+      "notes": [
+        "Custom dart: specs have to come from the owner."
+      ],
+      "sources": []
+    },
+    {
+      "id": "humphries-tx1-sp",
+      "listOrder": 2,
+      "brand": "Red Dragon",
+      "name": "Humphries TX1 SP",
+      "range": "Luke Humphries",
+      "player": "Luke Humphries",
+      "aliases": [
+        "TX1 Pioneer",
+        "TX-1",
+        "Switch Point"
+      ],
+      "weight": 22,
+      "length": 43.2,
+      "diameter": 7.2,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Elliptical",
+      "gripLevel": 1,
+      "gripLevelSource": "Red Dragon",
+      "gripType": "Square grooves",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Five close square ridges climbing the nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Wide flat bands split by square grooves"
+        },
+        {
+          "at": "Rear",
+          "what": "Same bands, narrowing gently to the stem"
+        }
+      ],
+      "finish": "Polished, silver",
+      "finishGroup": "Silver",
+      "thread": "2BA",
+      "sku": "RDD3042",
+      "point": {
+        "system": "Switch Point",
+        "name": "Raptor GT",
+        "length": 28,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Nitro Flite, intermediate",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Nitro Flite",
+        "shape": "Standard"
+      },
+      "variants": [
+        {
+          "weight": 22,
+          "length": 43.2,
+          "diameter": 7.2,
+          "sku": "RDD3042"
+        },
+        {
+          "weight": 24,
+          "length": 43.2,
+          "diameter": 7.5,
+          "sku": "RDD3043"
+        }
+      ],
+      "summary": "The shortest barrel here. A smooth torpedo that puts its weight up front, with the lightest grip in the collection.",
+      "colour": {
+        "field": "#17246b",
+        "ink": "#ffffff",
+        "accent": "#8fb2ff"
+      },
+      "image": "assets/barrels/humphries-tx1-sp.webp",
+      "photos": [
+        {
+          "src": "assets/photos/humphries-tx1-sp-1.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Red Dragon"
+        },
+        {
+          "src": "assets/photos/humphries-tx1-sp-2.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Red Dragon"
+        }
+      ],
+      "notes": [
+        "Diameter: Red Dragon does not list one. Retailers give 7.16, 7.2 and 7.3 mm for the 22g Switch Point version, so this uses the middle figure.",
+        "The older fixed-point TX1 in 22g is listed at 7.05 mm. That is a different barrel."
+      ],
+      "sources": [
+        {
+          "name": "Red Dragon",
+          "url": "https://www.reddragondarts.com/products/luke-humphries-tx1-90-tungsten-switch-point-darts",
+          "covers": "Shape, grip rating, finish, points"
+        },
+        {
+          "name": "Darts Corner",
+          "url": "https://www.dartscorner.co.uk/products/red-dragon-luke-humphries-switch-darts-steel-tip-90-tungsten-tx1",
+          "covers": "Length 43.2 mm, diameter 7.2 mm"
+        },
+        {
+          "name": "Arrowheadz",
+          "url": "https://arrowheadz.co.uk/products/red-dragon-tx1-pioneer-90-tungsten-darts-sp",
+          "covers": "Diameter 7.16 mm (22g), 7.50 mm (24g)"
+        },
+        {
+          "name": "Premier Darts",
+          "url": "https://premierdarts.co.uk/products/red-dragon-luke-humphries-tx1-sp-90-tungsten-steel-tip-darts",
+          "covers": "Diameter 7.30 mm (22g), 7.60 mm (24g)"
+        }
+      ]
+    },
+    {
+      "id": "kestrel",
+      "listOrder": 3,
+      "brand": "Shot",
+      "name": "Birds of Prey Kestrel",
+      "shortName": "Kestrel",
+      "range": "Birds of Prey",
+      "player": null,
+      "weight": 24,
+      "length": 48,
+      "diameter": 8.0,
+      "tungsten": 80,
+      "shape": "Front-loaded",
+      "balance": "Front",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Ring grip",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose, then broad rounded rings over the belly"
+        },
+        {
+          "at": "Middle",
+          "what": "Rings tighten up as the barrel narrows"
+        },
+        {
+          "at": "Rear",
+          "what": "Four fine rings, then a long smooth tail"
+        }
+      ],
+      "finish": "Natural, silver",
+      "finishGroup": "Silver",
+      "thread": "2BA",
+      "sku": null,
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": 35,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Aluminium, medium",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Kestrel",
+        "shape": "Standard"
+      },
+      "variants": [
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 8.0,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 48,
+          "diameter": 8.0,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 8.0,
+          "sku": null
+        },
+        {
+          "weight": 27,
+          "length": 49,
+          "diameter": 9.0,
+          "sku": null
+        }
+      ],
+      "summary": "The fattest barrel here, and the only 80% tungsten one. That lower density is why it needs the extra width.",
+      "colour": {
+        "field": "#0c6a86",
+        "ink": "#ffffff",
+        "accent": "#c5e86c"
+      },
+      "image": "assets/barrels/kestrel.webp",
+      "photos": [
+        {
+          "src": "assets/photos/kestrel-1.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Shot"
+        },
+        {
+          "src": "assets/photos/kestrel-2.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Shot"
+        }
+      ],
+      "notes": [
+        "Shot does not print dimensions on its product page. These come from two retailers, and they agree."
+      ],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://www.shotdarts.com/products/birds-of-prey-kestrel-80-tungsten-steel-tip-dart-set",
+          "covers": "Shape, balance, grip rating, points"
+        },
+        {
+          "name": "Avid Darts",
+          "url": "https://aviddarts.com.au/products/shot-birds-of-prey-kestrel-darts-steel-tip-80-tungsten-23g-24g-25g-27g",
+          "covers": "Dimensions for every weight"
+        },
+        {
+          "name": "Premier Darts",
+          "url": "https://premierdarts.co.uk/products/shot-birds-of-prey-kestrel-80-tungsten-steel-tip-darts",
+          "covers": "Dimensions for every weight"
+        }
+      ]
+    },
+    {
+      "id": "zen-tanto",
+      "listOrder": 4,
+      "brand": "Shot",
+      "name": "Zen Tanto",
+      "range": "Zen",
+      "player": null,
+      "weight": 23,
+      "length": 50,
+      "diameter": 6.5,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot packaging",
+      "gripType": "Radiused pyramid",
+      "gripFeatures": [
+        "Pyramid",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Bullet nose into three fine rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Softened pyramid bands the whole way, with a ring cluster halfway"
+        },
+        {
+          "at": "Rear",
+          "what": "Five fine rings, then a smooth taper"
+        }
+      ],
+      "finish": "Black titanium",
+      "finishGroup": "Black",
+      "thread": "2BA",
+      "sku": null,
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": 35,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Shot Lock",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Zen Tanto",
+        "shape": "Small standard"
+      },
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 6.5,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 6.6,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 52,
+          "diameter": 6.7,
+          "sku": null
+        }
+      ],
+      "summary": "Joint slimmest in the collection. The pyramid grip has its corners rounded off, so it holds without biting.",
+      "colour": {
+        "field": "#f7a400",
+        "ink": "#171004",
+        "accent": "#6e3f00"
+      },
+      "image": "assets/barrels/zen-tanto.webp",
+      "photos": [
+        {
+          "src": "assets/photos/zen-tanto-1.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Shot"
+        },
+        {
+          "src": "assets/photos/zen-tanto-2.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Shot"
+        }
+      ],
+      "notes": [
+        "Shot no longer has a product page for the steel-tip Tanto, so these figures are from retailers."
+      ],
+      "sources": [
+        {
+          "name": "Premier Darts",
+          "url": "https://premierdarts.co.uk/products/shot-zen-series-tanto-90-tungsten-steel-tip-darts",
+          "covers": "Dimensions for every weight, grip design"
+        },
+        {
+          "name": "Arrowheadz",
+          "url": "https://arrowheadz.co.uk/products/shot-zen-tanto-90-tungsten-darts-25g",
+          "covers": "Dimensions, grip rating, balance"
+        }
+      ]
+    },
+    {
+      "id": "bolide-01",
+      "listOrder": 5,
+      "brand": "Target",
+      "name": "Bolide 01",
+      "range": "Bolide",
+      "player": null,
+      "weight": 23,
+      "length": 53,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Arrowheadz",
+      "gripType": "Radial grooves",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Stepped rings up a long tapered nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Polished rings alternating with fine sandblasted thread"
+        },
+        {
+          "at": "Rear",
+          "what": "Sharp evenly spaced ridges, then a smooth tail"
+        }
+      ],
+      "finish": "Sandblasted, silver",
+      "finishGroup": "Silver",
+      "thread": "2BA",
+      "sku": "190052",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Point",
+        "length": 26,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Pro Grip, short",
+        "length": 34,
+        "colour": "Yellow"
+      },
+      "flight": {
+        "name": "Pro Ultra Bolide",
+        "shape": "No.6"
+      },
+      "variants": [
+        {
+          "weight": 21,
+          "length": 53,
+          "diameter": 6.4,
+          "sku": "190051"
+        },
+        {
+          "weight": 23,
+          "length": 53,
+          "diameter": 6.6,
+          "sku": "190052"
+        },
+        {
+          "weight": 25,
+          "length": 53,
+          "diameter": 6.85,
+          "sku": "190053"
+        }
+      ],
+      "summary": "The longest barrel here: long, slim and straight, with a tapered nose.",
+      "colour": {
+        "field": "#f5e100",
+        "ink": "#15140a",
+        "accent": "#6b6200"
+      },
+      "image": "assets/barrels/bolide-01.webp",
+      "photos": [
+        {
+          "src": "assets/photos/bolide-01-1.webp",
+          "w": 1200,
+          "h": 989,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/bolide-01-2.webp",
+          "w": 1200,
+          "h": 988,
+          "credit": "Target"
+        }
+      ],
+      "notes": [],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/bolide-01-sp",
+          "covers": "Dimensions for every weight, box contents, design"
+        },
+        {
+          "name": "Avid Darts",
+          "url": "https://aviddarts.com.au/products/target-bolide-01-darts-swiss-point-steel-tip-90-tungsten-21g-23g-25g",
+          "covers": "Dimensions (they match)"
+        },
+        {
+          "name": "Darts Corner",
+          "url": "https://www.dartscorner.co.uk/products/target-bolide-darts-steel-tip-90-tungsten-01",
+          "covers": "Shape and balance"
+        }
+      ]
+    },
+    {
+      "id": "bolide-02",
+      "listOrder": 6,
+      "brand": "Target",
+      "name": "Bolide 02",
+      "range": "Bolide",
+      "player": null,
+      "weight": 23,
+      "length": 48,
+      "diameter": 7.0,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Arrowheadz",
+      "gripType": "Radial grooves",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Steep smooth cone with two steps"
+        },
+        {
+          "at": "Middle",
+          "what": "Seven pairs of rings over a sandblasted core"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth band, then shark-fin ridges that taper down"
+        }
+      ],
+      "finish": "Sandblasted, silver",
+      "finishGroup": "Silver",
+      "thread": "2BA",
+      "sku": "190055",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Point",
+        "length": 26,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Pro Grip, short",
+        "length": 34,
+        "colour": "Yellow"
+      },
+      "flight": {
+        "name": "Pro Ultra Bolide",
+        "shape": "No.6"
+      },
+      "variants": [
+        {
+          "weight": 21,
+          "length": 48,
+          "diameter": 6.65,
+          "sku": "190054"
+        },
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 7.0,
+          "sku": "190055"
+        },
+        {
+          "weight": 25,
+          "length": 48,
+          "diameter": 7.35,
+          "sku": "190056"
+        }
+      ],
+      "summary": "A mid-length all-rounder with widely spaced ring pairs that are easy to find with your fingers.",
+      "colour": {
+        "field": "#f5e100",
+        "ink": "#15140a",
+        "accent": "#6b6200"
+      },
+      "image": "assets/barrels/bolide-02.webp",
+      "photos": [
+        {
+          "src": "assets/photos/bolide-02-1.webp",
+          "w": 1200,
+          "h": 989,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/bolide-02-2.webp",
+          "w": 1200,
+          "h": 988,
+          "credit": "Target"
+        }
+      ],
+      "notes": [],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/bolide-02-sp",
+          "covers": "Dimensions for every weight, box contents, design"
+        },
+        {
+          "name": "Avid Darts",
+          "url": "https://aviddarts.com.au/products/target-bolide-02-darts-swiss-point-steel-tip-90-tungsten-21g-23g-25g",
+          "covers": "Dimensions (they match)"
+        },
+        {
+          "name": "Darts Corner",
+          "url": "https://www.dartscorner.co.uk/products/target-bolide-darts-steel-tip-90-tungsten-02",
+          "covers": "Shape and balance"
+        }
+      ]
+    },
+    {
+      "id": "bolide-03",
+      "listOrder": 7,
+      "brand": "Target",
+      "name": "Bolide 03",
+      "range": "Bolide",
+      "player": null,
+      "weight": 22,
+      "length": 47,
+      "diameter": 7.3,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Radial grooves",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rounded rings climbing to the widest point"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth band between two deep scoops"
+        },
+        {
+          "at": "Rear",
+          "what": "Eleven soft bands, narrowing to the stem"
+        }
+      ],
+      "finish": "Sandblasted, silver",
+      "finishGroup": "Silver",
+      "thread": "2BA",
+      "sku": "190057",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Point",
+        "length": 26,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Pro Grip, short",
+        "length": 34,
+        "colour": "Yellow"
+      },
+      "flight": {
+        "name": "Pro Ultra Bolide",
+        "shape": "No.6"
+      },
+      "variants": [
+        {
+          "weight": 22,
+          "length": 47,
+          "diameter": 7.3,
+          "sku": "190057"
+        },
+        {
+          "weight": 24,
+          "length": 48,
+          "diameter": 7.6,
+          "sku": "190058"
+        },
+        {
+          "weight": 26,
+          "length": 50,
+          "diameter": 7.85,
+          "sku": "190059"
+        }
+      ],
+      "summary": "Front-weighted, with two deep scoops that give your fingers a natural place to stop.",
+      "colour": {
+        "field": "#f5e100",
+        "ink": "#15140a",
+        "accent": "#6b6200"
+      },
+      "image": "assets/barrels/bolide-03.webp",
+      "photos": [
+        {
+          "src": "assets/photos/bolide-03-1.webp",
+          "w": 1200,
+          "h": 989,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/bolide-03-2.webp",
+          "w": 1200,
+          "h": 988,
+          "credit": "Target"
+        }
+      ],
+      "notes": [],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/bolide-03-sp",
+          "covers": "Dimensions for every weight, box contents, design"
+        },
+        {
+          "name": "Avid Darts",
+          "url": "https://aviddarts.com.au/products/target-bolide-03-darts-swiss-point-steel-tip-90-tungsten-22g-24g-26g",
+          "covers": "Dimensions (they match)"
+        },
+        {
+          "name": "Darts Corner",
+          "url": "https://www.dartscorner.co.uk/products/target-bolide-darts-steel-tip-90-tungsten-03",
+          "covers": "Shape and balance"
+        }
+      ]
+    },
+    {
+      "id": "bolide-04",
+      "listOrder": 8,
+      "brand": "Target",
+      "name": "Bolide 04",
+      "range": "Bolide",
+      "player": null,
+      "weight": 23,
+      "length": 51,
+      "diameter": 6.8,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Arrowheadz",
+      "gripType": "Radial grooves",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth bullet nose, then clusters of micro-rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Rounded bands dipping slightly into a waist"
+        },
+        {
+          "at": "Rear",
+          "what": "Micro-ring clusters again, then a smooth tail"
+        }
+      ],
+      "finish": "Sandblasted, silver",
+      "finishGroup": "Silver",
+      "thread": "2BA",
+      "sku": "190061",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Point",
+        "length": 26,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Pro Grip, short",
+        "length": 34,
+        "colour": "Yellow"
+      },
+      "flight": {
+        "name": "Pro Ultra Bolide",
+        "shape": "No.6"
+      },
+      "variants": [
+        {
+          "weight": 21,
+          "length": 51,
+          "diameter": 6.6,
+          "sku": "190060"
+        },
+        {
+          "weight": 23,
+          "length": 51,
+          "diameter": 6.8,
+          "sku": "190061"
+        },
+        {
+          "weight": 25,
+          "length": 51,
+          "diameter": 6.9,
+          "sku": null
+        }
+      ],
+      "summary": "The subtle one. It narrows slightly in the middle, so it settles between your fingers.",
+      "colour": {
+        "field": "#f5e100",
+        "ink": "#15140a",
+        "accent": "#6b6200"
+      },
+      "image": "assets/barrels/bolide-04.webp",
+      "photos": [
+        {
+          "src": "assets/photos/bolide-04-1.webp",
+          "w": 1200,
+          "h": 989,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/bolide-04-2.webp",
+          "w": 1200,
+          "h": 988,
+          "credit": "Target"
+        }
+      ],
+      "notes": [],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/bolide-04-sp",
+          "covers": "Dimensions for every weight, box contents, design"
+        },
+        {
+          "name": "Avid Darts",
+          "url": "https://aviddarts.com.au/products/target-bolide-04-darts-swiss-point-steel-tip-90-tungsten-21g-23g-25g",
+          "covers": "Dimensions (they match)"
+        },
+        {
+          "name": "Darts Corner",
+          "url": "https://www.dartscorner.co.uk/products/target-bolide-darts-steel-tip-90-tungsten-04",
+          "covers": "Shape and balance"
+        }
+      ]
+    },
+    {
+      "id": "bolide-05",
+      "listOrder": 9,
+      "brand": "Target",
+      "name": "Bolide 05",
+      "range": "Bolide",
+      "player": null,
+      "weight": 22,
+      "length": 44,
+      "diameter": 7.5,
+      "tungsten": 90,
+      "shape": "Bomb",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Arrowheadz",
+      "gripType": "Radial grooves",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Even rings all the way up the nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Rounded ridges over the fattest part"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth ramp down to a slim ringed tail"
+        }
+      ],
+      "finish": "Sandblasted, silver",
+      "finishGroup": "Silver",
+      "thread": "2BA",
+      "sku": "190063",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Point",
+        "length": 26,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Pro Grip, short",
+        "length": 34,
+        "colour": "Yellow"
+      },
+      "flight": {
+        "name": "Pro Ultra Bolide",
+        "shape": "No.6"
+      },
+      "variants": [
+        {
+          "weight": 22,
+          "length": 44,
+          "diameter": 7.5,
+          "sku": "190063"
+        },
+        {
+          "weight": 24,
+          "length": 44,
+          "diameter": 7.9,
+          "sku": "190064"
+        }
+      ],
+      "summary": "Short and fat, with a steep ramp behind the belly. The most different feel in the Bolide family.",
+      "colour": {
+        "field": "#f5e100",
+        "ink": "#15140a",
+        "accent": "#6b6200"
+      },
+      "image": "assets/barrels/bolide-05.webp",
+      "photos": [
+        {
+          "src": "assets/photos/bolide-05-1.webp",
+          "w": 1200,
+          "h": 989,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/bolide-05-2.webp",
+          "w": 1200,
+          "h": 988,
+          "credit": "Target"
+        }
+      ],
+      "notes": [
+        "Balance: Darts Corner says centre, Arrowheadz says front."
+      ],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/bolide-05",
+          "covers": "Dimensions for every weight, box contents, design"
+        },
+        {
+          "name": "Avid Darts",
+          "url": "https://aviddarts.com.au/products/target-bolide-05-darts-swiss-point-steel-tip-90-tungsten-22g-24g",
+          "covers": "Dimensions (they match)"
+        },
+        {
+          "name": "Darts Corner",
+          "url": "https://www.dartscorner.co.uk/products/target-bolide-darts-steel-tip-90-tungsten-05",
+          "covers": "Shape and balance"
+        }
+      ]
+    },
+    {
+      "id": "bunting-gen5",
+      "listOrder": 10,
+      "brand": "Target",
+      "name": "Bunting Gen5",
+      "range": "Stephen Bunting",
+      "player": "Stephen Bunting",
+      "aliases": [
+        "G5",
+        "The Bullet"
+      ],
+      "weight": 23,
+      "length": 47,
+      "diameter": 6.9,
+      "tungsten": 95,
+      "shape": "Front-loaded",
+      "balance": "Front",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Arrowheadz",
+      "gripType": "Milled front, dimpled rear",
+      "gripFeatures": [
+        "Milled",
+        "Dimples"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Milled grid of raised squares"
+        },
+        {
+          "at": "Middle",
+          "what": "Rows of dark oval dimples"
+        },
+        {
+          "at": "Rear",
+          "what": "Completely smooth"
+        }
+      ],
+      "finish": "Electroplated detail, silver",
+      "finishGroup": "Silver",
+      "thread": "2BA",
+      "sku": null,
+      "point": {
+        "system": "Swiss Point",
+        "name": "Diamond Pro",
+        "length": 26,
+        "colour": "Gold"
+      },
+      "stem": {
+        "name": "Pro Grip Evo, short",
+        "length": 37.7,
+        "colour": "Black and red"
+      },
+      "flight": {
+        "name": "Pro Ultra Bunting",
+        "shape": "No.2"
+      },
+      "variants": [
+        {
+          "weight": 18,
+          "length": 40.9,
+          "diameter": 6.6,
+          "sku": null
+        },
+        {
+          "weight": 22,
+          "length": 47,
+          "diameter": 6.8,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 47,
+          "diameter": 6.9,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 47,
+          "diameter": 7.2,
+          "sku": null
+        }
+      ],
+      "summary": "The only 95% tungsten barrel here, which keeps it slim at just 47 mm. Grippy at the front, smooth at the back.",
+      "colour": {
+        "field": "#c4161f",
+        "ink": "#ffffff",
+        "accent": "#ffd68a"
+      },
+      "image": "assets/barrels/bunting-gen5.webp",
+      "photos": [
+        {
+          "src": "assets/photos/bunting-gen5-1.webp",
+          "w": 1200,
+          "h": 989,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/bunting-gen5-2.webp",
+          "w": 1200,
+          "h": 989,
+          "credit": "Target"
+        }
+      ],
+      "notes": [
+        "Balance: Target calls it front-loaded. Darts Corner lists it as straight and even. This follows Target.",
+        "Stem length: Target says 37.7 mm. Premier Darts says 34 mm."
+      ],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/stephen-bunting-g5-sp",
+          "covers": "Dimensions for every weight, box contents, design"
+        },
+        {
+          "name": "Premier Darts",
+          "url": "https://premierdarts.co.uk/products/target-darts-stephen-bunting-gen-5-sp-90-tungsten-steel-tip-darts",
+          "covers": "Dimensions (they match)"
+        }
+      ]
+    },
+    {
+      "id": "hydro-03",
+      "listOrder": 11,
+      "brand": "Target",
+      "name": "Hydro 03",
+      "range": "Hydro",
+      "player": null,
+      "weight": 26,
+      "length": 52.5,
+      "diameter": 6.65,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Arrowheadz",
+      "gripType": "Deep radial grooves",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long smooth bullet nose, then fine rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Even rounded rings, then wide smooth bands"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth band, fine rings, short taper"
+        }
+      ],
+      "finish": "Brushed, silver",
+      "finishGroup": "Silver",
+      "thread": "2BA",
+      "sku": "190658",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Smooth",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Pro Grip Tag, short",
+        "length": 34,
+        "colour": "Teal"
+      },
+      "flight": {
+        "name": "Pro Ultra Hydro",
+        "shape": "No.6"
+      },
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50.5,
+          "diameter": 6.3,
+          "sku": "190656"
+        },
+        {
+          "weight": 24,
+          "length": 50.5,
+          "diameter": 6.55,
+          "sku": "190657"
+        },
+        {
+          "weight": 26,
+          "length": 52.5,
+          "diameter": 6.65,
+          "sku": "190658"
+        }
+      ],
+      "summary": "The heaviest dart here, yet one of the slimmest. The extra weight comes from length, not width.",
+      "colour": {
+        "field": "#009e94",
+        "ink": "#04211f",
+        "accent": "#c9fff8"
+      },
+      "image": "assets/barrels/hydro-03.webp",
+      "photos": [
+        {
+          "src": "assets/photos/hydro-03-1.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/hydro-03-2.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Target"
+        }
+      ],
+      "notes": [
+        "Length: Target lists the 26g at 52.5 mm. Retailers say 52.2 mm."
+      ],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/hydro-03-sp",
+          "covers": "Dimensions for every weight, box contents, design"
+        },
+        {
+          "name": "Premier Darts",
+          "url": "https://premierdarts.co.uk/products/target-darts-hydro-03-sp-90-tungsten-steel-tip-darts",
+          "covers": "Dimensions (26g length differs slightly)"
+        }
+      ]
+    },
+    {
+      "id": "littler-loadout",
+      "listOrder": 12,
+      "brand": "Target",
+      "name": "Littler Loadout",
+      "range": "Luke Littler",
+      "player": "Luke Littler",
+      "aliases": [
+        "Luke Littler Loadout",
+        "The Nuke"
+      ],
+      "weight": 23,
+      "length": 52,
+      "diameter": 6.5,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Arrowheadz",
+      "gripType": "Radial grooves",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Fine rings with three purple groove sets"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth logo band between two yellow grooves"
+        },
+        {
+          "at": "Rear",
+          "what": "Close rounded rings, finishing in yellow"
+        }
+      ],
+      "finish": "Natural, purple and yellow grooves",
+      "finishGroup": "Silver",
+      "thread": "2BA",
+      "sku": "190351",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Point",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Pro Grip, short",
+        "length": 34,
+        "colour": "Yellow"
+      },
+      "flight": {
+        "name": "Pro Ultra The Nuke",
+        "shape": "No.2"
+      },
+      "variants": [
+        {
+          "weight": 22,
+          "length": 52,
+          "diameter": 6.3,
+          "sku": "190350"
+        },
+        {
+          "weight": 23,
+          "length": 52,
+          "diameter": 6.5,
+          "sku": "190351"
+        },
+        {
+          "weight": 24,
+          "length": 52,
+          "diameter": 6.6,
+          "sku": "190352"
+        }
+      ],
+      "summary": "Long, straight and joint slimmest. The coloured grooves double as markers for finding the same grip every time.",
+      "colour": {
+        "field": "#4a2a8c",
+        "ink": "#ffffff",
+        "accent": "#ffdd1f"
+      },
+      "image": "assets/barrels/littler-loadout.webp",
+      "photos": [
+        {
+          "src": "assets/photos/littler-loadout-1.webp",
+          "w": 1200,
+          "h": 989,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/littler-loadout-2.webp",
+          "w": 1200,
+          "h": 989,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/littler-loadout-3.webp",
+          "w": 1200,
+          "h": 989,
+          "credit": "Target"
+        }
+      ],
+      "notes": [],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/luke-littler-loadout-sp",
+          "covers": "Dimensions for every weight, box contents, design"
+        },
+        {
+          "name": "Premier Darts",
+          "url": "https://premierdarts.co.uk/products/target-darts-luke-littler-loadout-sp-90-tungsten-steel-tip-darts",
+          "covers": "Dimensions (they match)"
+        }
+      ]
+    },
+    {
+      "id": "redux-02",
+      "listOrder": 13,
+      "brand": "Target",
+      "name": "Redux 02",
+      "range": "Redux",
+      "player": null,
+      "weight": 23,
+      "length": 44,
+      "diameter": 7.65,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Arrowheadz",
+      "gripType": "Pixel cut",
+      "gripFeatures": [
+        "Pixel",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long smooth cone, then fine rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Five bands of chunky pixel cuts"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth ramp, then a slim ringed tail"
+        }
+      ],
+      "finish": "Black PVD, re-machined",
+      "finishGroup": "Black and silver",
+      "thread": "2BA",
+      "sku": "190625",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss DX",
+        "length": 30,
+        "colour": "Gold"
+      },
+      "stem": {
+        "name": "Pro Grip Tag, short",
+        "length": 34,
+        "colour": "White"
+      },
+      "flight": {
+        "name": "Pro Ultra Redux",
+        "shape": "No.6"
+      },
+      "variants": [
+        {
+          "weight": 22,
+          "length": 44,
+          "diameter": 7.45,
+          "sku": "190624"
+        },
+        {
+          "weight": 23,
+          "length": 44,
+          "diameter": 7.65,
+          "sku": "190625"
+        },
+        {
+          "weight": 24,
+          "length": 44,
+          "diameter": 7.85,
+          "sku": "190626"
+        },
+        {
+          "weight": 25,
+          "length": 45,
+          "diameter": 7.95,
+          "sku": "190627"
+        }
+      ],
+      "summary": "Short, fat and heavily textured. Bolide 05 is its closest relative in size, with a very different grip.",
+      "colour": {
+        "field": "#d9c08c",
+        "ink": "#17130a",
+        "accent": "#6a4f12"
+      },
+      "image": "assets/barrels/redux-02.webp",
+      "photos": [
+        {
+          "src": "assets/photos/redux-02-1.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/redux-02-2.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Target"
+        }
+      ],
+      "notes": [
+        "Point length: Target's description and box list say 30 mm. Its size table says 26 mm."
+      ],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/redux-02-sp",
+          "covers": "Dimensions for every weight, box contents, design"
+        },
+        {
+          "name": "Premier Darts",
+          "url": "https://premierdarts.co.uk/products/target-darts-redux-02-sp-90-tungsten-steel-tip-darts",
+          "covers": "Dimensions (they match)"
+        }
+      ]
+    },
+    {
+      "id": "black-marque-eclipse",
+      "listOrder": 14,
+      "brand": "Target Japan",
+      "name": "Black Marque Eclipse",
+      "shortName": "Eclipse",
+      "range": "Black Marque",
+      "player": "Felix Sin",
+      "aliases": [
+        "Skyra",
+        "Black Marque Skyra"
+      ],
+      "weight": 23,
+      "length": 49,
+      "diameter": 6.9,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Milled front, shark cut rear",
+      "gripFeatures": [
+        "Milled",
+        "Shark",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Milled moon cut-outs over wide grooves"
+        },
+        {
+          "at": "Middle",
+          "what": "Silver Target Japan band"
+        },
+        {
+          "at": "Rear",
+          "what": "Arrow cuts, ring grooves and mild shark cuts"
+        }
+      ],
+      "finish": "Black PVD, silver detail",
+      "finishGroup": "Black and silver",
+      "thread": "2BA",
+      "sku": "191025",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Nano",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "K-Flex, intermediate",
+        "length": 26,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "K-Flex (one piece)",
+        "shape": "No.2"
+      },
+      "variants": [
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 6.9,
+          "sku": "191025"
+        },
+        {
+          "weight": 25,
+          "length": 49,
+          "diameter": 7.2,
+          "sku": "191026"
+        }
+      ],
+      "summary": "Moon-shaped cut-outs up front and arrow cuts behind. Very close in size to the Bunting Gen5.",
+      "colour": {
+        "field": "#c9ced6",
+        "ink": "#121418",
+        "accent": "#4a5261"
+      },
+      "image": "assets/barrels/black-marque-eclipse.webp",
+      "photos": [
+        {
+          "src": "assets/photos/black-marque-eclipse-1.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/black-marque-eclipse-2.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Target"
+        }
+      ],
+      "notes": [
+        "Target's site now calls this dart Skyra. The packaging in its photos still says Eclipse, and the weights and sizes match."
+      ],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/black-marque-skyra-sp",
+          "covers": "Dimensions for every weight, box contents, design (listed as Skyra)"
+        },
+        {
+          "name": "Bully Darts",
+          "url": "https://www.bullydarts.co.uk/products/target-japan-black-marque-eclipse-90-tungsten-swiss-points-darts-23g-25g",
+          "covers": "Retailer listing under the Eclipse name"
+        }
+      ]
+    },
+    {
+      "id": "black-marque-pw2",
+      "listOrder": 15,
+      "brand": "Target Japan",
+      "name": "Black Marque P.W 2.0",
+      "shortName": "P.W 2.0",
+      "range": "Black Marque",
+      "player": "Tan Phuay Wei",
+      "aliases": [
+        "PW 2.0",
+        "PW2"
+      ],
+      "weight": 22,
+      "length": 44,
+      "diameter": 7.4,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Arrowheadz",
+      "gripType": "Snake cut",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth cone wrapped in two crossing snake grooves"
+        },
+        {
+          "at": "Middle",
+          "what": "Fine rings either side of a smooth PW band"
+        },
+        {
+          "at": "Rear",
+          "what": "Chain-link cuts between ring grooves"
+        }
+      ],
+      "finish": "Black PVD, re-machined",
+      "finishGroup": "Black and silver",
+      "thread": "2BA",
+      "sku": "190573",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Nano",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "K-Flex, intermediate",
+        "length": 26,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "K-Flex (one piece)",
+        "shape": "No.6"
+      },
+      "variants": [
+        {
+          "weight": 22,
+          "length": 44,
+          "diameter": 7.4,
+          "sku": "190573"
+        },
+        {
+          "weight": 24,
+          "length": 44,
+          "diameter": 7.8,
+          "sku": "190574"
+        }
+      ],
+      "summary": "Two snakes coil round the nose. Tan Phuay Wei won the CC1K grand final in 2022, and this is his second barrel.",
+      "colour": {
+        "field": "#2c7a4b",
+        "ink": "#ffffff",
+        "accent": "#d8f0a8"
+      },
+      "image": "assets/barrels/black-marque-pw2.webp",
+      "photos": [
+        {
+          "src": "assets/photos/black-marque-pw2-1.webp",
+          "w": 1200,
+          "h": 1200,
+          "credit": "Target"
+        },
+        {
+          "src": "assets/photos/black-marque-pw2-2.webp",
+          "w": 1199,
+          "h": 1200,
+          "credit": "Target"
+        }
+      ],
+      "notes": [],
+      "sources": [
+        {
+          "name": "Target Darts",
+          "url": "https://www.target-darts.co.uk/black-marque-pw-2-sp",
+          "covers": "Dimensions for every weight, box contents, design"
+        },
+        {
+          "name": "Premier Darts",
+          "url": "https://premierdarts.co.uk/products/target-japan-black-marque-pw-2-0-sp-90-tungsten-steel-tip-darts",
+          "covers": "Dimensions (they match), player background"
+        }
+      ]
+    }
+  ]
+}

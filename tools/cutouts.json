@@ -1,0 +1,17 @@
+{
+  "_readme": "One entry per barrel photo. crop = [left, right] as fractions of image width (full height is used). rotate = degrees anticlockwise so the NOSE POINTS LEFT. nose / rear = pixel columns, after rotation, where the barrel starts and ends (excludes point and stem).",
+  "bolide-01":        {"src": "B1",    "crop": [0.79, 0.94],  "rotate": -90, "nose": 170, "rear": 1167},
+  "bolide-02":        {"src": "B2",    "crop": [0.79, 0.94],  "rotate": -90, "nose": 218, "rear": 1120},
+  "bolide-03":        {"src": "B3",    "crop": [0.79, 0.94],  "rotate": -90, "nose": 217, "rear": 1119},
+  "bolide-04":        {"src": "B4",    "crop": [0.79, 0.94],  "rotate": -90, "nose": 188, "rear": 1147},
+  "bolide-05":        {"src": "B5",    "crop": [0.79, 0.94],  "rotate": -90, "nose": 253, "rear": 1080},
+  "bunting-gen5":     {"src": "bun",   "crop": [0.79, 0.94],  "rotate": -90, "nose": 213, "rear": 1147},
+  "littler-loadout":  {"src": "lod0",  "crop": [0.79, 0.94],  "rotate": -90, "nose": 167, "rear": 1146},
+  "hydro-03":         {"src": "hyd0",  "crop": [0.82, 0.97],  "rotate": -90, "nose": 107, "rear": 1494},
+  "redux-02":         {"src": "red0",  "crop": [0.80, 0.99],  "rotate": -90, "nose": 246, "rear": 1455},
+  "black-marque-eclipse": {"src": "sky0", "crop": [0.82, 0.99], "rotate": -90, "nose": 155, "rear": 1595},
+  "black-marque-pw2": {"src": "pw0",   "crop": [0.83, 0.985], "rotate": -90, "nose": 183, "rear": 1390},
+  "humphries-tx1-sp": {"src": "tx0",   "crop": [0.80, 1.0],   "rotate": -90, "nose": 190, "rear": 1693},
+  "zen-tanto":        {"src": "tan0",  "crop": [0.78, 0.98],  "rotate": -90, "nose": 66,  "rear": 1120},
+  "kestrel":          {"src": "kesa0", "crop": [0.555, 0.755],"rotate": -90, "nose": 0,   "rear": 1600}
+}

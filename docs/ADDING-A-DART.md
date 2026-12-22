@@ -1,0 +1,15 @@
+# Adding a dart
+
+## In the app
+
+Tap **+ Add a dart** on the rack. Without a photo cut-out it is drawn as a generic outline for its shape, at its true size. These darts are personal records, not part of the library file.
+
+## In the library, with a real cut-out
+
+1. Find the published specs for the exact weight, on the maker's page if possible, and check them against one retailer.
+2. Save a side-on photo of the barrel on a plain background, as large as you can find.
+3. Add the crop to `tools/cutouts.json`, following an existing entry, and the photo's address to `tools/image-sources.json`.
+4. Run `python3 tools/cutout.py <folder with the photo> <dart-id>`. Leave the id off to rebuild every barrel, which needs all the original photos. Name the photo exactly as `src` in the config. Look at the new image in `assets/barrels/`: the nose must point left with no point or stem showing.
+5. Compare the photo's length-to-width ratio (`photoRatio` in `data/profiles.json`) with the published one. More than 10% apart usually means the crop includes the point or stem, or the photo is another weight.
+6. Add the entry to `data/darts.json`. See [DATA.md](DATA.md).
+7. Run `npm test`.
