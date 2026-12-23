@@ -36,6 +36,17 @@ On any other host the data stays in that browser only, and adding photos is hidd
 
 View state (filters, picks, toggles) is in `localStorage` under `barrel-room:view`. The life-size calibration is under `barrel-room:pxmm`, per device on purpose.
 
+## Where it runs
+
+| | GitHub Pages | Claude artifact |
+| --- | --- | --- |
+| Who can open it | Anyone | The owner only |
+| Notes and ratings | Stay in that browser | Sync between devices |
+| Adding photos, "Look it up" | Hidden | Available |
+| Updating | Push to `main` | Publish the changed files again |
+
+The two are updated separately and do not share personal records.
+
 ## Hosting as a Claude artifact
 
 Publish `index.html`, `css/`, `js/`, `data/` and `assets/`, then declare:
@@ -44,7 +55,7 @@ Publish `index.html`, `css/`, `js/`, `data/` and `assets/`, then declare:
 { "db": {}, "assets": {}, "sample": { "webSearch": true } }
 ```
 
-`db` holds personal records, `assets` holds uploaded photos, and `sample` powers "Look it up". Keep the artifact private while it contains manufacturer photos.
+`db` holds personal records, `assets` holds uploaded photos, and `sample` powers "Look it up". Anyone who can open the artifact can read the personal records in `db`, so check that before sharing it.
 
 ## Life size
 

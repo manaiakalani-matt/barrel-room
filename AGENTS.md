@@ -7,7 +7,7 @@ Read this before changing anything. `docs/` has the detail.
 1. **True scale is the point of the app.** A barrel is always drawn `length × s` by `diameter × s` pixels, where `s` is one pixels-per-mm value shared by everything on that screen. Never size a barrel to fit its container, and never let CSS `max-width` or `object-fit` touch `.barrel`.
 2. **Never invent a spec.** Every figure in `data/darts.json` needs a source. Unknown is `null`, and the interface says "Not published". If sources disagree, choose one and explain it in `notes`.
 3. **Use the size for the owner's weight.** Other weights of the same dart have different diameters. The headline `length` and `diameter` must equal the matching row in `variants` (a test checks this).
-4. **Keep manufacturer photos private.** No GitHub Pages and no public deploy of the repository root. Use `npm run build:public`.
+4. **This repository is public, and `main` is live.** GitHub Pages serves it at https://manaiakalani-matt.github.io/barrel-room/, so anything pushed to `main` is published. Never commit personal details, private notes or secrets. The owner knows the manufacturer photos are public without permission and has chosen to keep them. See Photos in `README.md` for how to remove them if asked.
 5. **Escape everything from data.** Views build HTML strings, so every value goes through `esc()`, colours through `hex()`, and links through `safeUrl()`.
 6. **No build step or dependencies.** Plain ES modules, one CSS file.
 
@@ -16,7 +16,7 @@ Read this before changing anything. `docs/` has the detail.
 ```sh
 npm start             # serve on :8080
 npm test              # data checks and logic tests
-npm run build:public  # dist-public/, without manufacturer photos
+npm run build:public  # dist-public/, a copy with no photos
 python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles (needs Pillow and numpy)
 ```
 

@@ -2,7 +2,9 @@
 
 A visual library of my dart barrels. Every barrel is drawn to one true scale from its published length and maximum diameter, so a 43 mm barrel really does look shorter than a 53 mm one. On a phone the rack is life size.
 
-**Keep this repository private.** It contains manufacturers' product photos. See [Photos](#photos).
+**Live site:** https://manaiakalani-matt.github.io/barrel-room/
+
+This repository and the site are public. They include manufacturers' product photos, which are not covered by any licence here. See [Photos](#photos).
 
 ## What it does
 
@@ -31,15 +33,19 @@ It must be served over HTTP. Opening `index.html` as a file will not work, becau
 | `data/profiles.json` | Barrel outlines traced from photos (generated) |
 | `js/` | The app, as plain JavaScript modules |
 | `assets/barrels/`, `assets/photos/` | Photo cut-outs and product photos |
-| `tools/` | Photo cut-out script and the photo-free public build |
+| `tools/` | Photo cut-out script and the photo-free build |
 | `AGENTS.md` | Working notes for developers and AI coding tools |
 | `docs/` | [Architecture](docs/ARCHITECTURE.md), [data](docs/DATA.md), [adding a dart](docs/ADDING-A-DART.md) |
 
 ## Photos
 
-Product photos and the barrel cut-outs made from them belong to Target Darts, Red Dragon and Shot Darts. They are here for private, personal use and no permission to publish them has been given.
+Product photos and the barrel cut-outs made from them belong to Target Darts, Red Dragon and Shot Darts. They are shown on a personal hobby page. The manufacturers have not given permission to publish them, so please do not reuse them. The Goodwin Gen1 photos were supplied by the dart's owner.
 
-- Do not turn on GitHub Pages for this repository. Pages sites are public even when the repository is private.
-- For anything public, run `npm run build:public` and publish `dist-public/`. It has no manufacturer photos, and draws the barrels from their outlines instead.
+If a manufacturer asks for its photos to be removed:
+
+1. Delete that brand's files from `assets/barrels/` and `assets/photos/`, and the matching `image` and `photos` fields from `data/darts.json`. The app then draws those barrels from their traced outlines, at the same scale.
+2. Remember that the files stay in the git history until it is rewritten.
+
+`npm run build:public` makes a copy of the whole site with no photos at all, in `dist-public/`.
 
 The Archivo typeface is under the SIL Open Font License.
