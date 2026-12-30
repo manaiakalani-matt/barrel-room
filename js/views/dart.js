@@ -1,9 +1,9 @@
 // One dart: caliper, width profile, full specs, other weights, similar darts, photos, my notes, sources.
 import * as store from '../store.js';
-import { view } from '../session.js';
+import { view, remember } from '../session.js';
 import { barrel, outlinePath } from '../barrel.js';
 import { diameterAt, widestAt, balancePoint, slimness, mostSimilar, describeDifference, hasSize, envelope } from '../geometry.js';
-import { esc, field, num, mm, safeUrl, shortName, $, $$, debounce } from '../util.js';
+import { esc, field, num, mm, price, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
 import { pick, toast } from '../ui.js';
 import { openEditor } from './edit.js';
 
@@ -14,32 +14,36 @@ export function render(el, id) {
   const d = store.get(id);
   if (!d) { el.innerHTML = '<div class="empty"><p>That dart isn’t in the collection.</p><a class="btn" href="#rack">Back to the rack</a></div>'; return {}; }
   const sized = hasSize(d);
-  const all = store.all();
+  const depot = d.shelf === 'depot';
+  const all = depot ? store.shop() : store.all();
+  const buy = d.shop && safeUrl(`${store.shopInfo.url}/products/${d.shop.handle}`);
   const i = all.findIndex((x) => x.id === id);
   const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
 
   el.innerHTML = `
   <section class="hero" style="${field(d)}"><div class="wrap">
-    <div class="crumb"><a href="#rack">← Rack</a><span><a href="#dart-${esc(prev.id)}" aria-label="Previous: ${esc(prev.name)}" style="display:inline-flex">‹</a><a href="#dart-${esc(next.id)}" aria-label="Next: ${esc(next.name)}" style="display:inline-flex">›</a></span></div>
+    <div class="crumb"><a href="${depot ? '#depot">← Dart Depot' : '#rack">← Rack'}</a><span><a href="#dart-${esc(prev.id)}" aria-label="Previous: ${esc(prev.name)}" style="display:inline-flex">‹</a><a href="#dart-${esc(next.id)}" aria-label="Next: ${esc(next.name)}" style="display:inline-flex">›</a></span></div>
     <p style="font-weight:650">${esc(d.brand)}${d.range && !d.name.includes(d.range) ? `, ${esc(d.range)}` : ''}</p>
     <h1>${esc(shortName(d))}</h1>
     ${d.summary ? `<p class="lede">${esc(d.summary)}</p>` : ''}
     <div id="stage"></div>
-    <div class="bar" style="margin-top:14px"><button class="btn solid" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button></div>
+    ${depot ? `<div class="wts" role="group" aria-label="Weight">${d.variants.map((v) => `<button class="chip" data-w="${num(v.weight)}" aria-pressed="${v.weight === d.weight}" ${v.length ? '' : 'disabled'}>${num(v.weight)}g${v.length ? (v.stock ? '' : ' <i>sold out</i>') : ' <i>size not listed</i>'}</button>`).join('')}</div>` : ''}
+    <div class="bar" style="margin-top:14px">${depot && buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at the shop, ${price(d.price)}</a>` : ''}<button class="btn ${depot ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${depot ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
   </div></section>
   <div class="facts">
     <div><b>${num(d.weight)}<small> g</small></b><span>weight</span></div>
     <div><b>${num(d.length)}<small> mm</small></b><span>barrel length</span></div>
     <div><b>${num(d.diameter)}<small> mm</small></b><span>widest point</span></div>
-    <div><b>${num(d.tungsten)}<small> %</small></b><span>tungsten</span></div>
+    ${depot ? `<div><b>${price(d.price)}</b><span>NZD, for the set</span></div>` : `<div><b>${num(d.tungsten)}<small> %</small></b><span>tungsten</span></div>`}
   </div>
   <div class="wrap">
     <div class="cols">
       <section><h2>Specs</h2><dl class="spec">${specs(d).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section>
       <div style="display:grid;gap:40px;align-content:start">
         ${d.gripZones?.length ? `<section><h2>The grip, front to back</h2><ul class="zones">${d.gripZones.map((z) => `<li><b>${esc(z.at)}</b>${esc(z.what)}</li>`).join('')}</ul></section>` : ''}
+        ${depot ? '<section id="fam"></section>' : ''}
         ${sized ? '<section id="like"></section>' : ''}
-        ${d.variants?.length > 1 && sized ? '<section id="fam"></section>' : ''}
+        ${!depot && d.variants?.length > 1 && sized ? '<section id="fam"></section>' : ''}
       </div>
     </div>
     <section class="block" id="gal" style="padding-bottom:36px"></section>
@@ -88,16 +92,19 @@ export function render(el, id) {
   function buttons() {
     const on = view.picks.includes(id);
     $('#cmp', el).textContent = on ? '✓ In comparison' : '+ Compare';
-    $('#fav', el).textContent = store.get(id).mine.fav ? '♥ Favourite' : '♡ Favourite';
+    $('#fav', el).textContent = `${store.get(id).mine.fav ? '♥' : '♡'} ${depot ? 'Shortlist' : 'Favourite'}`;
     if (sized) $('#zoom', el).textContent = zoomed ? 'Back to caliper' : 'Zoom in';
   }
   $('#cmp', el).onclick = () => { pick(id); buttons(); };
   $('#fav', el).onclick = () => { store.save(id, { fav: !store.get(id).mine.fav }, { quiet: true }); buttons(); };
   $('#zoom', el)?.addEventListener('click', () => { zoomed = !zoomed; stage(); buttons(); });
-  $('#edit', el).onclick = () => openEditor(id);
+  $$('[data-w]', el).forEach((b) => { b.onclick = () => { view.weights[id] = +b.dataset.w; remember(); const y = scrollY; redraw(); scrollTo(0, y); $(`[data-w="${b.dataset.w}"]`, el)?.focus({ preventScroll: true }); }; });
+  $('#edit', el)?.addEventListener('click', () => openEditor(id));
 
-  if (sized) $('#like', el).innerHTML = likeHtml(d, all);
-  const family = () => { const f = $('#fam', el); if (f) f.innerHTML = famHtml(d, f.clientWidth); };
+  if (sized) $('#like', el).innerHTML = likeHtml(d, 'Closest in your collection', store.all(), 3) + (depot ? '' : likeHtml(d, 'Closest at Dart Depot', store.shop(), 2)) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
+  const family = () => { const f = $('#fam', el); if (!f) return;
+    f.innerHTML = famHtml(d, f.clientWidth);
+  };
   stage(); buttons(); family();
   gallery($('#gal', el), d);
   mineForm($('#mine', el), d);
@@ -109,6 +116,7 @@ function specs(d) {
   const p = d.point || {}, st = d.stem || {}, fl = d.flight || {};
   const len = (x) => (x ? `, ${num(x)} mm` : '');
   return [
+    ['Tungsten', d.tungsten && `${num(d.tungsten)}%`],
     ['Shape', d.shape && esc(d.shape)],
     ['Balance', d.balance && `${esc(d.balance)}-weighted`],
     ['Balance point', bp && `about ${bp.toFixed(1)} mm from the nose <span class="soft">(estimate, bare barrel)</span>`],
@@ -118,9 +126,9 @@ function specs(d) {
     ['Grip level', d.gripLevel ? `${num(d.gripLevel)} out of 5 <span class="soft">(${esc(d.gripLevelSource || 'my rating')})</span>` : 'Not published'],
     ['Finish', d.finish && esc(d.finish)],
     ['Length ÷ width', hasSize(d) && num(slimness(d), 1)],
-    ['Points', p.name && `${esc(p.name)}${len(p.length)}, ${esc((p.colour || '').toLowerCase())} ${p.name === p.system ? '' : `<span class="soft">(${esc(p.system)})</span>`}`],
-    ['Stems', st.name && `${esc(st.name)}${len(st.length)}`],
-    ['Flights', fl.name && `${esc(fl.name)}, ${esc(fl.shape)}`],
+    ['Points', p.name && `${esc(p.name)}${len(p.length)}${p.colour ? `, ${esc(p.colour.toLowerCase())}` : ''} ${p.name === p.system ? '' : `<span class="soft">(${esc(p.system)})</span>`}`],
+    ['Stems', st.name && st.name !== 'Not listed' && `${esc(st.name)}${len(st.length)}`],
+    ['Flights', fl.name && `${esc(fl.name)}${fl.shape && fl.shape !== 'Not listed' ? `, ${esc(fl.shape)}` : ''}`],
     ['Thread', d.thread && esc(d.thread)],
     ['Designed with', d.player && esc(d.player)],
     ['Also called', d.aliases?.length && esc(d.aliases.join(', '))],
@@ -144,20 +152,23 @@ function chartSvg(d, w, h) {
   return `<path d="M${pts.join('L')}L${w},${h}L0,${h}Z" fill="currentColor" opacity=".16"/><path d="M${pts.join('L')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`;
 }
 
-function likeHtml(d, all) {
-  const list = mostSimilar(d, all, 3);
+function likeHtml(d, title, all, n) {
+  const list = mostSimilar(d, all, n);
   if (!list.length) return '';
-  return `<h2>Closest in your collection</h2><div class="like">${list.map(({ dart, score }) => `
-    <a href="#dart-${esc(dart.id)}" style="${field(dart)}"><b>${esc(shortName(dart))}</b><b class="pc">${score}%</b><p>${esc(cap(describeDifference(d, dart)))}</p></a>`).join('')}</div>
-    <p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>`;
+  return `<h2>${title}</h2><div class="like">${list.map(({ dart, score }) => `
+    <a href="#dart-${esc(dart.id)}" style="${field(dart)}"><b>${esc(shortName(dart))}</b><b class="pc">${score}%</b><p>${esc(cap(describeDifference(d, dart)))}</p></a>`).join('')}</div>`;
 }
 const cap = (s) => s && s[0].toUpperCase() + s.slice(1);
 
 function famHtml(d, W) {
   const s = Math.max(2, (W - 62) / SPAN);
+  const depot = d.shelf === 'depot';
   return `<h2>Every weight it comes in</h2><ul class="fam" style="${field(d)}">${d.variants.map((v) => {
+    const me = v.weight === d.weight;
+    const note = depot ? `, ${v.stock ? 'in stock' : 'sold out'}` : me ? ', yours' : '';
+    if (!v.length) return `<li><b>${num(v.weight)}g</b><p>Size not listed${note}</p></li>`;
     const x = { ...d, ...v, profile: envelope(d.profile, 1) };
-    return `<li class="${v.weight === d.weight ? 'me' : ''}"><b>${num(v.weight)}g</b><div><svg width="${v.length * s}" height="${v.diameter * s + 2}" aria-hidden="true"><path d="${outlinePath(x, s, { cy: (v.diameter * s) / 2 + 1 })}"/></svg><p>${mm(v.length)} × ${mm(v.diameter)}${v.weight === d.weight ? ', yours' : ''}</p></div></li>`;
+    return `<li class="${me ? 'me' : ''}"><b>${num(v.weight)}g</b><div><svg width="${v.length * s}" height="${v.diameter * s + 2}" aria-hidden="true"><path d="${outlinePath(x, s, { cy: (v.diameter * s) / 2 + 1 })}"/></svg><p>${mm(v.length)} × ${mm(v.diameter)}${note}</p></div></li>`;
   }).join('')}</ul>`;
 }
 
@@ -182,12 +193,16 @@ function gallery(el, d) {
 
 function mineForm(el, d) {
   const m = d.mine, set = m.setup || {};
-  el.innerHTML = `
+  const owned = d.shop && `<div><button class="btn" id="own">${m.owned ? 'Move back to Dart Depot' : `I bought these in ${num(d.weight)}g`}</button><p class="soft small" style="margin-top:8px">${m.owned ? 'Takes them off your rack. Your notes stay.' : 'Moves them onto your own rack.'}</p></div>`;
+  if (d.shelf === 'depot') {
+    el.innerHTML = `<label>Notes<textarea id="notes" placeholder="Tried them in the shop? Saw them on sale?">${esc(m.notes || '')}</textarea></label><p class="soft small" id="sync"></p>${owned}`;
+  } else   el.innerHTML = `
     <div><p style="font-weight:600">How do they feel?</p><div class="stars">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}" class="${n <= (m.rating || 0) ? 'on' : ''}" aria-label="${n} out of 5" aria-pressed="${n === m.rating}">★</button>`).join('')}</div></div>
     <label>Status<select id="status">${['', 'Playing with now', 'In the case', 'Backup', 'Retired', 'Lent out'].map((x) => `<option ${x === (m.status || '') ? 'selected' : ''} value="${x}">${x || 'Not set'}</option>`).join('')}</select></label>
     <div class="two">${[['points', 'My points'], ['stems', 'My stems'], ['flights', 'My flights']].map(([k, l]) => `<label>${l}<input type="text" id="set-${k}" value="${esc(set[k] || '')}" autocomplete="off"></label>`).join('')}</div>
     <label>Notes<textarea id="notes" placeholder="Grip, release, what you’d change…">${esc(m.notes || '')}</textarea></label>
-    <p class="soft small" id="sync"></p>`;
+    <p class="soft small" id="sync"></p>${owned || ''}`;
+  $('#own', el)?.addEventListener('click', () => { store.setOwned(d.id, !m.owned); toast(m.owned ? 'Back on the Dart Depot shelf' : 'Added to your rack'); });
   const sync = () => {
     $('#sync', el).textContent = { account: 'Saved to this page, on all your devices.', offline: 'Saved on this device. It will sync when the connection is back.', device: 'Saved on this device.' }[store.state.sync];
   };
@@ -199,8 +214,9 @@ function mineForm(el, d) {
       $$('[data-n]', el).forEach((x) => { x.classList.toggle('on', +x.dataset.n <= (n || 0)); x.setAttribute('aria-pressed', +x.dataset.n === n); });
     };
   });
-  $('#status', el).onchange = (e) => save({ status: e.target.value });
-  const text = () => save({ notes: $('#notes', el).value, setup: Object.fromEntries(['points', 'stems', 'flights'].map((k) => [k, $(`#set-${k}`, el).value.trim()])) });
+  const status = $('#status', el);
+  if (status) status.onchange = (e) => save({ status: e.target.value });
+  const text = () => save(!status ? { notes: $('#notes', el).value } : { notes: $('#notes', el).value, setup: Object.fromEntries(['points', 'stems', 'flights'].map((k) => [k, $(`#set-${k}`, el).value.trim()])) });
   const later = debounce(text, 500);
   $$('textarea,input[type=text]', el).forEach((x) => { x.oninput = later; x.onchange = text; });
   sync();

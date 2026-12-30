@@ -3,12 +3,12 @@ import { emptyFilters } from './filters.js';
 
 const KEY = 'barrel-room:view';
 export const MAX_PICKS = 5;
-const start = { filters: emptyFilters(), picks: [], scale: 'auto', align: 'nose', mode: 'stack', onlyDiff: false, exaggerate: false, ghosts: false };
+const start = { filters: emptyFilters(), depot: emptyFilters(), mapShelf: 'mine', weights: {}, picks: [], scale: 'auto', align: 'nose', mode: 'stack', onlyDiff: false, exaggerate: false, ghosts: false };
 
 function load() {
   try {
     const v = JSON.parse(localStorage.getItem(KEY)) || {};
-    return { ...start, ...v, filters: { ...emptyFilters(), ...(v.filters || {}) } };
+    return { ...start, ...v, filters: { ...emptyFilters(), ...(v.filters || {}) }, depot: { ...emptyFilters(), ...(v.depot || {}) }, weights: v.weights || {} };
   } catch { return structuredClone(start); }
 }
 export const view = load();

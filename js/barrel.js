@@ -1,7 +1,7 @@
 // Draws one barrel, nose left, at a given scale. Uses the photo cut-out when there is one and
 // falls back to a shaded drawing made from the profile, so the app still works without photos.
 import { presetProfile, hasSize, envelope } from './geometry.js';
-import { esc } from './util.js';
+import { esc, hex } from './util.js';
 
 let uid = 0;
 
@@ -25,13 +25,19 @@ function drawn(d, s) {
   const step = w / (d.profile.length - 1);
   const grooves = d.profile.map((r, i) => {
     const dip = env[i] - r;
-    return dip > 0.02 ? `<rect x="${(i * step - step / 2).toFixed(2)}" y="0" width="${step.toFixed(2)}" height="${h}" opacity="${Math.min(0.6, dip * 6).toFixed(2)}"/>` : '';
+    const deep = d.bands ? Math.min(0.28, dip * 2.5) : Math.min(0.6, dip * 6);
+    return dip > 0.02 ? `<rect x="${(i * step - step / 2).toFixed(2)}" y="0" width="${step.toFixed(2)}" height="${h}" opacity="${deep.toFixed(2)}"/>` : '';
   }).join('');
   const path = outlinePath(d, s, { cy: h / 2 });
+  // With colours traced from the photo: those run along the barrel, and light and shade go over the top.
+  const n = d.bands?.length;
+  const stops = d.bands?.map((c, i) => `<stop offset="${((i + 0.5) / n).toFixed(4)}" stop-color="${hex(c, '#888888')}"/>`).join('');
+  const light = [['#000', 0.55], ['#fff', 0.42], ['#000', 0.04], ['#fff', 0.2], ['#000', 0.62]];
+  const shade = [0, 0.24, 0.52, 0.72, 1];
   return `<svg class="barrel" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(d.name)} barrel, drawn to scale">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${tone.map((c, i) => `<stop offset="${[0, 0.22, 0.5, 0.72, 1][i]}" stop-color="${c}"/>`).join('')}</linearGradient>
+    <defs>${n ? `<linearGradient id="${id}b">${stops}</linearGradient>` : ''}<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${n ? light.map(([c, o], i) => `<stop offset="${shade[i]}" stop-color="${c}" stop-opacity="${o}"/>`).join('') : tone.map((c, i) => `<stop offset="${[0, 0.22, 0.5, 0.72, 1][i]}" stop-color="${c}"/>`).join('')}</linearGradient>
     <clipPath id="${id}c"><path d="${path}"/></clipPath></defs>
-    <g clip-path="url(#${id}c)"><rect width="${w}" height="${h}" fill="url(#${id})"/>${grooves}</g></svg>`;
+    <g clip-path="url(#${id}c)">${n ? `<rect width="${w}" height="${h}" fill="url(#${id}b)"/>` : ''}<rect width="${w}" height="${h}" fill="url(#${id})"/>${grooves}</g></svg>`;
 }
 
 /** Outline-only placeholder for a dart whose size isn't known yet. */

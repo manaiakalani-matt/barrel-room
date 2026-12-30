@@ -6,15 +6,17 @@ import { SHAPES, SAMPLES, volume, presetProfile } from '../js/geometry.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const { darts } = read('data/darts.json');
-const profiles = read('data/profiles.json');
+const depot = read('data/depot.json');
+const profiles = { ...read('data/profiles.json'), ...read('data/depot-profiles.json') };
+const everyDart = [...darts, ...depot.darts];
 const here = (p) => existsSync(new URL(`../${p}`, import.meta.url));
 
 test('ids are unique and safe in a link', () => {
-  assert.equal(new Set(darts.map((d) => d.id)).size, darts.length);
-  darts.forEach((d) => assert.match(d.id, /^[a-z0-9-]+$/));
+  assert.equal(new Set(everyDart.map((d) => d.id)).size, everyDart.length);
+  everyDart.forEach((d) => assert.match(d.id, /^[a-z0-9-]+$/));
 });
 
-for (const d of darts) {
+for (const d of everyDart) {
   test(`${d.brand} ${d.name}`, () => {
     assert.ok(d.brand && d.name && d.weight && d.summary);
     assert.match(d.colour.field, /^#[0-9a-f]{6}$/i);
@@ -25,14 +27,22 @@ for (const d of darts) {
     assert.ok(d.diameter > 5 && d.diameter < 10, 'diameter in mm');
     assert.ok(SHAPES.includes(d.shape), `shape must be one of ${SHAPES}`);
     // A custom dart has no published balance, so it may be unknown.
-    assert.ok(['Front', 'Centre', 'Rear', ...(d.custom ? [null] : [])].includes(d.balance));
+    assert.ok(['Front', 'Centre', 'Rear', ...(d.custom || d.notes.some((n) => /balance/.test(n)) ? [null] : [])].includes(d.balance));
     assert.ok(d.sources.length, 'needs a source');
     const own = d.variants.find((v) => v.weight === d.weight);
     assert.deepEqual([own.length, own.diameter], [d.length, d.diameter], 'headline size must match its own weight in variants');
-    const heavier = [...d.variants].sort((a, b) => a.weight - b.weight);
+    const heavier = d.variants.filter((v) => v.length).sort((a, b) => a.weight - b.weight);
     heavier.slice(1).forEach((v, i) => assert.ok(v.length * v.diameter ** 2 >= heavier[i].length * heavier[i].diameter ** 2, 'heavier versions should be bigger'));
-    assert.ok(here(d.image), d.image);
-    d.photos.forEach((p) => assert.ok(here(p.src), p.src));
+    if (d.shop) {
+      // Shop photos stay out of this public repo. These barrels are drawn from the outline and colours.
+      assert.ok(!d.image && !d.photos, 'no shop photos in the public data');
+      assert.ok(profiles[d.id].c.every((c) => /^#[0-9a-f]{6}$/.test(c)));
+      assert.match(d.shop.handle, /^[a-z0-9-]+$/);
+      assert.ok(d.shop.price > 0 && own.stock, 'has a price, and the weight shown first is in stock');
+    } else {
+      assert.ok(here(d.image), d.image);
+      d.photos.forEach((p) => assert.ok(here(p.src), p.src));
+    }
     const r = profiles[d.id].r;
     assert.equal(r.length, SAMPLES);
     assert.ok(Math.max(...r) <= 1.001 && Math.max(...r) > 0.98 && Math.min(...r) > 0.2);
@@ -40,11 +50,16 @@ for (const d of darts) {
 
   if (d.tungsten) test(`${d.name}: outline, size and tungsten agree with the weight`, () => {
     // Solid barrel at roughly the alloy's density. Real ones are drilled, so they weigh a bit less than this.
-    const density = { 80: 0.0150, 90: 0.0171, 95: 0.0180 }[d.tungsten];
+    const density = { 80: 0.0150, 85: 0.0160, 90: 0.0171, 95: 0.0180 }[d.tungsten];
     const solid = volume({ ...d, profile: profiles[d.id].r }) * density;
     assert.ok(solid / d.weight > 0.95 && solid / d.weight < 1.2, `solid weight ${solid.toFixed(1)} g against ${d.weight} g`);
   });
 }
+
+test('the shop shelf says where and when it was checked', () => {
+  assert.match(depot.shop.url, /^https:\/\//);
+  assert.match(depot.shop.checked, /^\d{4}-\d\d-\d\d$/);
+});
 
 test('preset shapes are valid profiles', () => SHAPES.forEach((s) => {
   const p = presetProfile(s);

@@ -13,3 +13,12 @@ Tap **+ Add a dart** on the rack. Without a photo cut-out it is drawn as a gener
 5. Compare the photo's length-to-width ratio (`photoRatio` in `data/profiles.json`) with the published one. More than 10% apart usually means the crop includes the point or stem, or the photo is another weight.
 6. Add the entry to `data/darts.json`. See [DATA.md](DATA.md).
 7. Run `npm test`.
+
+## On the Dart Depot shelf
+
+1. Copy an entry in `data/depot.json`. Take the handle, price, weights, stock and size table from the shop's product page. The weight shown first must be in stock and have a listed size.
+2. Add the product picture's address to `tools/image-sources.json`, and an entry with `"shelf": "depot"` to `tools/cutouts.json`.
+3. Run `python3 tools/cutout.py <folder> <id>`. The outline and colours go in `data/depot-profiles.json`. The photo cut-out goes in `private/`, which git ignores. Do not commit it.
+4. Run `npm test`.
+
+`npm run check-depot` updates prices and stock for every dart on the shelf.

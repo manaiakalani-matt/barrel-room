@@ -28,6 +28,22 @@ How far to trust them:
 - Widths in between come from a photo, sometimes a render of another weight. Most traced photos had length-to-width proportions within 5% of the published ones. Bunting Gen5 was furthest out, at about 9%.
 - A test checks each outline's volume against tungsten density and the stated weight. All fall within a plausible range for a drilled barrel.
 
+## The Dart Depot shelf
+
+`data/depot.json` holds `shop` (name, url, currency, date `checked`) and `darts`. A dart there has the same fields as in `darts.json`, with these differences:
+
+| Field | Meaning |
+| --- | --- |
+| `shop.handle` | The product's address at the shop: `<shop.url>/products/<handle>` |
+| `shop.price` | Price for the set, in New Zealand dollars |
+| `variants[].stock` | `true` in stock, `false` sold out, on the date checked |
+| `variants[].length`, `diameter` | `null` if the shop sells that weight but lists no size for it. The app then won't draw it |
+| `listOrder` | Best sellers first, as the shop ranked them when they were chosen |
+
+There is no `image` or `photos`. In `data/depot-profiles.json`, `r` is the outline and `c` is 240 colours from nose to rear, which `drawn()` in `js/barrel.js` shades to look round.
+
+Sizes, tungsten, balance, price and stock are the shop's. `shape` follows the shop's description where it gives one and otherwise the outline. `gripZones` were written by looking at the pictures. The shop's picture may show a different weight from the one listed, so its proportions can be a few percent out. The listed size always wins, and gaps over 6% are explained in `notes`.
+
 ## Calculated figures
 
 - **Balance point:** the centre of mass of the outline as a solid bar. It ignores the drilled ends, point, stem and flight, so it is an estimate for the bare barrel only. The `balance` field is the published description and can disagree.

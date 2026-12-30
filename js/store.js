@@ -2,16 +2,21 @@
 // darts added in the app).
 //
 // Library:  data/darts.json + data/profiles.json, read-only at runtime.
+// Shop:     data/depot.json + data/depot-profiles.json, darts for sale at The Dart Depot. They stay on
+//           their own shelf until the owner marks one as bought (`owned` in its personal record).
 // Personal: one record per dart id, kept in two places:
 //   1. localStorage, always, so the app opens instantly and works on any host;
 //   2. the Claude artifact database (collection "mine"), when the page runs there. That copy is the
 //      lasting one and syncs between devices. See docs/ARCHITECTURE.md.
 import { presetProfile } from './geometry.js';
+import { view } from './session.js';
 
 const KEY = 'barrel-room:mine';
 const COLLECTION = 'mine';
 const listeners = new Set();
 let library = [];
+let depot = [];
+export let shopInfo = {}; // {name, url, currency, checked}
 let profiles = {};
 let mine = {};       // { [dartId]: {rating, fav, status, notes, setup, specs, photos, added, dirty} }
 let db = null;
@@ -30,28 +35,48 @@ function saveLocal() {
 function build(base, rec) {
   const d = { ...base, ...(rec?.specs || {}) };
   d.mine = rec || {};
+  d.shelf = base.shop && !rec?.owned ? 'depot' : 'mine';
+  if (d.shelf === 'depot') {
+    d.price = base.shop.price;
+    // The weight being looked at. Each weight has its own published size.
+    const v = base.variants.find((x) => x.weight === view.weights[base.id] && x.length);
+    if (v) Object.assign(d, { weight: v.weight, length: v.length, diameter: v.diameter });
+  }
   const p = profiles[base.id];
   d.traced = !!p;
+  d.bands = p?.c;
   d.profile = p ? p.r : presetProfile(d.shape);
   return d;
 }
 
+/** The owner's darts: the library, anything bought from the shop shelf, and darts added in the app. */
 export function all() {
   const added = Object.entries(mine)
     .filter(([, r]) => r.added)
     .map(([id, r], i) => build({ id, listOrder: 1000 + i, custom: true, variants: [], notes: [], sources: [], colour: {}, ...r.added }, r));
-  return [...library.map((b) => build(b, mine[b.id])), ...added];
+  const bought = depot.filter((b) => mine[b.id]?.owned);
+  return [...[...library, ...bought].map((b) => build(b, mine[b.id])), ...added];
 }
-export const get = (id) => all().find((d) => d.id === id);
+/** Darts for sale that the owner hasn't bought. */
+export const shop = () => depot.filter((b) => !mine[b.id]?.owned).map((b) => build(b, mine[b.id]));
+export const get = (id) => all().find((d) => d.id === id) || shop().find((d) => d.id === id);
+
+/** Move a shop dart onto the owner's rack at the weight being viewed, or put it back. */
+export function setOwned(id, owned) {
+  const { weight, length, diameter } = get(id);
+  save(id, { owned, specs: owned ? { weight, length, diameter } : null });
+}
 
 export async function init() {
-  const [a, b] = await Promise.all(['data/darts.json', 'data/profiles.json'].map(async (u) => {
+  const [a, b, c, e] = await Promise.all(['data/darts.json', 'data/profiles.json', 'data/depot.json', 'data/depot-profiles.json'].map(async (u) => {
     const r = await fetch(u);
     if (!r.ok) throw new Error(`${u}: ${r.status}`);
     return r.json();
   }));
   library = a.darts;
-  profiles = b;
+  profiles = { ...b, ...e };
+  depot = c.darts;
+  shopInfo = c.shop;
   try { mine = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { mine = {}; }
   connect();
 }

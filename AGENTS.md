@@ -8,8 +8,9 @@ Read this before changing anything. `docs/` has the detail.
 2. **Never invent a spec.** Every figure in `data/darts.json` needs a source. Unknown is `null`, and the interface says "Not published". If sources disagree, choose one and explain it in `notes`.
 3. **Use the size for the owner's weight.** Other weights of the same dart have different diameters. The headline `length` and `diameter` must equal the matching row in `variants` (a test checks this).
 4. **This repository is public, and `main` is live.** GitHub Pages serves it at https://manaiakalani-matt.github.io/barrel-room/, so anything pushed to `main` is published. Never commit personal details, private notes or secrets. The owner knows the manufacturer photos are public without permission and has chosen to keep them. See Photos in `README.md` for how to remove them if asked.
-5. **Escape everything from data.** Views build HTML strings, so every value goes through `esc()`, colours through `hex()`, and links through `safeUrl()`.
-6. **No build step or dependencies.** Plain ES modules, one CSS file.
+5. **No shop photos in this repo.** Dart Depot barrels are drawn from a traced outline and colours (`data/depot-profiles.json`). The cut-out photos go in `private/`, which git ignores, and are only used in the owner's private copy. A test fails if `data/depot.json` gains an `image`.
+6. **Escape everything from data.** Views build HTML strings, so every value goes through `esc()`, colours through `hex()`, and links through `safeUrl()`.
+7. **No build step or dependencies.** Plain ES modules, one CSS file.
 
 ## Commands
 
@@ -17,6 +18,8 @@ Read this before changing anything. `docs/` has the detail.
 npm start             # serve on :8080
 npm test              # data checks and logic tests
 npm run build:public  # dist-public/, a copy with no photos
+npm run build:private # private/site/, the files that differ in the owner's private copy
+npm run check-depot   # refresh Dart Depot prices and stock (add -- --dry to only look)
 python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles (needs Pillow and numpy)
 ```
 
@@ -25,6 +28,7 @@ python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles 
 | To change | Edit |
 | --- | --- |
 | A dart's specs, colour or sources | `data/darts.json` |
+| A dart for sale, its price or stock | `data/depot.json` |
 | Measuring, balance or similarity | `js/geometry.js` (pure, tested) |
 | A filter or sort | `FACETS`, `RANGES`, `SORTS` in `js/filters.js` (pure, tested) |
 | Life size | `js/scale.js` |
@@ -32,10 +36,15 @@ python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles 
 | Saving and syncing | `js/store.js` |
 | A screen | `js/views/<name>.js` |
 
-Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns routing and decides when to redraw.
+Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns routing and decides when to redraw. The rack and Dart Depot screens are the same view: `render(el, 'mine' | 'depot')`.
+
+## Two shelves
+
+`store.all()` is the owner's darts. `store.shop()` is the Dart Depot shelf. `store.get(id)` finds either. Each dart has `shelf: 'mine' | 'depot'`. Keep them apart: counts, "your collection" wording and closest matches all rely on `all()` meaning owned darts only. "I bought these" sets `owned` in the personal record, which moves a shop dart onto the rack at the chosen weight.
 
 ## Traps
 
+- **Never call a view's own `render()` to update the page.** Use `redraw()` from `js/util.js`. `app.js` holds the resize handler for whatever it drew last, so a private redraw leaves it holding a dead one. That once broke the rack after turning the phone.
 - **Redraws while typing.** Saved data can arrive at any moment. `app.js` holds a redraw while a field has focus or the dialog is open. Forms save with `{ quiet: true }`. If you save from somewhere that may keep focus, update your own part of the page yourself, as `gallery()` does.
 - **Hash routes** may only use letters, digits and hyphens (`#dart-bolide-01`). The Claude host drops anything else.
 - **Inside Claude** there is no `alert`, `confirm`, `window.open`, download link or service worker. Deletes use "tap again" buttons.

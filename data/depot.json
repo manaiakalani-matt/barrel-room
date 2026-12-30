@@ -1,0 +1,1961 @@
+{
+  "shop": {
+    "name": "The Dart Depot",
+    "url": "https://www.thedartdepot.co.nz",
+    "currency": "NZD",
+    "checked": "2026-12-30"
+  },
+  "darts": [
+    {
+      "id": "javelin",
+      "listOrder": 501,
+      "brand": "Red Dragon",
+      "name": "Javelin",
+      "player": null,
+      "range": null,
+      "weight": 22,
+      "length": 54.6,
+      "diameter": 6.35,
+      "tungsten": 85,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 4,
+      "gripType": "Square grooves",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Short rounded nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Wide square bands the whole way"
+        },
+        {
+          "at": "Rear",
+          "what": "Long smooth section with the logo"
+        }
+      ],
+      "finish": "Natural, silver",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "TRX nylon, short",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Hardcore",
+        "shape": "Standard"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 20,
+          "length": 54.6,
+          "diameter": 6.35,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 22,
+          "length": 54.6,
+          "diameter": 6.35,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 54.6,
+          "diameter": 6.45,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 54.6,
+          "diameter": 6.6,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "Very long and very slim, for the lowest price here. The smooth tail gives you a clear place to stop.",
+      "colour": {
+        "field": "#c2181e",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "javelin-85-tungsten-darts",
+        "price": 80.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/javelin-85-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "razor-edge-original",
+      "listOrder": 502,
+      "brand": "Red Dragon",
+      "name": "Razor Edge Original",
+      "player": null,
+      "range": null,
+      "weight": 23,
+      "length": 50.8,
+      "diameter": 6.6,
+      "tungsten": 85,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 5,
+      "gripType": "Razor edge buttress grooves",
+      "gripFeatures": [
+        "Buttress"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long smooth cone"
+        },
+        {
+          "at": "Middle",
+          "what": "Sharp stepped edges the whole way"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth taper with the logo"
+        }
+      ],
+      "finish": "Natural, silver",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Nitrotech, medium",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Hardcore",
+        "shape": "Standard"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50.8,
+          "diameter": 6.6,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50.8,
+          "diameter": 6.8,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 50.8,
+          "diameter": 6.9,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 28,
+          "length": null,
+          "diameter": null,
+          "sku": null,
+          "stock": false
+        }
+      ],
+      "summary": "The most aggressive grip rating here, 5 out of 5. One to try if your fingers ever slip.",
+      "colour": {
+        "field": "#1aa7cf",
+        "ink": "#04161c",
+        "accent": "#04161c"
+      },
+      "shop": {
+        "handle": "razor-edge-original-85-tungsten-darts",
+        "price": 110.0
+      },
+      "notes": [
+        "The product photo looks about 8% stockier than the listed size. The listed size is what is drawn."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/razor-edge-original-85-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "aspinall-g2",
+      "listOrder": 503,
+      "brand": "Target",
+      "name": "Aspinall G2",
+      "player": "Nathan Aspinall",
+      "aliases": [
+        "The Asp"
+      ],
+      "range": null,
+      "weight": 24,
+      "length": 50,
+      "diameter": 7.05,
+      "tungsten": 95,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Milled front, ringed rear",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose into a milled snakeskin panel"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth band with the Target logo"
+        },
+        {
+          "at": "Rear",
+          "what": "Close red and silver rings"
+        }
+      ],
+      "finish": "Red PVD grooves, silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Point",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Pro Grip, short",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "The Asp G2",
+        "shape": "No.2"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50,
+          "diameter": 6.8,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 23,
+          "length": null,
+          "diameter": null,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.05,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 52,
+          "diameter": 7.25,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "95% tungsten, like your Bunting. Milled snakeskin up front, then classic rings at the back.",
+      "colour": {
+        "field": "#8e1220",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "nathan-aspinall-g2-sp-95-tungsten-darts",
+        "price": 250.0
+      },
+      "notes": [
+        "The shop has 23g in stock but does not list its size, so the 24g is drawn."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/nathan-aspinall-g2-sp-95-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "fire-dragon",
+      "listOrder": 504,
+      "brand": "One80",
+      "name": "Fire Dragon",
+      "player": null,
+      "range": null,
+      "weight": 24,
+      "length": 53.1,
+      "diameter": 6.3,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Fine rings",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Five wide rings to find by touch"
+        },
+        {
+          "at": "Middle",
+          "what": "Silver logo band"
+        },
+        {
+          "at": "Rear",
+          "what": "Fine rings, then a smooth tail"
+        }
+      ],
+      "finish": "Bronze coating",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": null,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Proplast Vice",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "One80 Dragon",
+        "shape": "Standard"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 24,
+          "length": 53.1,
+          "diameter": 6.3,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 56,
+          "diameter": 6.35,
+          "sku": null,
+          "stock": false
+        }
+      ],
+      "summary": "Extra slim with a bronze coating. The shop says it is shaped for players who rest the dart on their thumb.",
+      "colour": {
+        "field": "#d08a58",
+        "ink": "#1c0e05",
+        "accent": "#1c0e05"
+      },
+      "shop": {
+        "handle": "one80-fire-dragon",
+        "price": 135.0
+      },
+      "notes": [
+        "The product photo looks about 14% slimmer than the listed size. The listed size is what is drawn."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/one80-fire-dragon",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "hydro-01",
+      "listOrder": 505,
+      "brand": "Target",
+      "name": "Hydro 01",
+      "range": "Hydro",
+      "player": null,
+      "weight": 24,
+      "length": 50,
+      "diameter": 6.65,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Radial grooves",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long smooth nose, then even rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth logo band, then wide scooped cuts"
+        },
+        {
+          "at": "Rear",
+          "what": "Tight rings to the tail"
+        }
+      ],
+      "finish": "Brushed, silver",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Smooth",
+        "length": null,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Pro Grip Tag",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Pro Ultra Hydro",
+        "shape": "No.6"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50,
+          "diameter": 6.45,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 23,
+          "length": null,
+          "diameter": null,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 6.65,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "The straight one in the Hydro range. Shorter than your Hydro 03, with more going on under the fingers.",
+      "colour": {
+        "field": "#12b3a4",
+        "ink": "#03201d",
+        "accent": "#03201d"
+      },
+      "shop": {
+        "handle": "hydro-sp01-90-tungsten-darts",
+        "price": 95.0
+      },
+      "notes": [
+        "The shop has 23g in stock but does not list its size, so the 24g is drawn.",
+        "The shop tags it centre-weighted. Its description says the taper gives a front-weighted balance."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/hydro-sp01-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "josh-rock-g1",
+      "listOrder": 506,
+      "brand": "Target",
+      "name": "Josh Rock G1",
+      "player": "Josh Rock",
+      "aliases": [
+        "Rocky"
+      ],
+      "range": null,
+      "weight": 23,
+      "length": 52.8,
+      "diameter": 6.5,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": null,
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Milled cells and rings",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long smooth nose into milled gold lines"
+        },
+        {
+          "at": "Middle",
+          "what": "Blue and silver rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Raised gold hexagons"
+        }
+      ],
+      "finish": "Blue and gold, silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Storm Nano",
+        "length": 26,
+        "colour": "Gold"
+      },
+      "stem": {
+        "name": "Pro Grip Tag, short",
+        "length": 34,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Josh Rock",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 52.8,
+          "diameter": 6.4,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 52.8,
+          "diameter": 6.5,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 52.8,
+          "diameter": 6.6,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 52.8,
+          "diameter": 6.7,
+          "sku": null,
+          "stock": false
+        }
+      ],
+      "summary": "Rings up front and raised hexagon cells at the back, so the two ends feel completely different.",
+      "colour": {
+        "field": "#1d3f94",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "josh-rock-g1-sp-90-tungsten-darts",
+        "price": 250.0
+      },
+      "notes": [
+        "The shop does not list a balance."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/josh-rock-g1-sp-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "exo-02",
+      "listOrder": 507,
+      "brand": "Target",
+      "name": "EXO 02",
+      "range": "EXO",
+      "player": null,
+      "weight": 22,
+      "length": 50.5,
+      "diameter": 6.65,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Radial grooves",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth cone, then stepped rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Fine rings split by dark grooves"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth logo tail"
+        }
+      ],
+      "finish": "Natural, silver",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Point",
+        "length": null,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Pro Grip, short",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Pro Ultra EXO",
+        "shape": "No.6"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50.5,
+          "diameter": 6.65,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50.5,
+          "diameter": 6.9,
+          "sku": null,
+          "stock": false
+        }
+      ],
+      "summary": "A long tapered front with evenly spaced dark grooves. A simple all-rounder at a fair price.",
+      "colour": {
+        "field": "#dedbd2",
+        "ink": "#15140f",
+        "accent": "#15140f"
+      },
+      "shop": {
+        "handle": "exo-sp02-90-tungsten-darts",
+        "price": 110.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/exo-sp02-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "hydro-02",
+      "listOrder": 508,
+      "brand": "Target",
+      "name": "Hydro 02",
+      "range": "Hydro",
+      "player": null,
+      "weight": 23,
+      "length": 50.5,
+      "diameter": 6.5,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Radial grooves",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long smooth nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Ring clusters between smooth bands"
+        },
+        {
+          "at": "Rear",
+          "what": "Even rounded rings"
+        }
+      ],
+      "finish": "Brushed, silver",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Smooth",
+        "length": null,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Pro Grip Tag",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Pro Ultra Hydro",
+        "shape": "No.6"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 21,
+          "length": 50.5,
+          "diameter": 6.25,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 50.5,
+          "diameter": 6.5,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 50.5,
+          "diameter": 6.7,
+          "sku": null,
+          "stock": false
+        }
+      ],
+      "summary": "Same family as your Hydro 03, but shorter, lighter and slimmer, with its rings grouped in clusters.",
+      "colour": {
+        "field": "#0b7770",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "hydro-sp02-90-tungsten-darts",
+        "price": 95.0
+      },
+      "notes": [
+        "Shape: the shop's description says torpedo. Its product tag says straight."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/hydro-sp02-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "tribal-weapon-toki",
+      "listOrder": 509,
+      "brand": "Shot",
+      "name": "Tribal Weapon Toki",
+      "shortName": "Toki",
+      "range": "Tribal Weapon",
+      "player": null,
+      "weight": 26,
+      "length": 52,
+      "diameter": 7.6,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 4,
+      "gripType": "Shark cut and V milling",
+      "gripFeatures": [
+        "Shark",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Shark fins with V-shaped milling"
+        },
+        {
+          "at": "Middle",
+          "what": "Shark fins into dark ring grooves"
+        },
+        {
+          "at": "Rear",
+          "what": "A shallow scallop that anchors the fingers"
+        }
+      ],
+      "finish": "Natural, silver and black",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Toki",
+        "shape": "Shape"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": null,
+          "diameter": null,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.5,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 26,
+          "length": 52,
+          "diameter": 7.6,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 28,
+          "length": 54,
+          "diameter": 7.6,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "Made in Katikati. Very grippy, with shark fins at the front and a finger scallop at the back.",
+      "colour": {
+        "field": "#1f5c4a",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "tribal-weapon-toki-90-tungsten-darts",
+        "price": 100.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/tribal-weapon-toki-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "redux-01",
+      "listOrder": 510,
+      "brand": "Target",
+      "name": "Redux 01",
+      "range": "Redux",
+      "player": null,
+      "weight": 22,
+      "length": 53,
+      "diameter": 6.4,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Pixel cut",
+      "gripFeatures": [
+        "Pixel",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth cone, then fine rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Six bands of pixel cuts"
+        },
+        {
+          "at": "Rear",
+          "what": "Logo band, then close rings"
+        }
+      ],
+      "finish": "Black PVD, re-machined",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss DX",
+        "length": null,
+        "colour": "Gold"
+      },
+      "stem": {
+        "name": "Pro Grip Tag",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Pro Ultra Redux",
+        "shape": "No.6"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 53,
+          "diameter": 6.4,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 53,
+          "diameter": 6.5,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 24,
+          "length": 53,
+          "diameter": 6.6,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 53,
+          "diameter": 6.8,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "The pixel grip from your Redux 02 on a long, slim, straight barrel. Same feel, very different throw.",
+      "colour": {
+        "field": "#e3cf9f",
+        "ink": "#17130a",
+        "accent": "#17130a"
+      },
+      "shop": {
+        "handle": "redux-sp01-90-tungsten-darts",
+        "price": 225.0
+      },
+      "notes": [
+        "The shop tags it centre-weighted. Its description mentions a front-weighted feel."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/redux-sp01-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "badlands-krush",
+      "listOrder": 511,
+      "brand": "Shot",
+      "name": "Badlands Krush",
+      "shortName": "Krush",
+      "range": "Badlands",
+      "player": null,
+      "weight": 22,
+      "length": 47,
+      "diameter": 7.2,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripType": "Shark cut and milling",
+      "gripFeatures": [
+        "Shark",
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Angled rings cut through with milling"
+        },
+        {
+          "at": "Middle",
+          "what": "Shark cuts in three chunky sections"
+        },
+        {
+          "at": "Rear",
+          "what": "Short milled ring band"
+        }
+      ],
+      "finish": "Natural, silver and black",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Shot Lock, in between",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Krush",
+        "shape": "Shape"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 47,
+          "diameter": 7.2,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 7.3,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 24,
+          "length": 48,
+          "diameter": 7.5,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 26,
+          "length": 50,
+          "diameter": 7.7,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 28,
+          "length": 53,
+          "diameter": 7.8,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "Made in Katikati. Big shark cuts in the middle, with a milled nose for finding the front.",
+      "colour": {
+        "field": "#8a4f1f",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "badlands-krush-90-tungsten-darts",
+        "price": 99.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/badlands-krush-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "redux-03",
+      "listOrder": 512,
+      "brand": "Target",
+      "name": "Redux 03",
+      "range": "Redux",
+      "player": null,
+      "weight": 22,
+      "length": 52,
+      "diameter": 6.8,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Pixel cut",
+      "gripFeatures": [
+        "Pixel",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rounded smooth nose, then rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Six bands of pixel cuts"
+        },
+        {
+          "at": "Rear",
+          "what": "Logo band, then close rings"
+        }
+      ],
+      "finish": "Black PVD, re-machined",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss DX",
+        "length": null,
+        "colour": "Gold"
+      },
+      "stem": {
+        "name": "Pro Grip Tag",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Pro Ultra Redux",
+        "shape": "No.6"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 52,
+          "diameter": 6.8,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 52,
+          "diameter": 7.2,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 52,
+          "diameter": 7.6,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "The longer torpedo in the Redux range. It carries more weight up front than Redux 01.",
+      "colour": {
+        "field": "#b89a5e",
+        "ink": "#140f04",
+        "accent": "#140f04"
+      },
+      "shop": {
+        "handle": "redux-sp03-90-tungsten-darts",
+        "price": 225.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/redux-sp03-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "scope-03",
+      "listOrder": 513,
+      "brand": "Target",
+      "name": "Scope 03",
+      "range": "Scope",
+      "player": null,
+      "weight": 23,
+      "length": 45,
+      "diameter": 7.7,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Radial and nano grooves",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth cone and a red ring, then soft ridges"
+        },
+        {
+          "at": "Middle",
+          "what": "Milled viewfinder panel"
+        },
+        {
+          "at": "Rear",
+          "what": "Fine ridges and a second red ring"
+        }
+      ],
+      "finish": "Sandblasted black PVD",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Swiss Point",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Pro Grip Tag, short",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Scope",
+        "shape": "No.6"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 45,
+          "diameter": 7.7,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 45,
+          "diameter": 7.9,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "Short, fat and matte black, styled on a camera lens. Same width as your Redux 02 to within a hair.",
+      "colour": {
+        "field": "#3a3a3e",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "scope-sp03-90-tungsten-darts",
+        "price": 190.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/scope-sp03-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "price-blue-original",
+      "listOrder": 514,
+      "brand": "Red Dragon",
+      "name": "Price Blue Original",
+      "player": "Gerwyn Price",
+      "aliases": [
+        "The Iceman"
+      ],
+      "range": null,
+      "weight": 24,
+      "length": 50.8,
+      "diameter": 6.65,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Centre",
+      "nose": "Elliptical",
+      "gripLevel": 4,
+      "gripType": "Buttress grooves and wave milling",
+      "gripFeatures": [
+        "Buttress",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth rounded nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Pairs of blue grooves, then deep blue chevrons"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth taper with the logo"
+        }
+      ],
+      "finish": "Blue grooves, silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Nitro Flite, short",
+        "length": null,
+        "colour": "Blue"
+      },
+      "flight": {
+        "name": "Nitro Flite Blue",
+        "shape": "Not listed"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50.8,
+          "diameter": 6.45,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 24,
+          "length": 50.8,
+          "diameter": 6.65,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 50.8,
+          "diameter": 6.9,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "The barrel Gerwyn Price won the World Championship with. Big blue chevrons mark the rear grip.",
+      "colour": {
+        "field": "#1a5fe0",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "gerwyn-price-blue-original-switch-points-90-tungsten-darts",
+        "price": 230.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/gerwyn-price-blue-original-switch-points-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "clayton-hiraeth",
+      "listOrder": 515,
+      "brand": "Red Dragon",
+      "name": "Clayton Hiraeth",
+      "player": "Jonny Clayton",
+      "aliases": [
+        "The Ferret"
+      ],
+      "range": null,
+      "weight": 23,
+      "length": 50.8,
+      "diameter": 6.7,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripType": "Dual grooves",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Raw smooth cone with raised ridges"
+        },
+        {
+          "at": "Middle",
+          "what": "Milled band, then three red rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Milled band and a ridged tail"
+        }
+      ],
+      "finish": "Raw shot-blast, dark grey",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Switch Point",
+        "name": "Chain Pro",
+        "length": 37.5,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Nitro Flite, short",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Nitro Flite Kite",
+        "shape": "Kite"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50.8,
+          "diameter": 6.5,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 50.8,
+          "diameter": 6.7,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "A raw, dark shot-blast finish with milled bands either side of three red rings.",
+      "colour": {
+        "field": "#5c1418",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "jonny-clayton-hiraeth-switch-points-90-tungsten-darts",
+        "price": 215.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/jonny-clayton-hiraeth-switch-points-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "bullhitters-v1",
+      "listOrder": 516,
+      "brand": "Red Dragon",
+      "name": "Bullhitters V1",
+      "player": null,
+      "range": null,
+      "weight": 23,
+      "length": 53,
+      "diameter": 6.4,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 4,
+      "gripType": "Atom grip and round grooves",
+      "gripFeatures": [
+        "Atom",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth rounded nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Raised atom dots"
+        },
+        {
+          "at": "Rear",
+          "what": "Close rounded rings"
+        }
+      ],
+      "finish": "Black PVD",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Nitrotech, medium",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Hardcore",
+        "shape": "Standard"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 53,
+          "diameter": 6.4,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "Long and slim. Raised dots grip the front fingers, and smooth rings let go at the back.",
+      "colour": {
+        "field": "#1f7a3d",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "bullhitters-v1-90-tungsten-darts",
+        "price": 180.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/bullhitters-v1-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "mvg-signature-sp",
+      "listOrder": 517,
+      "brand": "Winmau",
+      "name": "MvG Signature SP",
+      "player": "Michael van Gerwen",
+      "aliases": [
+        "Mighty Mike"
+      ],
+      "range": null,
+      "weight": 23,
+      "length": 53,
+      "diameter": 6.3,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripType": "Atom grip, shot blast",
+      "gripFeatures": [
+        "Atom",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Plain shot-blast nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Atom dots between silver rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Long plain shot-blast tail"
+        }
+      ],
+      "finish": "Shot-blast grey, silver rings",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth",
+        "length": 28,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Not listed",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "MvG",
+        "shape": "Not listed"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 53,
+          "diameter": 6.3,
+          "sku": null,
+          "stock": false
+        },
+        {
+          "weight": 23,
+          "length": 53,
+          "diameter": 6.3,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 53,
+          "diameter": 6.4,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "The exact spec Michael van Gerwen throws. The slimmest 23g barrel on either shelf.",
+      "colour": {
+        "field": "#b4dc14",
+        "ink": "#131a02",
+        "accent": "#131a02"
+      },
+      "shop": {
+        "handle": "mvg-signature-edition-switch-points-90-tungsten-darts",
+        "price": 200.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/mvg-signature-edition-switch-points-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "van-veen-axis-se",
+      "listOrder": 518,
+      "brand": "Red Dragon",
+      "name": "Van Veen Axis SE",
+      "player": "Gian van Veen",
+      "aliases": [
+        "GVV"
+      ],
+      "range": null,
+      "weight": 23,
+      "length": 48.3,
+      "diameter": 6.8,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 4,
+      "gripType": "Milled grooves",
+      "gripFeatures": [
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth silver nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Milled teeth over black"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth logo band, then two more rows"
+        }
+      ],
+      "finish": "Black and silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Nitrotech, short",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Hardcore",
+        "shape": "Standard"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 21,
+          "length": 48.3,
+          "diameter": 6.6,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 48.3,
+          "diameter": 6.8,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "Chunky milled teeth on a mid-length barrel. The shop lists this set as signed by Gian van Veen.",
+      "colour": {
+        "field": "#ff7a00",
+        "ink": "#1a0c00",
+        "accent": "#1a0c00"
+      },
+      "shop": {
+        "handle": "gian-van-veen-axis-se-90-tungsten-darts",
+        "price": 170.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/gian-van-veen-axis-se-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "zen-scallop",
+      "listOrder": 519,
+      "brand": "Shot",
+      "name": "Zen Scallop",
+      "range": "Zen",
+      "player": null,
+      "weight": 23,
+      "length": 50,
+      "diameter": 7.4,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripType": "Grooves, rings and micro shark",
+      "gripFeatures": [
+        "Rings",
+        "Shark"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Micro shark cuts on the nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Rings into a shallow dip"
+        },
+        {
+          "at": "Rear",
+          "what": "A second rise that anchors the fingers"
+        }
+      ],
+      "finish": "Black",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Zen Infinity",
+        "shape": "Small standard"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 7.4,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.5,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7.6,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "From the same Zen range as your Tanto, but shaped with a dip that steers your fingers to one spot.",
+      "colour": {
+        "field": "#efe4d0",
+        "ink": "#17120a",
+        "accent": "#17120a"
+      },
+      "shop": {
+        "handle": "zen-scallop-90-tungsten-darts",
+        "price": 160.0
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/zen-scallop-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    },
+    {
+      "id": "zen-bomber",
+      "listOrder": 520,
+      "brand": "Shot",
+      "name": "Zen Bomber",
+      "range": "Zen",
+      "player": null,
+      "weight": 23,
+      "length": 37,
+      "diameter": 8.5,
+      "tungsten": 90,
+      "shape": "Bomb",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripType": "Grooves and rings",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Stepped rings up a steep nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Wide smooth grooves over the belly"
+        },
+        {
+          "at": "Rear",
+          "what": "Rings easing down to the stem"
+        }
+      ],
+      "finish": "Black",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Zen Infinity",
+        "shape": "Small standard"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 37,
+          "diameter": 8.5,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 38,
+          "diameter": 8.5,
+          "sku": null,
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 41,
+          "diameter": 8.5,
+          "sku": null,
+          "stock": true
+        }
+      ],
+      "summary": "Only 37 mm long and 8.5 mm wide. Shorter and fatter than anything you own.",
+      "colour": {
+        "field": "#f2b5a7",
+        "ink": "#220b05",
+        "accent": "#220b05"
+      },
+      "shop": {
+        "handle": "zen-bomber-90-tungsten-darts",
+        "price": 160.0
+      },
+      "notes": [
+        "Balance: the spec list says front. The product tag says centre."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/zen-bomber-90-tungsten-darts",
+          "covers": "Sizes, stock, price and description"
+        }
+      ]
+    }
+  ]
+}

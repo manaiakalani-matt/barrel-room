@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { diameterAt, widestAt, balancePoint, similarity, mostSimilar, describeDifference, volume, SAMPLES } from '../js/geometry.js';
-import { apply, facetCounts, emptyFilters, activeCount, bounds } from '../js/filters.js';
+import { apply, matches, facetCounts, emptyFilters, activeCount, bounds } from '../js/filters.js';
 import { outlinePath, barrel } from '../js/barrel.js';
 
 const flat = Array(SAMPLES).fill(1);
@@ -62,4 +62,19 @@ test('facet counts ignore their own facet but respect the others', () => {
   assert.equal(facetCounts(set, f, 'brand').find((x) => x.value === 'X').count, 0);
   assert.equal(activeCount(f), 1);
   assert.deepEqual(bounds(set, 'length'), [44, 50]);
+});
+
+test('a shop dart matches every weight in stock, an owned one only its own', () => {
+  const variants = [{ weight: 22, stock: true }, { weight: 24, stock: true }, { weight: 26, stock: false }];
+  const f = (w) => ({ ...emptyFilters(), facets: { weight: [w] } });
+  const shop = { shelf: 'depot', weight: 22, variants, gripFeatures: [] };
+  assert.ok(matches(shop, f('24g')));
+  assert.ok(!matches(shop, f('26g')));
+  assert.ok(!matches({ ...shop, shelf: 'mine' }, f('24g')));
+});
+
+test('price sorts and filters only darts that have one', () => {
+  const a = { price: 200, listOrder: 1 }, b = { price: 90, listOrder: 2 };
+  assert.deepEqual(apply([a, b], { ...emptyFilters(), sort: 'cheap' }).map((d) => d.price), [90, 200]);
+  assert.equal(apply([a, b, { listOrder: 3 }], { ...emptyFilters(), ranges: { price: [0, 119] } }).length, 1);
 });

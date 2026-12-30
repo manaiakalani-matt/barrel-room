@@ -2,11 +2,13 @@
 import { balancePoint, slimness, hasSize } from './geometry.js';
 
 const uniq = (a) => [...new Set(a)];
+// A shop dart counts as every weight that's in stock. An owned one is just the weight you have.
+const weights = (d) => (d.shelf === 'depot' ? d.variants.filter((v) => v.stock).map((v) => v.weight) : d.weight ? [d.weight] : []);
 
 // Each facet returns the list of values a dart has for it.
 export const FACETS = {
   brand: { label: 'Brand', of: (d) => [d.brand] },
-  weight: { label: 'Weight', of: (d) => (d.weight ? [`${d.weight}g`] : []) },
+  weight: { label: 'Weight', of: (d) => weights(d).map((w) => `${w}g`) },
   shape: { label: 'Shape', of: (d) => (d.shape ? [d.shape] : []) },
   balance: { label: 'Balance', of: (d) => (d.balance ? [d.balance] : []) },
   grip: { label: 'Grip', of: (d) => d.gripFeatures || [] },
@@ -16,19 +18,24 @@ export const FACETS = {
 };
 
 export const RANGES = {
+  price: { label: 'Price', unit: 'NZD', step: 5 },
   length: { label: 'Barrel length', unit: 'mm', step: 0.5 },
   diameter: { label: 'Maximum diameter', unit: 'mm', step: 0.05 },
 };
 
 export const SORTS = {
-  list: { label: 'My list order', by: (d) => d.listOrder, dir: 1 },
+  list: { label: 'My list order', depotLabel: 'Best sellers first', by: (d) => d.listOrder, dir: 1 },
+  cheap: { label: 'Cheapest first', on: 'depot', by: (d) => d.price, dir: 1 },
+  dear: { label: 'Dearest first', on: 'depot', by: (d) => d.price, dir: -1 },
+  alike: { label: 'Most like mine', on: 'depot', by: (d) => d.match?.score, dir: -1 },
+  fresh: { label: 'Least like mine', on: 'depot', by: (d) => d.match?.score, dir: 1 },
   long: { label: 'Longest first', by: (d) => d.length, dir: -1 },
   short: { label: 'Shortest first', by: (d) => d.length, dir: 1 },
   fat: { label: 'Fattest first', by: (d) => d.diameter, dir: -1 },
   slim: { label: 'Slimmest first', by: (d) => d.diameter, dir: 1 },
   heavy: { label: 'Heaviest first', by: (d) => d.weight, dir: -1 },
   front: { label: 'Most front-weighted', by: (d) => (hasSize(d) ? balancePoint(d) / d.length : null), dir: 1 },
-  rating: { label: 'My rating', by: (d) => d.mine?.rating || null, dir: -1 },
+  rating: { label: 'My rating', on: 'mine', by: (d) => d.mine?.rating || null, dir: -1 },
   ratio: { label: 'Slimmest for its length', by: slimness, dir: -1 },
 };
 
@@ -44,7 +51,7 @@ export function bounds(darts, key) {
 
 const text = (d) =>
   [d.brand, d.name, d.range, d.player, ...(d.aliases || []), d.shape, d.balance, d.gripType,
-    ...(d.gripFeatures || []), d.finish, `${d.weight}g`, d.point?.system, d.mine?.notes]
+    ...(d.gripFeatures || []), d.finish, ...weights(d).map((w) => `${w}g`), d.point?.system, d.mine?.notes]
     .filter(Boolean).join(' ').toLowerCase();
 
 export function matches(d, f, skipFacet) {
