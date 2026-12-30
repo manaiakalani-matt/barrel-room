@@ -54,6 +54,7 @@ label input,label select,label textarea{margin-top:4px;font-weight:400}
 .bar .find{flex:1 1 200px}.bar select{width:auto;flex:0 1 210px}
 .quick{display:flex;gap:8px;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:none}
 .quick>*{flex:none}
+#rows{overflow-x:clip} /* on a narrow phone a 55 mm barrel at life size is wider than the screen */
 .ruler{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);height:34px;overflow:hidden}
 .ruler svg{display:block;position:absolute;left:0;top:0}
 .ruler text{font:600 12px Archivo,sans-serif;fill:var(--ink)}.ruler line{stroke:var(--ink)}

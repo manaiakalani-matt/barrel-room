@@ -7,6 +7,7 @@ import * as dart from './views/dart.js';
 import * as compare from './views/compare.js';
 import * as map from './views/map.js';
 import { restoreDraft } from './views/edit.js';
+import { SHOPS } from './shops.js';
 
 const el = $('#view');
 let live = {};
@@ -16,8 +17,11 @@ const scrolls = {};
 
 function route() {
   const h = location.hash.slice(1) || 'rack';
-  if (h.startsWith('dart-')) return [store.get(h.slice(5))?.shelf === 'depot' ? 'depot' : 'rack', () => dart.render(el, h.slice(5))];
-  if (h === 'depot') return ['depot', () => rack.render(el, 'depot')];
+  if (h.startsWith('dart-')) {
+    const d = store.get(h.slice(5));
+    return [d?.forSale ? d.shelf : 'rack', () => dart.render(el, h.slice(5))];
+  }
+  if (Object.hasOwn(SHOPS, h)) return [h, () => rack.render(el, h)];
   if (h === 'compare') return ['compare', () => compare.render(el)];
   if (h === 'map') return ['map', () => map.render(el)];
   return ['rack', () => rack.render(el)];
@@ -32,7 +36,7 @@ function show() {
   live = draw() || {};
   drawTray();
   stale = false;
-  if (moved) { scrollTo(0, ['#rack', '#depot', '#map'].includes(hash) ? scrolls[hash] || 0 : 0); if (lastHash) el.focus({ preventScroll: true }); }
+  if (moved) { scrollTo(0, ['#rack', '#map', ...Object.keys(SHOPS).map((k) => `#${k}`)].includes(hash) ? scrolls[hash] || 0 : 0); if (lastHash) el.focus({ preventScroll: true }); }
   lastHash = hash;
 }
 // Remember where the rack was scrolled to, so coming back from a dart lands in the same place.

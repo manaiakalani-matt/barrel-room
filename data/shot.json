@@ -1,0 +1,4304 @@
+{
+  "shop": {
+    "name": "Shot Darts",
+    "url": "https://shotdarts.co.nz",
+    "list": "turbo-point-darts",
+    "currency": "NZD",
+    "checked": "2026-12-30"
+  },
+  "darts": [
+    {
+      "id": "shot-darkstar",
+      "listOrder": 701,
+      "brand": "Shot",
+      "name": "Future Knights Darkstar",
+      "shortName": "Darkstar",
+      "player": null,
+      "range": "Future Knights",
+      "weight": 23,
+      "length": 47,
+      "diameter": 7.6,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 5,
+      "gripLevelSource": "Shot",
+      "gripType": "Halberd: faceted peaks between rings",
+      "gripFeatures": [
+        "Milled",
+        "Shark",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rings over a hidden shark cut"
+        },
+        {
+          "at": "Middle",
+          "what": "Halberd: 45-degree peaks, 197 facets in all"
+        },
+        {
+          "at": "Rear",
+          "what": "Milled slots, then fine gold rings"
+        }
+      ],
+      "finish": "Blue and gold",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Gold"
+      },
+      "stem": {
+        "name": "Koi Carbon",
+        "length": null
+      },
+      "flight": {
+        "name": "Future Knights Darkstar",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "KSTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 47,
+          "diameter": 7.6,
+          "sku": "KSTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 49,
+          "diameter": 7.6,
+          "sku": "KSTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7.6,
+          "sku": "KSTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "Wide body, maximum bite. The faceted middle is the hook, and it rates 5 out of 5 for grip.",
+      "colour": {
+        "field": "#1c3f94",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "future-knights-darkstar-turbo-point-90-steel-tip-darts",
+        "price": 215.95,
+        "was": 269.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/future-knights-darkstar-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-tova",
+      "listOrder": 702,
+      "brand": "Shot",
+      "name": "Badlands Tova",
+      "shortName": "Tova",
+      "player": null,
+      "range": "Badlands",
+      "weight": 23,
+      "length": 49,
+      "diameter": 7.5,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Short and rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Tread rings",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Close rings on the nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Tread pattern: flat 45-degree milling, offset side to side"
+        },
+        {
+          "at": "Rear",
+          "what": "Plain blue rings"
+        }
+      ],
+      "finish": "Blue and silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Viking Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon",
+        "length": null
+      },
+      "flight": {
+        "name": "Badlands Tova",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "BTTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 7.5,
+          "sku": "BTTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.5,
+          "sku": "BTTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 51,
+          "diameter": 7.6,
+          "sku": "BTTP-25",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 52,
+          "diameter": 7.7,
+          "sku": "BTTP-26",
+          "stock": false
+        }
+      ],
+      "summary": "Tyre tread on a torpedo. Chunky pattern under the front fingers, plain rings behind.",
+      "colour": {
+        "field": "#e3a02b",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "badlands-tova-turbo-point-90-steel-tip-darts",
+        "price": 151.95,
+        "was": 189.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/badlands-tova-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-shield-maiden",
+      "listOrder": 703,
+      "brand": "Shot",
+      "name": "Viking Shield-Maiden",
+      "shortName": "Shield-Maiden",
+      "player": null,
+      "range": "Viking",
+      "weight": 23,
+      "length": 49,
+      "diameter": 7.3,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Siege: interlocking milling, with rings",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rings, then long arrow cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "Siege: three cuts layered into one pattern"
+        },
+        {
+          "at": "Rear",
+          "what": "Close rings"
+        }
+      ],
+      "finish": "Violet and silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Viking Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Viking Shield Maiden",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "VMTP-423",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 7.3,
+          "sku": "VMTP-423",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.5,
+          "sku": "VMTP-424",
+          "stock": true
+        },
+        {
+          "weight": 27,
+          "length": 51,
+          "diameter": 7.7,
+          "sku": "VMTP-427",
+          "stock": true
+        }
+      ],
+      "summary": "Front-weighted with three separate places to hold, so your fingers always know where they are.",
+      "colour": {
+        "field": "#4b2a86",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "viking-shield-maiden-turbo-point-90-steel-tip-darts",
+        "price": 135.95,
+        "was": 169.95
+      },
+      "notes": [
+        "The product photo looks about 7% stockier than the listed size. The listed size is what is drawn."
+      ],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/viking-shield-maiden-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-wolf",
+      "listOrder": 704,
+      "brand": "Shot",
+      "name": "Viking Wolf",
+      "player": null,
+      "range": "Viking",
+      "weight": 23,
+      "length": 49,
+      "diameter": 6.8,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Long and smooth",
+      "gripLevel": 5,
+      "gripLevelSource": "Shot",
+      "gripType": "Siege, with a Fang scallop",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose, then Siege milling"
+        },
+        {
+          "at": "Middle",
+          "what": "Fang cuts in a shallow dip"
+        },
+        {
+          "at": "Rear",
+          "what": "Siege again, between rings"
+        }
+      ],
+      "finish": "Black and silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Viking Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Viking Wolf",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "VWTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 6.8,
+          "sku": "VWTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 6.9,
+          "sku": "VWTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7.1,
+          "sku": "VWTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "Slim, straight and rated 5 out of 5. The dip in the middle gives your thumb a home.",
+      "colour": {
+        "field": "#9c3f1e",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "viking-wolf-turbo-point-90-steel-tip-darts",
+        "price": 159.95,
+        "was": 199.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/viking-wolf-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-scorpula",
+      "listOrder": 705,
+      "brand": "Shot",
+      "name": "AI Scorpula",
+      "player": null,
+      "range": "AI",
+      "weight": 23,
+      "length": 48,
+      "diameter": 7.1,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Rings with fine milling",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rings over a milled spine"
+        },
+        {
+          "at": "Middle",
+          "what": "Shallow dip with spined rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Same pattern as the front"
+        }
+      ],
+      "finish": "White",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "AI Scorpula",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "SCTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 7.1,
+          "sku": "SCTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 49,
+          "diameter": 7.1,
+          "sku": "SCTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7.2,
+          "sku": "SCTP-25",
+          "stock": true
+        },
+        {
+          "weight": 27,
+          "length": 51,
+          "diameter": 7.4,
+          "sku": "SCTP-27",
+          "stock": false
+        }
+      ],
+      "summary": "The front and back match, with a dip between them to push from. One of the cheapest in the range.",
+      "colour": {
+        "field": "#c9d3da",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "ai-scorpula-turbo-point-90-steel-tip-darts",
+        "price": 95.95,
+        "was": 119.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/ai-scorpula-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-replicant",
+      "listOrder": 706,
+      "brand": "Shot",
+      "name": "AI Replicant",
+      "player": null,
+      "range": "AI",
+      "weight": 23,
+      "length": 50,
+      "diameter": 7.4,
+      "tungsten": 90,
+      "shape": "Missile",
+      "balance": "Centre",
+      "nose": "Long and smooth",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Laser-sharp milling and rings",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose, then ring blocks"
+        },
+        {
+          "at": "Middle",
+          "what": "Milled waves between the rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Long rounded ridges with studs"
+        }
+      ],
+      "finish": "Gold and electric blue",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "AI Replicant",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "REPTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 7.4,
+          "sku": "REPTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 7.5,
+          "sku": "REPTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 52,
+          "diameter": 7.5,
+          "sku": "REPTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "A slick missile with a different feel every few millimetres.",
+      "colour": {
+        "field": "#0b6e77",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "ai-replicant-turbo-point-90-steel-tip-darts",
+        "price": 215.95,
+        "was": 269.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/ai-replicant-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-runstel",
+      "listOrder": 707,
+      "brand": "Shot",
+      "name": "Alchemy Runstel",
+      "shortName": "Runstel",
+      "player": null,
+      "range": "Alchemy",
+      "weight": 23,
+      "length": 48,
+      "diameter": 7.6,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Wide rings with shark cuts",
+      "gripFeatures": [
+        "Shark",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Tight rings and shark, to stop fingers slipping forward"
+        },
+        {
+          "at": "Middle",
+          "what": "Rolling shark, softer under the thumb"
+        },
+        {
+          "at": "Rear",
+          "what": "Wide rings broken up by shark cuts"
+        }
+      ],
+      "finish": "Laser-etched, Damascus pattern",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Shadow Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Fusion",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "ALRTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 7.6,
+          "sku": "ALRTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 49,
+          "diameter": 7.6,
+          "sku": "ALRTP-24",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 51,
+          "diameter": 7.6,
+          "sku": "ALRTP-26",
+          "stock": true
+        }
+      ],
+      "summary": "Looks like patterned steel. The etching adds a little grip on top of the shark cuts.",
+      "colour": {
+        "field": "#f0a21e",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "alchemy-runstel-turbo-point-90-steel-tip-darts",
+        "price": 135.95,
+        "was": 169.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/alchemy-runstel-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-volta",
+      "listOrder": 708,
+      "brand": "Shot",
+      "name": "Alchemy Volta",
+      "shortName": "Volta",
+      "player": null,
+      "range": "Alchemy",
+      "weight": 23,
+      "length": 46,
+      "diameter": 7.5,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Front",
+      "nose": "Short and rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Helix cuts and Surge rings",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Swept helix cuts that hold from any angle"
+        },
+        {
+          "at": "Middle",
+          "what": "Surge: rounded rings with milled channels"
+        },
+        {
+          "at": "Rear",
+          "what": "More Surge rings, plain tail"
+        }
+      ],
+      "finish": "Turquoise and black",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Shadow Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon",
+        "length": null
+      },
+      "flight": {
+        "name": "Fusion",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "ALVTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 46,
+          "diameter": 7.5,
+          "sku": "ALVTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 47,
+          "diameter": 7.5,
+          "sku": "ALVTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 47,
+          "diameter": 7.65,
+          "sku": "ALVTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "Short and stocky with the weight up front. The swept nose is like nothing else in the range.",
+      "colour": {
+        "field": "#17b3bf",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "alchemy-volta-turbo-point-90-steel-tip-darts",
+        "price": 215.95,
+        "was": 269.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/alchemy-volta-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-auro",
+      "listOrder": 709,
+      "brand": "Shot",
+      "name": "Alchemy Auro",
+      "shortName": "Auro",
+      "player": null,
+      "range": "Alchemy",
+      "weight": 23,
+      "length": 50,
+      "diameter": 7,
+      "tungsten": 95,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Half-scallop and Bedrock spiral",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rounded rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Wide half-scallop, then Bedrock"
+        },
+        {
+          "at": "Rear",
+          "what": "Bedrock: a deep spiral cut"
+        }
+      ],
+      "finish": "Black and gold",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Shadow Turbo",
+        "length": 30,
+        "colour": "Gold and black"
+      },
+      "stem": {
+        "name": "Koi Carbon (Helioknot Gold), in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Alchemy and Fusion",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "ALATP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 7,
+          "sku": "ALATP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.1,
+          "sku": "ALATP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 51,
+          "diameter": 7.2,
+          "sku": "ALATP-25",
+          "stock": true
+        }
+      ],
+      "summary": "95% tungsten, so it stays slim for a torpedo. The wide spiral windows are the place to hold it.",
+      "colour": {
+        "field": "#17130c",
+        "ink": "#f0c659",
+        "accent": "#f0c659"
+      },
+      "shop": {
+        "handle": "alchemy-auro-turbo-point-95-steel-tip-darts",
+        "price": 255.95,
+        "was": 319.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/alchemy-auro-turbo-point-95-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-ironsoul",
+      "listOrder": 710,
+      "brand": "Shot",
+      "name": "Future Knights Ironsoul",
+      "shortName": "Ironsoul",
+      "player": null,
+      "range": "Future Knights",
+      "weight": 23,
+      "length": 52,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Conical",
+      "gripLevel": 5,
+      "gripLevelSource": "Shot",
+      "gripType": "Chain-link shark",
+      "gripFeatures": [
+        "Shark",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Ring cuts, then Mithril shark"
+        },
+        {
+          "at": "Middle",
+          "what": "Mithril shark running into plain rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Chain-link shark, the sharpest part"
+        }
+      ],
+      "finish": "Natural silver",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Future Knights Ironsoul",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "KITP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 52,
+          "diameter": 6.6,
+          "sku": "KITP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 53,
+          "diameter": 6.7,
+          "sku": "KITP-24",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 54,
+          "diameter": 6.8,
+          "sku": "KITP-26",
+          "stock": false
+        }
+      ],
+      "summary": "Long, slim and rated 5 out of 5 for grip, and one of the cheapest here.",
+      "colour": {
+        "field": "#33415c",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "future-knights-ironsoul-turbo-point-90-steel-tip-darts",
+        "price": 95.95,
+        "was": 119.95
+      },
+      "notes": [
+        "The product photo looks about 7% stockier than the listed size. The listed size is what is drawn."
+      ],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/future-knights-ironsoul-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-achieve",
+      "listOrder": 711,
+      "brand": "Shot",
+      "name": "Michael Smith Achieve",
+      "shortName": "M. Smith Achieve",
+      "player": "Michael Smith",
+      "range": "Michael Smith",
+      "weight": 23,
+      "length": 49,
+      "diameter": 6.5,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Bullet, smooth",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Wide rings with red mill cuts",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose, wide rings with red mill cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "Close black rings mark the centre"
+        },
+        {
+          "at": "Rear",
+          "what": "Wide shallow rings"
+        }
+      ],
+      "finish": "Silver with red cuts and black rings",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Gold"
+      },
+      "stem": {
+        "name": "Koi Carbon",
+        "length": null
+      },
+      "flight": {
+        "name": "Michael Smith Achieve",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "MSATP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 6.5,
+          "sku": "MSATP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 6.6,
+          "sku": "MSATP-24",
+          "stock": true
+        }
+      ],
+      "summary": "Slim and simple. The black band in the middle tells your fingers where they are.",
+      "colour": {
+        "field": "#c81f2d",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "michael-smith-achieve-turbo-point-90-steel-tip-darts",
+        "price": 119.95,
+        "was": 149.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/michael-smith-achieve-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-st-george",
+      "listOrder": 712,
+      "brand": "Shot",
+      "name": "Future Knights St George",
+      "shortName": "St George",
+      "player": null,
+      "range": "Future Knights",
+      "weight": 23,
+      "length": 51,
+      "diameter": 6.9,
+      "tungsten": 95,
+      "shape": "Missile",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Dragon-scale milling and rings",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rings over a milled spine"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth band with long cuts"
+        },
+        {
+          "at": "Rear",
+          "what": "Dragon scales between red rings"
+        }
+      ],
+      "finish": "Turquoise, black and red",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Viking Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon (Pakati White)",
+        "length": null
+      },
+      "flight": {
+        "name": "Future Knights St George and Future Knights The Dragon",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "KGTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 51,
+          "diameter": 6.9,
+          "sku": "KGTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 52,
+          "diameter": 7,
+          "sku": "KGTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 52,
+          "diameter": 7.1,
+          "sku": "KGTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "95% tungsten and the busiest barrel here. The scaly tail is the grip to look at.",
+      "colour": {
+        "field": "#a3171c",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "future-knights-st-george-turbo-point-95-steel-tip-darts",
+        "price": 255.95,
+        "was": 319.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/future-knights-st-george-turbo-point-95-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-mythril",
+      "listOrder": 713,
+      "brand": "Shot",
+      "name": "Alchemy Mythril",
+      "shortName": "Mythril",
+      "player": null,
+      "range": "Alchemy",
+      "weight": 23,
+      "length": 51,
+      "diameter": 7.1,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Long and tapered",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Twin scallops and chain-mail rings",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Chain-mail: rings crossed by milling"
+        },
+        {
+          "at": "Middle",
+          "what": "First shallow scallop"
+        },
+        {
+          "at": "Rear",
+          "what": "Second scallop, then rings"
+        }
+      ],
+      "finish": "Green and silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Shadow Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Alchemy",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "ALMTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 51,
+          "diameter": 7.1,
+          "sku": "ALMTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 7.2,
+          "sku": "ALMTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 52,
+          "diameter": 7.2,
+          "sku": "ALMTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "Two gentle dips cut with 45-degree channels give you a firm push point at the back.",
+      "colour": {
+        "field": "#0c7a45",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "alchemy-mythril-turbo-point-90-steel-tip-darts",
+        "price": 135.95,
+        "was": 169.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/alchemy-mythril-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-druid",
+      "listOrder": 714,
+      "brand": "Shot",
+      "name": "Celt Druid",
+      "shortName": "Druid",
+      "player": null,
+      "range": "Celt",
+      "weight": 23,
+      "length": 48,
+      "diameter": 7.2,
+      "tungsten": 90,
+      "shape": "Missile",
+      "balance": "Centre",
+      "nose": "Long and curved",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Rebellion and Alchemy grips",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Raised arrowhead cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "Rebellion: deep blocks with rounded studs"
+        },
+        {
+          "at": "Rear",
+          "what": "Alchemy: rings and V cuts under a spiral"
+        }
+      ],
+      "finish": "Green and black",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Celt Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon (Pakati White), in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Celt Druid",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "CDTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 7.2,
+          "sku": "CDTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 49,
+          "diameter": 7.4,
+          "sku": "CDTP-24",
+          "stock": true
+        }
+      ],
+      "summary": "Three very different grips on one missile, with a spiral tail that suits rolling the dart as you draw back.",
+      "colour": {
+        "field": "#17482c",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "celt-druid-turbo-point-90-steel-tip-darts",
+        "price": 175.95,
+        "was": 219.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/celt-druid-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-cernunnos",
+      "listOrder": 715,
+      "brand": "Shot",
+      "name": "Celt Cernunnos",
+      "shortName": "Cernunnos",
+      "player": null,
+      "range": "Celt",
+      "weight": 23,
+      "length": 47,
+      "diameter": 7.7,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Short taper",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Celtic Cross, Rebellion and Briar",
+      "gripFeatures": [
+        "Milled",
+        "Rings",
+        "Dimples"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Square grooves on the nose, then the cross-shaped blocks"
+        },
+        {
+          "at": "Middle",
+          "what": "Briar: rows of rounded gold studs"
+        },
+        {
+          "at": "Rear",
+          "what": "Plain rings"
+        }
+      ],
+      "finish": "Green and gold",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Celt Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon (Helioknot Gold), in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Celt Cernunnos",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "CNTP-23",
+      "variants": [
+        {
+          "weight": 22,
+          "length": 46,
+          "diameter": 7.6,
+          "sku": "CNTP-22",
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 47,
+          "diameter": 7.7,
+          "sku": "CNTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 49,
+          "diameter": 7.7,
+          "sku": "CNTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7.8,
+          "sku": "CNTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "Fat at the front and thinning quickly, so the weight sits right behind the point.",
+      "colour": {
+        "field": "#d3a441",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "celt-cernunnos-turbo-point-90-steel-tip-darts",
+        "price": 215.95,
+        "was": 269.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/celt-cernunnos-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-taiaha",
+      "listOrder": 716,
+      "brand": "Shot",
+      "name": "Warrior Taiaha",
+      "player": null,
+      "range": "Warrior",
+      "weight": 23,
+      "length": 49,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Bullnose",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Open grooves and rings, laser-etched",
+      "gripFeatures": [
+        "Rings",
+        "Shark"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Etched rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Open grooves"
+        },
+        {
+          "at": "Rear",
+          "what": "Rings towards the tail"
+        }
+      ],
+      "finish": "Etched, Cinder grip",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Warrior Taiaha",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "WITP-23",
+      "variants": [
+        {
+          "weight": 21,
+          "length": 48,
+          "diameter": 6.5,
+          "sku": "WITP-21",
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 6.6,
+          "sku": "WITP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 49,
+          "diameter": 6.7,
+          "sku": "WITP-24",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 50,
+          "diameter": 6.9,
+          "sku": "WITP-26",
+          "stock": true
+        }
+      ],
+      "summary": "The carving is by master carver Whare Thompson. Slim, straight and the only one here that goes down to 21g.",
+      "colour": {
+        "field": "#8f1d1d",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "warrior-taiaha-turbo-point-90-steel-tip-darts",
+        "price": 111.95,
+        "was": 139.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/warrior-taiaha-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-oconnor",
+      "listOrder": 717,
+      "brand": "Shot",
+      "name": "Willie O'Connor",
+      "player": "Willie O'Connor",
+      "range": "Pro Series",
+      "weight": 23,
+      "length": 50,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Bullet, smooth",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Rings cut by milled slots",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose, then rings and slots"
+        },
+        {
+          "at": "Middle",
+          "what": "Close rings and slots"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth wide rings, the push point"
+        }
+      ],
+      "finish": "Green, orange and silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Willie O'Connor",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "WOTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 6.6,
+          "sku": "WOTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 6.8,
+          "sku": "WOTP-24",
+          "stock": true
+        }
+      ],
+      "summary": "Built around O'Connor's rear grip: sharp slots up front, a clean tail to push from.",
+      "colour": {
+        "field": "#0e7a34",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "pro-series-willie-oconnor-turbo-point-90-steel-tip-darts",
+        "price": 159.95,
+        "was": 199.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/pro-series-willie-oconnor-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-magpie",
+      "listOrder": 718,
+      "brand": "Shot",
+      "name": "Willie O'Connor Magpie",
+      "shortName": "O'Connor Magpie",
+      "player": "Willie O'Connor",
+      "range": "Pro Series",
+      "weight": 23,
+      "length": 50,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Bullet, smooth",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Rings cut by milled slots",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose, then rings and slots"
+        },
+        {
+          "at": "Middle",
+          "what": "Close rings and slots"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth wide rings, the push point"
+        }
+      ],
+      "finish": "Black and silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Willie O'Connor",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "WOMTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 6.6,
+          "sku": "WOMTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 6.8,
+          "sku": "WOMTP-24",
+          "stock": true
+        }
+      ],
+      "summary": "The same barrel as the green and orange O'Connor, in black and silver, for less.",
+      "colour": {
+        "field": "#1d1f22",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "pro-series-willie-oconnor-magpie-turbo-point-90-steel-tip-darts",
+        "price": 135.95,
+        "was": 169.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/pro-series-willie-oconnor-magpie-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-polar",
+      "listOrder": 719,
+      "brand": "Shot",
+      "name": "Camo Polar",
+      "player": null,
+      "range": "Camo",
+      "weight": 23,
+      "length": 50,
+      "diameter": 6.8,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 5,
+      "gripLevelSource": "Shot",
+      "gripType": "Shark, tighter towards the nose",
+      "gripFeatures": [
+        "Shark"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Tight shark"
+        },
+        {
+          "at": "Middle",
+          "what": "Shark, more spaced out"
+        },
+        {
+          "at": "Rear",
+          "what": "Smoother for a clean release"
+        }
+      ],
+      "finish": "Arctic camo, blasted matt",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Shadow Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Arctic Camo White",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "CPTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 6.8,
+          "sku": "CPTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 6.9,
+          "sku": "CPTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7,
+          "sku": "CPTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "Rated 5 out of 5 for grip and one of the cheapest here. The blasted finish makes it dry and matt to touch.",
+      "colour": {
+        "field": "#dfe6ec",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "camo-polar-turbo-point-90-steel-tip-darts",
+        "price": 95.95,
+        "was": 119.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/camo-polar-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-ghillie",
+      "listOrder": 720,
+      "brand": "Shot",
+      "name": "Camo Ghillie",
+      "player": null,
+      "range": "Camo",
+      "weight": 23,
+      "length": 49,
+      "diameter": 7.2,
+      "tungsten": 90,
+      "shape": "Missile",
+      "balance": "Centre",
+      "nose": "Smooth and tapered",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Frag pattern and ring cuts",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose with ring cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "Wide spaced rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Frag: rounded blocks all the way round"
+        }
+      ],
+      "finish": "Green camo, DryTek ceramic",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Shadow Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Arctic Camo White",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "CGTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 7.2,
+          "sku": "CGTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 49,
+          "diameter": 7.3,
+          "sku": "CGTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 49,
+          "diameter": 7.5,
+          "sku": "CGTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "The camo is a ceramic coating with grip in it, meant to hold in dry or sweaty hands.",
+      "colour": {
+        "field": "#4a5a3a",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "camo-ghillie-turbo-point-90-steel-tip-darts",
+        "price": 239.95,
+        "was": 299.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/camo-ghillie-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-longshot",
+      "listOrder": 721,
+      "brand": "Shot",
+      "name": "Camo Longshot",
+      "player": null,
+      "range": "Camo",
+      "weight": 23,
+      "length": 46,
+      "diameter": 7.1,
+      "tungsten": 95,
+      "shape": "Scallop",
+      "balance": "Centre",
+      "nose": "Rounded and bare",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Zero Grid on raised turrets",
+      "gripFeatures": [
+        "Pixel",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Zero Grid squares"
+        },
+        {
+          "at": "Middle",
+          "what": "Raised turret with a round grid patch"
+        },
+        {
+          "at": "Rear",
+          "what": "A second band of grid"
+        }
+      ],
+      "finish": "Black camo, DryTek ceramic",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Shadow Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon and Koi Carbon",
+        "length": null
+      },
+      "flight": {
+        "name": "Woodland Camo Green and Arctic Camo White",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "CLSTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 46,
+          "diameter": 7.1,
+          "sku": "CLSTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 46,
+          "diameter": 7.2,
+          "sku": "CLSTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 46,
+          "diameter": 7.3,
+          "sku": "CLSTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "95% tungsten with four raised dials, like a rifle scope. The shortest scallop here.",
+      "colour": {
+        "field": "#a3946a",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "camo-longshot-turbo-point-95-steel-tip-darts",
+        "price": 279.95,
+        "was": 349.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/camo-longshot-turbo-point-95-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-merkx",
+      "listOrder": 722,
+      "brand": "Shot",
+      "name": "Alexander Merkx",
+      "shortName": "Merkx",
+      "player": "Alexander Merkx",
+      "range": "Pro Series",
+      "weight": 23,
+      "length": 51,
+      "diameter": 7,
+      "tungsten": 90,
+      "shape": "Scallop",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Rings and V-grooves",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Fine rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Deep, sweeping scallop"
+        },
+        {
+          "at": "Rear",
+          "what": "Rings and V-grooves"
+        }
+      ],
+      "finish": "Gold and silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Pro Series",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "AMXTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 51,
+          "diameter": 7,
+          "sku": "AMXTP-23",
+          "stock": true
+        }
+      ],
+      "summary": "One big sweeping dip in the middle that you can find with your eyes shut. Comes in 23g only.",
+      "colour": {
+        "field": "#e8bd4a",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "pro-series-alexander-merkx-turbo-point-90-steel-tip-darts",
+        "price": 143.95,
+        "was": 179.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/pro-series-alexander-merkx-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-guru",
+      "listOrder": 723,
+      "brand": "Shot",
+      "name": "Raymond Smith Guru",
+      "shortName": "R. Smith Guru",
+      "player": "Raymond Smith",
+      "range": "Pro Series",
+      "weight": 22,
+      "length": 48,
+      "diameter": 7,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Short taper",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Classic rings",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Even rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Even rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth tail"
+        }
+      ],
+      "finish": "Black and silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Pro Series",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "RSGTP-22",
+      "variants": [
+        {
+          "weight": 22,
+          "length": 48,
+          "diameter": 7,
+          "sku": "RSGTP-22",
+          "stock": true
+        }
+      ],
+      "summary": "A teardrop with plain, even rings. Nothing tricky about it, in 22g only.",
+      "colour": {
+        "field": "#d9703f",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "pro-series-raymond-smith-guru-turbo-point-90-steel-tip-darts",
+        "price": 143.95,
+        "was": 179.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/pro-series-raymond-smith-guru-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-tata",
+      "listOrder": 724,
+      "brand": "Shot",
+      "name": "Jonny Tata",
+      "player": "Jonny Tata",
+      "range": "Pro Series",
+      "weight": 24,
+      "length": 50,
+      "diameter": 7.1,
+      "tungsten": 90,
+      "shape": "Missile",
+      "balance": "Rear",
+      "nose": "Long and smooth",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Knurled tail, rings and V-slots",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose, then V-slots"
+        },
+        {
+          "at": "Middle",
+          "what": "Rings and slots"
+        },
+        {
+          "at": "Rear",
+          "what": "Knurled cut, the sharpest part"
+        }
+      ],
+      "finish": "Black",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Pro Series",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "JTTP-24",
+      "variants": [
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.1,
+          "sku": "JTTP-24",
+          "stock": true
+        }
+      ],
+      "summary": "The only rear-weighted dart in the range. Made with Tata, who threw the first nine-darter on the DPNZ Pro Tour.",
+      "colour": {
+        "field": "#2b3a42",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "pro-series-jonny-tata-turbo-point-90-steel-tip-darts",
+        "price": 151.95,
+        "was": 189.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/pro-series-jonny-tata-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-buntz-3",
+      "listOrder": 725,
+      "brand": "Shot",
+      "name": "Stowe Buntz 3.0",
+      "shortName": "Buntz 3.0",
+      "player": "Stowe Buntz",
+      "range": "Pro Series",
+      "weight": 23,
+      "length": 55,
+      "diameter": 6.3,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Long wedges and micro rings",
+      "gripFeatures": [
+        "Shark",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long wedges with micro rings between"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth band"
+        },
+        {
+          "at": "Rear",
+          "what": "Groups of micro rings"
+        }
+      ],
+      "finish": "Rainbow",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Kapene Turbo",
+        "length": 30,
+        "colour": "Gold"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Stowe Buntz Biohazard",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "SBTP3-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 55,
+          "diameter": 6.3,
+          "sku": "SBTP3-23",
+          "stock": true
+        }
+      ],
+      "summary": "The longest and slimmest here at 55 by 6.3 mm. Every set comes out of the coating a different colour.",
+      "colour": {
+        "field": "#5b2a86",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "pro-series-stowe-buntz-3-0-turbo-point-90-steel-tip-darts",
+        "price": 143.95,
+        "was": 179.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/pro-series-stowe-buntz-3-0-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-zonneveld",
+      "listOrder": 726,
+      "brand": "Shot",
+      "name": "Niels Zonneveld",
+      "shortName": "Zonneveld",
+      "player": "Niels Zonneveld",
+      "range": "Niels Zonneveld",
+      "weight": 23,
+      "length": 50,
+      "diameter": 6.5,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Bullet, smooth",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Micro grip and Sirius",
+      "gripFeatures": [
+        "Micro-rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Bands of micro grip"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth name band"
+        },
+        {
+          "at": "Rear",
+          "what": "Sirius: wedges with a diamond streak, then micro rings"
+        }
+      ],
+      "finish": "Black with aqua",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Niels Zonneveld",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "NZTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 6.5,
+          "sku": "NZTP-23",
+          "stock": false
+        }
+      ],
+      "summary": "More than 300 contact points on a slim barrel. The 2.0 is nearly the same size.",
+      "colour": {
+        "field": "#0f8f98",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "niels-zonneveld-turbo-point-90-steel-tip-darts",
+        "price": 191.95,
+        "was": 239.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/niels-zonneveld-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-zonneveld-2",
+      "listOrder": 727,
+      "brand": "Shot",
+      "name": "Niels Zonneveld 2.0",
+      "shortName": "Zonneveld 2.0",
+      "player": "Niels Zonneveld",
+      "range": "Pro Series",
+      "weight": 23,
+      "length": 50,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Bullet, smooth",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Micro grip and Sirius",
+      "gripFeatures": [
+        "Micro-rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Bands of micro grip"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth name band"
+        },
+        {
+          "at": "Rear",
+          "what": "Sirius: wide wedges with a diamond streak, then micro rings"
+        }
+      ],
+      "finish": "Black and silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Niels Zonneveld",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "NZTP2-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 6.6,
+          "sku": "NZTP2-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 6.6,
+          "sku": "NZTP2-24",
+          "stock": true
+        }
+      ],
+      "summary": "Slim, straight and grippy at both ends, with fine rings right at the tail if you hold it far back.",
+      "colour": {
+        "field": "#d9dbdd",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "pro-series-niels-zonneveld-2-0-turbo-point-90-steel-tip-darts",
+        "price": 151.95,
+        "was": 189.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/pro-series-niels-zonneveld-2-0-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-awe",
+      "listOrder": 728,
+      "brand": "Shot",
+      "name": "Warrior Awe",
+      "player": null,
+      "range": "Warrior",
+      "weight": 23,
+      "length": 46,
+      "diameter": 7.2,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Short with fine grooves",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Double-toothed rings, laser-etched",
+      "gripFeatures": [
+        "Rings",
+        "Shark"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Half-millimetre grooves on the nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Double-toothed rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Toothed rings as it thins out"
+        }
+      ],
+      "finish": "Etched, Cinder grip",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Warrior Awe",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "WATP-23",
+      "variants": [
+        {
+          "weight": 22,
+          "length": 46,
+          "diameter": 7,
+          "sku": "WATP-22",
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 46,
+          "diameter": 7.2,
+          "sku": "WATP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 47,
+          "diameter": 7.3,
+          "sku": "WATP-24",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 48,
+          "diameter": 7.4,
+          "sku": "WATP-26",
+          "stock": true
+        }
+      ],
+      "summary": "Short and front-weighted, with a feather pattern by Whare Thompson. Good value in four weights.",
+      "colour": {
+        "field": "#e8604a",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "warrior-awe-turbo-point-90-steel-tip-darts",
+        "price": 111.95,
+        "was": 139.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/warrior-awe-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-kapene",
+      "listOrder": 729,
+      "brand": "Shot",
+      "name": "Warrior Kapene",
+      "player": null,
+      "range": "Warrior",
+      "weight": 23,
+      "length": 52,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded with grooves",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Shark, laser-etched",
+      "gripFeatures": [
+        "Shark",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Grooves, then spaced shark"
+        },
+        {
+          "at": "Middle",
+          "what": "Spaced shark"
+        },
+        {
+          "at": "Rear",
+          "what": "Closer cuts at the tail"
+        }
+      ],
+      "finish": "Black, laser-etched",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Kapene Turbo",
+        "length": 30,
+        "colour": "Gold"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Warrior Kapene",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "WKTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 52,
+          "diameter": 6.6,
+          "sku": "WKTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 52,
+          "diameter": 6.7,
+          "sku": "WKTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 53,
+          "diameter": 6.8,
+          "sku": "WKTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "Shot's 50th birthday dart, with a ta moko design by Whare Thompson running the whole length.",
+      "colour": {
+        "field": "#6d1f24",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "warrior-kapene-turbo-point-90-steel-tip-darts",
+        "price": 143.95,
+        "was": 179.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/warrior-kapene-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-tribal-weapon-4",
+      "listOrder": 730,
+      "brand": "Shot",
+      "name": "Tribal Weapon 4",
+      "player": null,
+      "range": "Tribal Weapon",
+      "weight": 23,
+      "length": 49,
+      "diameter": 7.4,
+      "tungsten": 90,
+      "shape": "Scallop",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Pyramid, axial and shark",
+      "gripFeatures": [
+        "Pyramid",
+        "Shark",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rings, then raised axial ridges"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth high point"
+        },
+        {
+          "at": "Rear",
+          "what": "Shark into a wide dip"
+        }
+      ],
+      "finish": "Black and silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Tribal Weapon Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Tribal Weapon Black",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "TWTP-423",
+      "variants": [
+        {
+          "weight": 22,
+          "length": 48,
+          "diameter": 7.1,
+          "sku": "TWTP-422",
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 7.4,
+          "sku": "TWTP-423",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 49,
+          "diameter": 7.5,
+          "sku": "TWTP-424",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 50,
+          "diameter": 7.6,
+          "sku": "TWTP-426",
+          "stock": false
+        }
+      ],
+      "summary": "A wide dip at the back and long ridges at the front. The number 4 is the black one.",
+      "colour": {
+        "field": "#275d7b",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "tribal-weapon-4-turbo-point-90-steel-tip-darts",
+        "price": 159.95,
+        "was": 199.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/tribal-weapon-4-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-tribal-weapon-1",
+      "listOrder": 731,
+      "brand": "Shot",
+      "name": "Tribal Weapon 1",
+      "player": null,
+      "range": "Tribal Weapon",
+      "weight": 23,
+      "length": 48,
+      "diameter": 7.7,
+      "tungsten": 90,
+      "shape": "Scallop",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Hybrid pyramid and channel",
+      "gripFeatures": [
+        "Pyramid",
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rings, then raised ridges with channels"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth high point"
+        },
+        {
+          "at": "Rear",
+          "what": "Pyramid rings into a wide dip"
+        }
+      ],
+      "finish": "Bronze",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Tribal Weapon Turbo",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Tribal Weapon",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "TWTP-123",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 7.7,
+          "sku": "TWTP-123",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7.6,
+          "sku": "TWTP-125",
+          "stock": true
+        }
+      ],
+      "summary": "The bronze one of the pair. Fat in the middle with a deep dip to push from.",
+      "colour": {
+        "field": "#8a4518",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "tribal-weapon-1-turbo-point-90-steel-tip-darts",
+        "price": 159.95,
+        "was": 199.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/tribal-weapon-1-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-shredda",
+      "listOrder": 732,
+      "brand": "Shot",
+      "name": "Gnarly Shredda",
+      "shortName": "Shredda",
+      "player": null,
+      "range": "Gnarly",
+      "weight": 23,
+      "length": 50,
+      "diameter": 7.1,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 6,
+      "gripLevelSource": "Shot",
+      "gripType": "Double rings with sliced ridges",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long ridges over rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Ridges and rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Double rings, sliced into sharp ridges"
+        }
+      ],
+      "finish": "Black and silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Gnarly Shredda",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "GSTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 7.1,
+          "sku": "GSTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.2,
+          "sku": "GSTP-24",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 51,
+          "diameter": 7.4,
+          "sku": "GSTP-26",
+          "stock": true
+        }
+      ],
+      "summary": "Shot rates it 6 out of 5 for grip. A straight barrel with a lot of bite at the back.",
+      "colour": {
+        "field": "#d9772b",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "gnarly-shredda-turbo-point-90-steel-tip-darts",
+        "price": 167.95,
+        "was": 209.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/gnarly-shredda-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-rippah",
+      "listOrder": 733,
+      "brand": "Shot",
+      "name": "Gnarly Rippah",
+      "shortName": "Rippah",
+      "player": null,
+      "range": "Gnarly",
+      "weight": 23,
+      "length": 48,
+      "diameter": 7.7,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 6,
+      "gripLevelSource": "Shot",
+      "gripType": "Rings and V cuts",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Milled rings on the nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Raised ridges over fine rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Rings and V cuts, the sharpest part"
+        }
+      ],
+      "finish": "Black and silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Gnarly Rippah",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "GRTP-23",
+      "variants": [
+        {
+          "weight": 22,
+          "length": 47,
+          "diameter": 7.6,
+          "sku": "GRTP-22",
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 7.7,
+          "sku": "GRTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.7,
+          "sku": "GRTP-24",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 52,
+          "diameter": 7.7,
+          "sku": "GRTP-26",
+          "stock": true
+        }
+      ],
+      "summary": "Shot rates it 6 out of 5 for grip. A fat torpedo, and one of the widest choices of weight.",
+      "colour": {
+        "field": "#1b8a8f",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "gnarly-rippah-turbo-point-90-steel-tip-darts",
+        "price": 167.95,
+        "was": 209.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/gnarly-rippah-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-smasha",
+      "listOrder": 734,
+      "brand": "Shot",
+      "name": "Gnarly Smasha",
+      "shortName": "Smasha",
+      "player": null,
+      "range": "Gnarly",
+      "weight": 23,
+      "length": 46,
+      "diameter": 7.5,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Short and deeply grooved",
+      "gripLevel": 7,
+      "gripLevelSource": "Shot",
+      "gripType": "Shark-ring hybrid",
+      "gripFeatures": [
+        "Shark",
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Deep grooves with angled cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "Shark fins between rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Shark-ring hybrid, notched"
+        }
+      ],
+      "finish": "Black and silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Gnarly Smasha",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "GATP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 46,
+          "diameter": 7.5,
+          "sku": "GATP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 47,
+          "diameter": 7.6,
+          "sku": "GATP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 49,
+          "diameter": 7.6,
+          "sku": "GATP-25",
+          "stock": true
+        }
+      ],
+      "summary": "The grippiest dart Shot makes: 7 out of 5, by its own scale. Short, fat and front-weighted.",
+      "colour": {
+        "field": "#f0c419",
+        "ink": "#101112",
+        "accent": "#101112"
+      },
+      "shop": {
+        "handle": "gnarly-smasha-turbo-point-90-steel-tip-darts",
+        "price": 167.95,
+        "was": 209.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/gnarly-smasha-turbo-point-90-steel-tip-darts",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-zen-scallop",
+      "listOrder": 735,
+      "brand": "Shot",
+      "name": "Zen Scallop",
+      "player": null,
+      "range": "Zen",
+      "weight": 23,
+      "length": 50,
+      "diameter": 7.4,
+      "tungsten": 90,
+      "shape": "Scallop",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Grooves, rings and micro shark",
+      "gripFeatures": [
+        "Rings",
+        "Shark"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Micro shark cuts on the nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Rings into a shallow dip"
+        },
+        {
+          "at": "Rear",
+          "what": "A second rise that anchors the fingers"
+        }
+      ],
+      "finish": "Black",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon",
+        "length": null
+      },
+      "flight": {
+        "name": "Zen Infinity",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "ZSCTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 7.4,
+          "sku": "ZSCTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.5,
+          "sku": "ZSCTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7.6,
+          "sku": "ZSCTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "From the same Zen range as your Tanto, but shaped with a dip that steers your fingers to one spot.",
+      "colour": {
+        "field": "#efe4d0",
+        "ink": "#17120a",
+        "accent": "#17120a"
+      },
+      "shop": {
+        "handle": "zen-scallop-steel-tip-dart-set",
+        "price": 127.95,
+        "was": 159.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/zen-scallop-steel-tip-dart-set",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ],
+      "sameAs": "zen-scallop"
+    },
+    {
+      "id": "shot-zen-straight",
+      "listOrder": 736,
+      "brand": "Shot",
+      "name": "Zen Straight",
+      "player": null,
+      "range": "Zen",
+      "weight": 23,
+      "length": 50,
+      "diameter": 6.8,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Rings and pyramid",
+      "gripFeatures": [
+        "Rings",
+        "Pyramid"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Plain rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Rings with a few rounded grooves"
+        },
+        {
+          "at": "Rear",
+          "what": "Pyramid between mini scallops"
+        }
+      ],
+      "finish": "Black",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon",
+        "length": null
+      },
+      "flight": {
+        "name": "Zen Infinity",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "ZSTTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 6.8,
+          "sku": "ZSTTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 6.9,
+          "sku": "ZSTTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 51,
+          "diameter": 6.9,
+          "sku": "ZSTTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "The plain one, and the closest of these to your Tanto. Same length, a little fatter.",
+      "colour": {
+        "field": "#e9d5c0",
+        "ink": "#17120a",
+        "accent": "#17120a"
+      },
+      "shop": {
+        "handle": "zen-straight-steel-tip-dart-set",
+        "price": 127.95,
+        "was": 159.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/zen-straight-steel-tip-dart-set",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-zen-torpedo",
+      "listOrder": 737,
+      "brand": "Shot",
+      "name": "Zen Torpedo",
+      "player": null,
+      "range": "Zen",
+      "weight": 23,
+      "length": 46,
+      "diameter": 7.5,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Rings and recessed grooves",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Plain rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Rings, right over the weight"
+        },
+        {
+          "at": "Rear",
+          "what": "Rounded grooves as it thins out"
+        }
+      ],
+      "finish": "Black",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon",
+        "length": null
+      },
+      "flight": {
+        "name": "Zen Infinity",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "ZTOTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 46,
+          "diameter": 7.5,
+          "sku": "ZTOTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 46,
+          "diameter": 7.7,
+          "sku": "ZTOTP-24",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 49,
+          "diameter": 7.7,
+          "sku": "ZTOTP-26",
+          "stock": true
+        }
+      ],
+      "summary": "Short and front-weighted, for holding near the front.",
+      "colour": {
+        "field": "#dcd0bd",
+        "ink": "#17120a",
+        "accent": "#17120a"
+      },
+      "shop": {
+        "handle": "zen-torpedo-steel-tip-dart-set",
+        "price": 127.95,
+        "was": 159.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/zen-torpedo-steel-tip-dart-set",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-zen-bomber",
+      "listOrder": 738,
+      "brand": "Shot",
+      "name": "Zen Bomber",
+      "player": null,
+      "range": "Zen",
+      "weight": 23,
+      "length": 37,
+      "diameter": 8.5,
+      "tungsten": 90,
+      "shape": "Bomb",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Grooves and rings",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Plain rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Wide body with rounded grooves"
+        },
+        {
+          "at": "Rear",
+          "what": "Rings as it narrows"
+        }
+      ],
+      "finish": "Black",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon",
+        "length": null
+      },
+      "flight": {
+        "name": "Zen Infinity",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "ZBOTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 37,
+          "diameter": 8.5,
+          "sku": "ZBOTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 38,
+          "diameter": 8.5,
+          "sku": "ZBOTP-24",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 41,
+          "diameter": 8.5,
+          "sku": "ZBOTP-26",
+          "stock": true
+        }
+      ],
+      "summary": "Only 37 mm long and 8.5 mm wide. The shortest and fattest dart in the whole app.",
+      "colour": {
+        "field": "#f3ead9",
+        "ink": "#17120a",
+        "accent": "#17120a"
+      },
+      "shop": {
+        "handle": "zen-bomber-steel-tip-dart-set",
+        "price": 127.95,
+        "was": 159.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/zen-bomber-steel-tip-dart-set",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ],
+      "sameAs": "zen-bomber"
+    },
+    {
+      "id": "shot-zen-missile",
+      "listOrder": 739,
+      "brand": "Shot",
+      "name": "Zen Missile",
+      "player": null,
+      "range": "Zen",
+      "weight": 23,
+      "length": 48,
+      "diameter": 7.3,
+      "tungsten": 90,
+      "shape": "Missile",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Rings and pyramid",
+      "gripFeatures": [
+        "Rings",
+        "Pyramid"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rings on a long taper"
+        },
+        {
+          "at": "Middle",
+          "what": "Pyramid and rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Close rings on a matching taper"
+        }
+      ],
+      "finish": "Black",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon",
+        "length": null
+      },
+      "flight": {
+        "name": "Zen Infinity",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "ZMITP-23",
+      "variants": [
+        {
+          "weight": 22,
+          "length": 46,
+          "diameter": 7.3,
+          "sku": "ZMITP-22",
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 7.3,
+          "sku": "ZMITP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 48,
+          "diameter": 7.5,
+          "sku": "ZMITP-24",
+          "stock": true
+        }
+      ],
+      "summary": "Tapered at both ends with the weight in the middle, and comes in a lighter 22g.",
+      "colour": {
+        "field": "#e4dccb",
+        "ink": "#17120a",
+        "accent": "#17120a"
+      },
+      "shop": {
+        "handle": "zen-missile-steel-tip-dart-set",
+        "price": 127.95,
+        "was": 159.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/zen-missile-steel-tip-dart-set",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-smith-series-2",
+      "listOrder": 740,
+      "brand": "Shot",
+      "name": "Michael Smith Series II",
+      "shortName": "M. Smith Series II",
+      "player": "Michael Smith",
+      "range": "Michael Smith",
+      "weight": 22,
+      "length": 49,
+      "diameter": 6.5,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Bullnose with square rings",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Classic rings on a sandblasted finish",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Milled rings as reference points"
+        },
+        {
+          "at": "Middle",
+          "what": "Tight black rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Wide shallow rings"
+        }
+      ],
+      "finish": "Sandblasted silver",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Michael Smith Turbo",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon (Michael Smith)",
+        "length": null
+      },
+      "flight": {
+        "name": "Series II",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "MSS2TP-22",
+      "variants": [
+        {
+          "weight": 22,
+          "length": 49,
+          "diameter": 6.5,
+          "sku": "MSS2TP-22",
+          "stock": true
+        },
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 6.6,
+          "sku": "MSS2TP-23",
+          "stock": false
+        },
+        {
+          "weight": 24,
+          "length": 49,
+          "diameter": 6.7,
+          "sku": "MSS2TP-24",
+          "stock": false
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 6.8,
+          "sku": "MSS2TP-25",
+          "stock": true
+        }
+      ],
+      "summary": "Michael Smith's own shape: slim, straight and dry to touch.",
+      "colour": {
+        "field": "#b3202c",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "michael-smith-series-ii-steel-tip-dart-set",
+        "price": 191.95,
+        "was": 239.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/michael-smith-series-ii-steel-tip-dart-set",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-gnasha",
+      "listOrder": 741,
+      "brand": "Shot",
+      "name": "Gnarly Gnasha",
+      "shortName": "Gnasha",
+      "player": null,
+      "range": "Gnarly",
+      "weight": 23,
+      "length": 51,
+      "diameter": 6.8,
+      "tungsten": 95,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 6,
+      "gripLevelSource": "Shot",
+      "gripType": "Diamond dimples, serrations and steps",
+      "gripFeatures": [
+        "Dimples",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Diamond dimples, getting sharper towards the nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Serrated band as a checkpoint"
+        },
+        {
+          "at": "Rear",
+          "what": "Stepped, with hard edges"
+        }
+      ],
+      "finish": "Black and bronze",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo, 30 and 40 mm",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon and Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Gnasha and Skulls",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "GNGTP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 51,
+          "diameter": 6.8,
+          "sku": "GNGTP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 6.9,
+          "sku": "GNGTP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 53,
+          "diameter": 6.9,
+          "sku": "GNGTP-25",
+          "stock": true
+        }
+      ],
+      "summary": "Shot's most expensive Turbo Point dart: 95% tungsten, a different grip in each third, 6 out of 5.",
+      "colour": {
+        "field": "#4a3426",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "gnarly-gnasha-steel-tip-dart-set-95-tungsten-barrels",
+        "price": 319.95,
+        "was": 399.95
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/gnarly-gnasha-steel-tip-dart-set-95-tungsten-barrels",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-wulfaz",
+      "listOrder": 742,
+      "brand": "Shot",
+      "name": "Goths Wulfaz",
+      "shortName": "Wulfaz",
+      "player": null,
+      "range": "Goths",
+      "weight": 23,
+      "length": 49,
+      "diameter": 7.1,
+      "tungsten": 90,
+      "shape": "Missile",
+      "balance": "Centre",
+      "nose": "Long and smooth",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Shark fins with Ironweave etching",
+      "gripFeatures": [
+        "Shark",
+        "Pixel"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose, then broad shark fins"
+        },
+        {
+          "at": "Middle",
+          "what": "Ironweave etching over the fins"
+        },
+        {
+          "at": "Rear",
+          "what": "Grid cuts"
+        }
+      ],
+      "finish": "Black titanium",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Goths Turbo",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Eagle",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "GOWTP-24",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 7.1,
+          "sku": "GOWTP-24",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.2,
+          "sku": "GOWTP-25",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 51,
+          "diameter": 7.3,
+          "sku": "GOWTP-23",
+          "stock": true
+        }
+      ],
+      "summary": "Wide, woven-looking fins at the front and a square grid at the tail.",
+      "colour": {
+        "field": "#5a6672",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "goths-wulfaz-steel-tip-dart-set-90-tungsten-barrels",
+        "price": 191.95,
+        "was": 239.95
+      },
+      "notes": [
+        "Shot's product codes for the 23, 24 and 25g don't match its own size table. Check the weight on the order before you pay."
+      ],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/goths-wulfaz-steel-tip-dart-set-90-tungsten-barrels",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-visara",
+      "listOrder": 743,
+      "brand": "Shot",
+      "name": "Goths Visara",
+      "shortName": "Visara",
+      "player": null,
+      "range": "Goths",
+      "weight": 23,
+      "length": 50,
+      "diameter": 6.9,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 5,
+      "gripLevelSource": "Shot",
+      "gripType": "Ironweave over shark",
+      "gripFeatures": [
+        "Milled",
+        "Shark"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Stepped highs and lows"
+        },
+        {
+          "at": "Middle",
+          "what": "Steps with rounded rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Ironweave: crossing ridges over shark"
+        }
+      ],
+      "finish": "Purple titanium",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Goths Turbo",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Eagle",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "GOVTP-22",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 6.9,
+          "sku": "GOVTP-22",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 7,
+          "sku": "GOVTP-23",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": null,
+          "diameter": null,
+          "sku": "GOVTP-24",
+          "stock": true
+        }
+      ],
+      "summary": "Rated 5 out of 5. The woven purple tail is the part your fingers will notice.",
+      "colour": {
+        "field": "#3c2a78",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "goths-visara-steel-tip-dart-set-90-tungsten-barrels",
+        "price": 279.95,
+        "was": 349.95
+      },
+      "notes": [
+        "Check the weight before you order. Shot sells this as 23, 24 and 25g, but its product codes and size table say 22, 23 and 24g. No size is listed for 25g."
+      ],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/goths-visara-steel-tip-dart-set-90-tungsten-barrels",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-alaric",
+      "listOrder": 744,
+      "brand": "Shot",
+      "name": "Goths Alaric",
+      "shortName": "Alaric",
+      "player": null,
+      "range": "Goths",
+      "weight": 23,
+      "length": 48,
+      "diameter": 7,
+      "tungsten": 95,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 4,
+      "gripLevelSource": "Shot",
+      "gripType": "Ironweave over shark",
+      "gripFeatures": [
+        "Milled",
+        "Shark"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Ironweave: crossing ridges over shark"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth gold band"
+        },
+        {
+          "at": "Rear",
+          "what": "Milled red cuts and rings"
+        }
+      ],
+      "finish": "Gold and red",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Goths Turbo",
+        "length": null,
+        "colour": "Gold"
+      },
+      "stem": {
+        "name": "Koi Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Goths Skildus and Eagle",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "GOATP-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 48,
+          "diameter": 7,
+          "sku": "GOATP-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 49,
+          "diameter": 7.2,
+          "sku": "GOATP-24",
+          "stock": true
+        },
+        {
+          "weight": 25,
+          "length": 49,
+          "diameter": 7.3,
+          "sku": "GOATP-25",
+          "stock": true
+        }
+      ],
+      "summary": "95% tungsten with the grip up front, then a smooth gold band as a landmark.",
+      "colour": {
+        "field": "#7d1517",
+        "ink": "#ffe08a",
+        "accent": "#ffe08a"
+      },
+      "shop": {
+        "handle": "goths-alaric-steel-tip-dart-set-95-tungsten-barrels",
+        "price": 311.95,
+        "was": 389.95
+      },
+      "notes": [
+        "Shot's description says the front grip is 5 out of 5. Its spec list says 4 out of 5, which is used here."
+      ],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/goths-alaric-steel-tip-dart-set-95-tungsten-barrels",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-haupai-puha",
+      "listOrder": 745,
+      "brand": "Shot",
+      "name": "Haupai Puha",
+      "aliases": [
+        "Hopes"
+      ],
+      "player": "Haupai Puha",
+      "range": "Pro Series",
+      "weight": 24,
+      "length": 48,
+      "diameter": 6.9,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Square cuts, V-grooves and rings",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Big square cuts between deep Vs"
+        },
+        {
+          "at": "Middle",
+          "what": "Square cuts and flat rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth taper"
+        }
+      ],
+      "finish": "Black",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Turbo Point",
+        "name": "Turbo",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Tao Carbon, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Pro Series",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "HPTP2-24",
+      "variants": [
+        {
+          "weight": 24,
+          "length": 48,
+          "diameter": 6.9,
+          "sku": "HPTP2-24",
+          "stock": false
+        }
+      ],
+      "summary": "Version two of the dart made with Haupai Puha, known as Hopes.",
+      "colour": {
+        "field": "#454b52",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "haupai-puha-steel-tip-dart-set",
+        "price": 151.95,
+        "was": 189.95
+      },
+      "notes": [
+        "Shot's shop tags call this straight and its spec list says torpedo. Torpedo is used here."
+      ],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/haupai-puha-steel-tip-dart-set",
+          "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    }
+  ]
+}

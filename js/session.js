@@ -1,17 +1,21 @@
 // Small bits of view state that are remembered on this device: filters, picks, toggles.
 import { emptyFilters } from './filters.js';
+import { SHOPS } from './shops.js';
 
 const KEY = 'barrel-room:view';
 export const MAX_PICKS = 5;
-const start = { filters: emptyFilters(), depot: emptyFilters(), mapShelf: 'mine', weights: {}, picks: [], scale: 'auto', align: 'nose', mode: 'stack', onlyDiff: false, exaggerate: false, ghosts: false };
+// `filters` is for the owner's rack. Each shop has its own, under the shop's key.
+const start = { filters: emptyFilters(), ...Object.fromEntries(Object.keys(SHOPS).map((k) => [k, emptyFilters()])), mapShelf: 'mine', weights: {}, picks: [], scale: 'auto', align: 'nose', mode: 'stack', onlyDiff: false, exaggerate: false, ghosts: false };
 
 function load() {
   try {
     const v = JSON.parse(localStorage.getItem(KEY)) || {};
-    return { ...start, ...v, filters: { ...emptyFilters(), ...(v.filters || {}) }, depot: { ...emptyFilters(), ...(v.depot || {}) }, weights: v.weights || {} };
+    const saved = Object.fromEntries(['filters', ...Object.keys(SHOPS)].map((k) => [k, { ...emptyFilters(), ...(v[k] || {}) }]));
+    return { ...start, ...v, ...saved, weights: v.weights || {} };
   } catch { return structuredClone(start); }
 }
 export const view = load();
+export const filtersFor = (shelf) => (shelf === 'mine' ? view.filters : view[shelf]);
 export function remember() {
   try { localStorage.setItem(KEY, JSON.stringify(view)); } catch { /* storage blocked */ }
 }

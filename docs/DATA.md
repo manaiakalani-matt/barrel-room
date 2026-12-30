@@ -7,12 +7,12 @@
 | `id` | Letters, digits and hyphens. Never change one: personal records are stored against it |
 | `weight`, `length`, `diameter` | For the weight that is owned. `diameter` is the maximum. Length excludes the point |
 | `variants` | Every weight it is sold in, `{ weight, length, diameter, sku }` |
-| `shape` | `Straight`, `Torpedo`, `Bomb`, `Tapered` or `Front-loaded` |
+| `shape` | `Straight`, `Torpedo`, `Bomb`, `Tapered`, `Missile`, `Scallop` or `Front-loaded`. Shot's "Bomber" is `Bomb` here |
 | `balance` | `Front`, `Centre` or `Rear` |
-| `gripLevel`, `gripLevelSource` | Out of 5, and who said so. Scales differ between sources |
+| `gripLevel`, `gripLevelSource` | Out of 5, and who said so. Scales differ between sources, and Shot rates a few of its own 6 or 7 |
 | `gripFeatures` | Short tags used by the grip filter |
 | `gripZones` | Our own description, from looking at the photo |
-| `point.system` | `Fixed`, `Swiss Point` or `Switch Point` |
+| `point.system` | `Fixed`, `Swiss Point`, `Switch Point` or `Turbo Point` |
 | `colour` | `field` background, `ink` text (contrast 4.5 or better, tested), `accent` |
 | `notes` | Where sources disagree and which was used |
 | `custom` | `true` for one-off darts. `balance` and a source's `url` may then be `null` |
@@ -28,21 +28,25 @@ How far to trust them:
 - Widths in between come from a photo, sometimes a render of another weight. Most traced photos had length-to-width proportions within 5% of the published ones. Bunting Gen5 was furthest out, at about 9%.
 - A test checks each outline's volume against tungsten density and the stated weight. All fall within a plausible range for a drilled barrel.
 
-## The Dart Depot shelf
+## The shop shelves
 
-`data/depot.json` holds `shop` (name, url, currency, date `checked`) and `darts`. A dart there has the same fields as in `darts.json`, with these differences:
+`data/depot.json` (The Dart Depot) and `data/shot.json` (Shot Darts) each hold `shop` (name, url, `list` to check for prices, currency, date `checked`) and `darts`. A dart there has the same fields as in `darts.json`, with these differences:
 
 | Field | Meaning |
 | --- | --- |
 | `shop.handle` | The product's address at the shop: `<shop.url>/products/<handle>` |
 | `shop.price` | Price for the set, in New Zealand dollars |
+| `shop.was` | The usual price, if the shop shows one. The whole Shot range was 20% off on 30 December 2026 |
+| `sameAs` | The id of the same dart at the other shop. It must link both ways |
 | `variants[].stock` | `true` in stock, `false` sold out, on the date checked |
 | `variants[].length`, `diameter` | `null` if the shop sells that weight but lists no size for it. The app then won't draw it |
-| `listOrder` | Best sellers first, as the shop ranked them when they were chosen |
+| `listOrder` | The shop's own order when the darts were added: best sellers first at Dart Depot |
 
-There is no `image` or `photos`. In `data/depot-profiles.json`, `r` is the outline and `c` is 240 colours from nose to rear, which `drawn()` in `js/barrel.js` shades to look round.
+There is no `image` or `photos`. In `data/<shop>-profiles.json`, `r` is the outline and `c` is 240 colours from nose to rear, which `drawn()` in `js/barrel.js` shades to look round.
 
 Sizes, tungsten, balance, price and stock are the shop's. `shape` follows the shop's description where it gives one and otherwise the outline. `gripZones` were written by looking at the pictures. The shop's picture may show a different weight from the one listed, so its proportions can be a few percent out. The listed size always wins, and gaps over 6% are explained in `notes`.
+
+Shot publishes a size table and spec list for every dart, so its shape, balance, grip level, points, stems and flights are all its own figures. Its size table and its weight options disagree for Goths Visara, and its product codes are muddled for Goths Wulfaz. Both are explained in `notes`.
 
 ## Calculated figures
 

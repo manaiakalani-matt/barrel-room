@@ -9,7 +9,7 @@
     "test": "node --test tests/*.test.mjs",
     "build:public": "node tools/build-public.mjs",
     "build:private": "node tools/build-private.mjs",
-    "check-depot": "node tools/check-depot.mjs"
+    "check-shops": "node tools/check-shops.mjs"
   },
   "license": "UNLICENSED"
 }

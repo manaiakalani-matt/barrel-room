@@ -14,7 +14,7 @@ Needs: pillow, numpy.
 import json, sys
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = 121
@@ -27,11 +27,50 @@ def despike(edge):
     return np.where(np.abs(edge - med) > 3, med, edge)
 
 
+def on_white(path):
+    im = Image.open(path).convert("RGBA")
+    white = Image.new("RGBA", im.size, "white")
+    white.alpha_composite(im)
+    return white.convert("RGB")
+
+
+def straighten(im, angle):
+    """For a photo with several things at an angle: keep the biggest one, and turn it level."""
+    px = np.asarray(im).astype(int)
+    seen = np.abs(px - 255).max(axis=2) > 16
+    n = 250
+    small = np.asarray(Image.fromarray((seen * 255).astype(np.uint8)).resize((n, n), Image.BOX)) > 90
+    label, best, count = np.zeros((n, n), int), (0, 0), 0
+    for y, x in zip(*np.where(small)):
+        if label[y, x]:
+            continue
+        count += 1
+        label[y, x], todo, size = count, [(y, x)], 0
+        while todo:
+            a, b = todo.pop()
+            size += 1
+            for u, v in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if 0 <= u < n and 0 <= v < n and small[u, v] and not label[u, v]:
+                    label[u, v] = count
+                    todo.append((u, v))
+        best = max(best, (size, count))
+    # Wipe the other things rather than keeping only this one, so bright highlights stay as they are.
+    other = Image.fromarray((((label > 0) & (label != best[1])) * 255).astype(np.uint8)).resize(im.size, Image.NEAREST)
+    other = np.asarray(other.filter(ImageFilter.MaxFilter(17))) > 0
+    im = Image.fromarray(np.where(other[..., None], 255, px).astype(np.uint8))
+    im = im.rotate(angle, expand=True, fillcolor="white", resample=Image.BICUBIC)
+    rows = np.where((np.abs(np.asarray(im).astype(int) - 255).max(axis=2) > 16).sum(axis=1) > 60)[0]
+    return im.crop((0, max(0, rows[0] - 25), im.width, rows[-1] + 26))
+
+
 def cut(cfg, folder):
-    im = Image.open(folder / cfg["src"]).convert("RGB")
-    w, h = im.size
-    im = im.crop((int(cfg["crop"][0] * w), 0, int(cfg["crop"][1] * w), h))
-    im = im.rotate(cfg["rotate"], expand=True)
+    im = on_white(folder / cfg["src"])
+    if "angle" in cfg:
+        im = straighten(im, cfg["angle"])
+    else:
+        w, h = im.size
+        im = im.crop((int(cfg["crop"][0] * w), 0, int(cfg["crop"][1] * w), h))
+        im = im.rotate(cfg["rotate"], expand=True)
     if cfg.get("enlarge"):  # small photo: enlarge first so the edge is traced smoothly
         im = im.resize((im.width * cfg["enlarge"], im.height * cfg["enlarge"]), Image.LANCZOS)
     im = im.crop((cfg["nose"], 0, cfg["rear"], im.size[1]))
@@ -59,7 +98,8 @@ def cut(cfg, folder):
     seen = np.where((alpha[max(0, y0):min(H, y1)] > 0.5).any(1))[0] + max(0, y0)
     out = Image.fromarray(rgba, "RGBA").crop((0, int(seen[0]), W, int(seen[-1]) + 1))
     idx = np.linspace(0, W - 1, SAMPLES)
-    prof = np.interp(idx, np.arange(W), r) / rmax
+    prof = np.interp(idx, np.arange(W), r)
+    prof = prof / prof.max()  # the samples can step over the sharpest ridge, which would draw it too thin
     return out, [round(float(min(1, v)), 4) for v in prof], W / (2 * rmax), bands(px, top, bot)
 
 
@@ -87,26 +127,30 @@ def main():
     config = json.loads((ROOT / "tools/cutouts.json").read_text())
     ids = sys.argv[2:] or [k for k in config if not k.startswith("_")]
     pfile = ROOT / "data/profiles.json"
-    dfile = ROOT / "data/depot-profiles.json"
     profiles = json.loads(pfile.read_text()) if pfile.exists() else {}
-    depot = json.loads(dfile.read_text()) if dfile.exists() else {}
+    shops = {}
     for i in ids:
         img, prof, ratio, colours = cut(config[i], folder)
         if config[i].get("width"):  # large original: no need to ship more pixels than a phone shows
             img = img.resize((config[i]["width"], round(img.height * config[i]["width"] / img.width)), Image.LANCZOS)
-        if config[i].get("shelf") == "depot":
+        shelf = config[i].get("shelf")  # "depot" or "shot" for a dart in a shop, nothing for the owner's
+        if shelf:
             # Shop darts: only the outline and colours are public. The cut-out photo goes in private/,
             # which git ignores.
             out = ROOT / "private/barrels"
             out.mkdir(parents=True, exist_ok=True)
-            depot[i] = {"photoRatio": round(ratio, 3), "r": prof, "c": colours}
+            sfile = ROOT / f"data/{shelf}-profiles.json"
+            if shelf not in shops:
+                shops[shelf] = (sfile, json.loads(sfile.read_text()) if sfile.exists() else {})
+            shops[shelf][1][i] = {"photoRatio": round(ratio, 3), "r": prof, "c": colours}
         else:
             out = ROOT / "assets/barrels"
             profiles[i] = {"photoRatio": round(ratio, 3), "r": prof}
         img.save(out / f"{i}.webp", quality=90, method=6)
         print(f"{i:24s} {img.size}  length/diameter in photo = {ratio:.2f}")
     write(pfile, profiles)
-    write(dfile, depot)
+    for path, data in shops.values():
+        write(path, data)
 
 
 def write(path, data):

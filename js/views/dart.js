@@ -6,6 +6,7 @@ import { diameterAt, widestAt, balancePoint, slimness, mostSimilar, describeDiff
 import { esc, field, num, mm, price, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
 import { pick, toast } from '../ui.js';
 import { openEditor } from './edit.js';
+import { SHOPS } from '../shops.js';
 
 const SPAN = 54; // every dart page shows this many mm, so barrels stay comparable between pages
 let zoomed = false;
@@ -14,36 +15,38 @@ export function render(el, id) {
   const d = store.get(id);
   if (!d) { el.innerHTML = '<div class="empty"><p>That dart isn’t in the collection.</p><a class="btn" href="#rack">Back to the rack</a></div>'; return {}; }
   const sized = hasSize(d);
-  const depot = d.shelf === 'depot';
-  const all = depot ? store.shop() : store.all();
-  const buy = d.shop && safeUrl(`${store.shopInfo.url}/products/${d.shop.handle}`);
+  const sale = d.forSale;
+  const all = sale ? store.shop(d.shelf) : store.all();
+  const buy = sale && safeUrl(`${store.shopInfo[d.seller].url}/products/${d.shop.handle}`);
+  const twin = sale && d.sameAs && store.get(d.sameAs);
   const i = all.findIndex((x) => x.id === id);
   const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
 
   el.innerHTML = `
   <section class="hero" style="${field(d)}"><div class="wrap">
-    <div class="crumb"><a href="${depot ? '#depot">← Dart Depot' : '#rack">← Rack'}</a><span><a href="#dart-${esc(prev.id)}" aria-label="Previous: ${esc(prev.name)}" style="display:inline-flex">‹</a><a href="#dart-${esc(next.id)}" aria-label="Next: ${esc(next.name)}" style="display:inline-flex">›</a></span></div>
-    <p style="font-weight:650">${esc(d.brand)}${d.range && !d.name.includes(d.range) ? `, ${esc(d.range)}` : ''}</p>
+    <div class="crumb"><a href="${sale ? `#${d.shelf}">← ${SHOPS[d.shelf].label}` : '#rack">← Rack'}</a><span><a href="#dart-${esc(prev.id)}" aria-label="Previous: ${esc(prev.name)}" style="display:inline-flex">‹</a><a href="#dart-${esc(next.id)}" aria-label="Next: ${esc(next.name)}" style="display:inline-flex">›</a></span></div>
+    <p style="font-weight:650">${esc(d.brand)}${d.range && !shortName(d).includes(d.range) ? `, ${esc(d.range)}` : ''}</p>
     <h1>${esc(shortName(d))}</h1>
     ${d.summary ? `<p class="lede">${esc(d.summary)}</p>` : ''}
     <div id="stage"></div>
-    ${depot ? `<div class="wts" role="group" aria-label="Weight">${d.variants.map((v) => `<button class="chip" data-w="${num(v.weight)}" aria-pressed="${v.weight === d.weight}" ${v.length ? '' : 'disabled'}>${num(v.weight)}g${v.length ? (v.stock ? '' : ' <i>sold out</i>') : ' <i>size not listed</i>'}</button>`).join('')}</div>` : ''}
-    <div class="bar" style="margin-top:14px">${depot && buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at the shop, ${price(d.price)}</a>` : ''}<button class="btn ${depot ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${depot ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
+    ${sale ? `<div class="wts" role="group" aria-label="Weight">${d.variants.map((v) => `<button class="chip" data-w="${num(v.weight)}" aria-pressed="${v.weight === d.weight}" ${v.length ? '' : 'disabled'}>${num(v.weight)}g${v.length ? (v.stock ? '' : ' <i>sold out</i>') : ' <i>size not listed</i>'}</button>`).join('')}</div>` : ''}
+    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${SHOPS[d.seller].label}, ${price(d.price)}</a>` : ''}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
+    ${twin ? `<p style="margin-top:12px;font-weight:600">Also at <a id="twin" href="#dart-${esc(twin.id)}">${SHOPS[twin.seller].label} for ${price(twin.price)}</a>.</p>` : ''}
   </div></section>
   <div class="facts">
     <div><b>${num(d.weight)}<small> g</small></b><span>weight</span></div>
     <div><b>${num(d.length)}<small> mm</small></b><span>barrel length</span></div>
     <div><b>${num(d.diameter)}<small> mm</small></b><span>widest point</span></div>
-    ${depot ? `<div><b>${price(d.price)}</b><span>NZD, for the set</span></div>` : `<div><b>${num(d.tungsten)}<small> %</small></b><span>tungsten</span></div>`}
+    ${sale ? `<div><b>${price(d.price)}</b><span>${d.soldOut ? 'NZD, sold out' : `NZD${d.was ? `, was ${price(d.was)}` : ', for the set'}`}</span></div>` : `<div><b>${num(d.tungsten)}<small> %</small></b><span>tungsten</span></div>`}
   </div>
   <div class="wrap">
     <div class="cols">
       <section><h2>Specs</h2><dl class="spec">${specs(d).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section>
       <div style="display:grid;gap:40px;align-content:start">
         ${d.gripZones?.length ? `<section><h2>The grip, front to back</h2><ul class="zones">${d.gripZones.map((z) => `<li><b>${esc(z.at)}</b>${esc(z.what)}</li>`).join('')}</ul></section>` : ''}
-        ${depot ? '<section id="fam"></section>' : ''}
+        ${sale ? '<section id="fam"></section>' : ''}
         ${sized ? '<section id="like"></section>' : ''}
-        ${!depot && d.variants?.length > 1 && sized ? '<section id="fam"></section>' : ''}
+        ${!sale && d.variants?.length > 1 && sized ? '<section id="fam"></section>' : ''}
       </div>
     </div>
     <section class="block" id="gal" style="padding-bottom:36px"></section>
@@ -92,7 +95,7 @@ export function render(el, id) {
   function buttons() {
     const on = view.picks.includes(id);
     $('#cmp', el).textContent = on ? '✓ In comparison' : '+ Compare';
-    $('#fav', el).textContent = `${store.get(id).mine.fav ? '♥' : '♡'} ${depot ? 'Shortlist' : 'Favourite'}`;
+    $('#fav', el).textContent = `${store.get(id).mine.fav ? '♥' : '♡'} ${sale ? 'Shortlist' : 'Favourite'}`;
     if (sized) $('#zoom', el).textContent = zoomed ? 'Back to caliper' : 'Zoom in';
   }
   $('#cmp', el).onclick = () => { pick(id); buttons(); };
@@ -101,7 +104,7 @@ export function render(el, id) {
   $$('[data-w]', el).forEach((b) => { b.onclick = () => { view.weights[id] = +b.dataset.w; remember(); const y = scrollY; redraw(); scrollTo(0, y); $(`[data-w="${b.dataset.w}"]`, el)?.focus({ preventScroll: true }); }; });
   $('#edit', el)?.addEventListener('click', () => openEditor(id));
 
-  if (sized) $('#like', el).innerHTML = likeHtml(d, 'Closest in your collection', store.all(), 3) + (depot ? '' : likeHtml(d, 'Closest at Dart Depot', store.shop(), 2)) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
+  if (sized) $('#like', el).innerHTML = likeHtml(d, 'Closest in your collection', store.all(), 3) + likeHtml(d, sale ? 'Others like it in the shops' : 'Closest in the shops', store.shop().filter((x) => x.id !== d.sameAs), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
   const family = () => { const f = $('#fam', el); if (!f) return;
     f.innerHTML = famHtml(d, f.clientWidth);
   };
@@ -123,7 +126,7 @@ function specs(d) {
     ['Widest at', w && `${w.toFixed(1)} mm from the nose`],
     ['Nose', d.nose && esc(d.nose)],
     ['Grip', d.gripType && esc(d.gripType)],
-    ['Grip level', d.gripLevel ? `${num(d.gripLevel)} out of 5 <span class="soft">(${esc(d.gripLevelSource || 'my rating')})</span>` : 'Not published'],
+    ['Grip level', d.gripLevel ? `${num(d.gripLevel)} out of 5 <span class="soft">(${esc(d.gripLevelSource || 'my rating')}${d.gripLevel > 5 ? ', who really do go past 5' : ''})</span>` : 'Not published'],
     ['Finish', d.finish && esc(d.finish)],
     ['Length ÷ width', hasSize(d) && num(slimness(d), 1)],
     ['Points', p.name && `${esc(p.name)}${len(p.length)}${p.colour ? `, ${esc(p.colour.toLowerCase())}` : ''} ${p.name === p.system ? '' : `<span class="soft">(${esc(p.system)})</span>`}`],
@@ -156,16 +159,15 @@ function likeHtml(d, title, all, n) {
   const list = mostSimilar(d, all, n);
   if (!list.length) return '';
   return `<h2>${title}</h2><div class="like">${list.map(({ dart, score }) => `
-    <a href="#dart-${esc(dart.id)}" style="${field(dart)}"><b>${esc(shortName(dart))}</b><b class="pc">${score}%</b><p>${esc(cap(describeDifference(d, dart)))}</p></a>`).join('')}</div>`;
+    <a href="#dart-${esc(dart.id)}" style="${field(dart)}"><b>${esc(shortName(dart))}</b><b class="pc">${score}%</b><p>${dart.forSale ? `${SHOPS[dart.shelf].label}, ${price(dart.price)}. ` : ''}${esc(cap(describeDifference(d, dart)))}</p></a>`).join('')}</div>`;
 }
 const cap = (s) => s && s[0].toUpperCase() + s.slice(1);
 
 function famHtml(d, W) {
   const s = Math.max(2, (W - 62) / SPAN);
-  const depot = d.shelf === 'depot';
   return `<h2>Every weight it comes in</h2><ul class="fam" style="${field(d)}">${d.variants.map((v) => {
     const me = v.weight === d.weight;
-    const note = depot ? `, ${v.stock ? 'in stock' : 'sold out'}` : me ? ', yours' : '';
+    const note = d.forSale ? `, ${v.stock ? 'in stock' : 'sold out'}` : me ? ', yours' : '';
     if (!v.length) return `<li><b>${num(v.weight)}g</b><p>Size not listed${note}</p></li>`;
     const x = { ...d, ...v, profile: envelope(d.profile, 1) };
     return `<li class="${me ? 'me' : ''}"><b>${num(v.weight)}g</b><div><svg width="${v.length * s}" height="${v.diameter * s + 2}" aria-hidden="true"><path d="${outlinePath(x, s, { cy: (v.diameter * s) / 2 + 1 })}"/></svg><p>${mm(v.length)} × ${mm(v.diameter)}${note}</p></div></li>`;
@@ -193,16 +195,17 @@ function gallery(el, d) {
 
 function mineForm(el, d) {
   const m = d.mine, set = m.setup || {};
-  const owned = d.shop && `<div><button class="btn" id="own">${m.owned ? 'Move back to Dart Depot' : `I bought these in ${num(d.weight)}g`}</button><p class="soft small" style="margin-top:8px">${m.owned ? 'Takes them off your rack. Your notes stay.' : 'Moves them onto your own rack.'}</p></div>`;
-  if (d.shelf === 'depot') {
+  const shop = SHOPS[d.seller]?.label;
+  const owned = d.shop && `<div><button class="btn" id="own">${m.owned ? `Move back to ${shop}` : `I bought these in ${num(d.weight)}g`}</button><p class="soft small" style="margin-top:8px">${m.owned ? 'Takes them off your rack. Your notes stay.' : 'Moves them onto your own rack.'}</p></div>`;
+  if (d.forSale) {
     el.innerHTML = `<label>Notes<textarea id="notes" placeholder="Tried them in the shop? Saw them on sale?">${esc(m.notes || '')}</textarea></label><p class="soft small" id="sync"></p>${owned}`;
-  } else   el.innerHTML = `
+  } else el.innerHTML = `
     <div><p style="font-weight:600">How do they feel?</p><div class="stars">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}" class="${n <= (m.rating || 0) ? 'on' : ''}" aria-label="${n} out of 5" aria-pressed="${n === m.rating}">★</button>`).join('')}</div></div>
     <label>Status<select id="status">${['', 'Playing with now', 'In the case', 'Backup', 'Retired', 'Lent out'].map((x) => `<option ${x === (m.status || '') ? 'selected' : ''} value="${x}">${x || 'Not set'}</option>`).join('')}</select></label>
     <div class="two">${[['points', 'My points'], ['stems', 'My stems'], ['flights', 'My flights']].map(([k, l]) => `<label>${l}<input type="text" id="set-${k}" value="${esc(set[k] || '')}" autocomplete="off"></label>`).join('')}</div>
     <label>Notes<textarea id="notes" placeholder="Grip, release, what you’d change…">${esc(m.notes || '')}</textarea></label>
     <p class="soft small" id="sync"></p>${owned || ''}`;
-  $('#own', el)?.addEventListener('click', () => { store.setOwned(d.id, !m.owned); toast(m.owned ? 'Back on the Dart Depot shelf' : 'Added to your rack'); });
+  $('#own', el)?.addEventListener('click', () => { store.setOwned(d.id, !m.owned); toast(m.owned ? `Back on the ${shop} shelf` : 'Added to your rack'); });
   const sync = () => {
     $('#sync', el).textContent = { account: 'Saved to this page, on all your devices.', offline: 'Saved on this device. It will sync when the connection is back.', device: 'Saved on this device.' }[store.state.sync];
   };

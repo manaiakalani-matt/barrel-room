@@ -1,0 +1,36 @@
+// The shops whose darts are on sale in the app. Each has its own tab (#depot, #shot), its own data file
+// (data/<key>.json and data/<key>-profiles.json) and its own filters (view[key] in js/session.js).
+// To add another: add an entry here, the two data files, and a tab in index.html.
+export const SHOPS = {
+  depot: {
+    label: 'Dart Depot',
+    title: (n) => `Dart Depot: ${n} to try`,
+    intro: 'Popular darts on sale at The Dart Depot, drawn to the same scale as yours.',
+    order: 'Best sellers first',
+    quick: [
+      ['My shortlist', { fav: true }],
+      ['Under $120', { ranges: { price: [0, 119] } }],
+      ['23g in stock', { facets: { weight: ['23g'] } }],
+      ['Front-weighted', { facets: { balance: ['Front'] } }],
+      ['Slim, 6.5 mm or less', { ranges: { diameter: [0, 6.5] } }],
+      ['Short, 50 mm or less', { ranges: { length: [0, 50] } }],
+      ['Swiss Point', { facets: { points: ['Swiss Point'] } }],
+    ],
+  },
+  shot: {
+    label: 'Shot',
+    title: (n) => `Shot Turbo Point: ${n} to try`,
+    intro: 'Every dart in Shot’s Turbo Point range, with points you can unscrew and swap. Drawn to the same scale as yours.',
+    order: 'Shot’s own order',
+    quick: [
+      ['My shortlist', { fav: true }],
+      ['Under $130', { ranges: { price: [0, 129.99] } }],
+      ['23g in stock', { facets: { weight: ['23g'] } }],
+      ['Maximum grip', { facets: { level: ['5/5', '6/5', '7/5'] } }],
+      ['Slim, 6.6 mm or less', { ranges: { diameter: [0, 6.6] } }],
+      ['Short, 47 mm or less', { ranges: { length: [0, 47] } }],
+      ['Front-weighted', { facets: { balance: ['Front'] } }],
+      ['95% tungsten', { facets: { tungsten: ['95%'] } }],
+    ],
+  },
+};

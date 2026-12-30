@@ -2,6 +2,7 @@
   "shop": {
     "name": "The Dart Depot",
     "url": "https://www.thedartdepot.co.nz",
+    "list": "darts",
     "currency": "NZD",
     "checked": "2026-12-30"
   },
@@ -1775,7 +1776,7 @@
       "length": 50,
       "diameter": 7.4,
       "tungsten": 90,
-      "shape": "Torpedo",
+      "shape": "Scallop",
       "balance": "Centre",
       "nose": "Tapered",
       "gripLevel": 3,
@@ -1858,7 +1859,8 @@
           "url": "https://www.thedartdepot.co.nz/products/zen-scallop-90-tungsten-darts",
           "covers": "Sizes, stock, price and description"
         }
-      ]
+      ],
+      "sameAs": "shot-zen-scallop"
     },
     {
       "id": "zen-bomber",
@@ -1955,7 +1957,8 @@
           "url": "https://www.thedartdepot.co.nz/products/zen-bomber-90-tungsten-darts",
           "covers": "Sizes, stock, price and description"
         }
-      ]
+      ],
+      "sameAs": "shot-zen-bomber"
     }
   ]
 }

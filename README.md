@@ -8,11 +8,12 @@ This repository and the site are public. They include manufacturers' product pho
 
 ## What it does
 
-- **Rack:** every barrel against one millimetre ruler. Search, filter by brand, weight, shape, balance, grip, finish, points, tungsten, length and diameter, and sort nine ways.
+- **Rack:** every barrel against one millimetre ruler. Search, filter by brand, weight, shape, balance, grip, finish, points, tungsten, length and diameter, and sort ten ways.
 - **Dart Depot:** 20 popular darts on sale at [The Dart Depot](https://www.thedartdepot.co.nz), a New Zealand shop, at the same scale. Each shows its price, which weights are in stock, and how close it is to a dart I own. Pick a weight to redraw the barrel at that size, shortlist it, or mark it as bought to move it to the rack. This project is not connected to the shop.
-- **Dart page:** drag a caliper along the barrel, see its width profile, full specs, every weight it is sold in, its closest matches in the collection, photos, my notes, and where each figure came from.
+- **Shot:** the whole Turbo Point range from [Shot Darts](https://shotdarts.co.nz), 45 darts, with the same features plus filters for range and grip level. Darts sold by both shops link to each other with both prices.
+- **Dart page:** drag a caliper along the barrel, see its width profile, full specs, every weight it is sold in, its closest matches in the collection and in the shops, photos, my notes, and where each figure came from.
 - **Compare:** up to five barrels at one scale, lined up by nose, middle, widest point or rear, or overlaid. One caliper reads them all.
-- **Map:** length against diameter, to spot twins and gaps, for my darts, the shop's, or both.
+- **Map:** length against diameter, to spot twins and gaps, for my darts, either shop's, or all of them.
 - **Add or correct a dart** in the app, with an optional web lookup when it runs inside Claude.
 
 ## Run it
@@ -24,7 +25,7 @@ npm start        # http://localhost:8080 (any static server works)
 npm test         # Node 20 or newer
 ```
 
-Dart Depot prices and stock are a snapshot, and the page shows the date. To refresh them, run `npm run check-depot`, look at the changes, then commit.
+Shop prices and stock are a snapshot, and each page shows the date. To refresh them, run `npm run check-shops`, look at the changes, then commit. It also lists anything new in Shot's range.
 
 It must be served over HTTP. Opening `index.html` as a file will not work, because it loads JavaScript modules and JSON.
 
@@ -35,9 +36,10 @@ It must be served over HTTP. Opening `index.html` as a file will not work, becau
 | `data/darts.json` | The library. Start here to add or fix a dart |
 | `data/profiles.json` | Barrel outlines traced from photos (generated) |
 | `data/depot.json`, `data/depot-profiles.json` | The Dart Depot shelf, and its outlines and colours (generated) |
+| `data/shot.json`, `data/shot-profiles.json` | The same for the Shot shelf |
 | `js/` | The app, as plain JavaScript modules |
 | `assets/barrels/`, `assets/photos/` | Photo cut-outs and product photos |
-| `tools/` | Photo cut-out script, Dart Depot price check, and the photo-free and private builds |
+| `tools/` | Photo cut-out script, shop price check, and the photo-free and private builds |
 | `AGENTS.md` | Working notes for developers and AI coding tools |
 | `docs/` | [Architecture](docs/ARCHITECTURE.md), [data](docs/DATA.md), [adding a dart](docs/ADDING-A-DART.md) |
 
@@ -45,7 +47,7 @@ It must be served over HTTP. Opening `index.html` as a file will not work, becau
 
 Product photos and the barrel cut-outs made from them belong to Target Darts, Red Dragon and Shot Darts. They are shown on a personal hobby page. The manufacturers have not given permission to publish them, so please do not reuse them. The Goodwin Gen1 photos were supplied by the dart's owner.
 
-The Dart Depot shelf has no photos here. Its barrels are drawn from outlines and colours traced from the shop's product pictures.
+The Dart Depot and Shot shelves have no photos here. Their barrels are drawn from outlines and colours traced from the shops' product pictures.
 
 If a manufacturer asks for its photos to be removed:
 

@@ -14,11 +14,11 @@ Tap **+ Add a dart** on the rack. Without a photo cut-out it is drawn as a gener
 6. Add the entry to `data/darts.json`. See [DATA.md](DATA.md).
 7. Run `npm test`.
 
-## On the Dart Depot shelf
+## On a shop shelf
 
-1. Copy an entry in `data/depot.json`. Take the handle, price, weights, stock and size table from the shop's product page. The weight shown first must be in stock and have a listed size.
-2. Add the product picture's address to `tools/image-sources.json`, and an entry with `"shelf": "depot"` to `tools/cutouts.json`.
-3. Run `python3 tools/cutout.py <folder> <id>`. The outline and colours go in `data/depot-profiles.json`. The photo cut-out goes in `private/`, which git ignores. Do not commit it.
+1. Copy an entry in `data/depot.json` or `data/shot.json`. Take the handle, price, weights, stock and size table from the shop's product page. The weight shown first must have a listed size, and be in stock unless every weight is sold out.
+2. Add the product picture's address to `tools/image-sources.json`, and an entry with `"shelf": "depot"` or `"shelf": "shot"` to `tools/cutouts.json`. If the barrel is at an angle, give `angle` in degrees instead of `crop` and `rotate`: the script keeps the biggest thing in the picture and turns it level.
+3. Run `python3 tools/cutout.py <folder> <id>`. The outline and colours go in `data/<shop>-profiles.json`. The photo cut-out goes in `private/`, which git ignores. Do not commit it.
 4. Run `npm test`.
 
-`npm run check-depot` updates prices and stock for every dart on the shelf.
+`npm run check-shops` updates prices and stock for every dart on both shelves, and lists new Turbo Point darts that aren't in the app yet.

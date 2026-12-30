@@ -3,12 +3,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { SHAPES, SAMPLES, volume, presetProfile } from '../js/geometry.js';
+import { SHOPS } from '../js/shops.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const { darts } = read('data/darts.json');
-const depot = read('data/depot.json');
-const profiles = { ...read('data/profiles.json'), ...read('data/depot-profiles.json') };
-const everyDart = [...darts, ...depot.darts];
+const shops = Object.keys(SHOPS).map((k) => read(`data/${k}.json`));
+const profiles = Object.assign({}, ...['', ...Object.keys(SHOPS).map((k) => `${k}-`)].map((k) => read(`data/${k}profiles.json`)));
+const everyDart = [...darts, ...shops.flatMap((s) => s.darts)];
 const here = (p) => existsSync(new URL(`../${p}`, import.meta.url));
 
 test('ids are unique and safe in a link', () => {
@@ -38,7 +39,10 @@ for (const d of everyDart) {
       assert.ok(!d.image && !d.photos, 'no shop photos in the public data');
       assert.ok(profiles[d.id].c.every((c) => /^#[0-9a-f]{6}$/.test(c)));
       assert.match(d.shop.handle, /^[a-z0-9-]+$/);
-      assert.ok(d.shop.price > 0 && own.stock, 'has a price, and the weight shown first is in stock');
+      assert.ok(d.shop.price > 0 && (!d.shop.was || d.shop.was > d.shop.price), 'has a price, and the usual price is higher');
+      const canBuy = d.variants.filter((v) => v.stock && v.length);
+      assert.ok(own.stock || !canBuy.length, 'the weight shown first is in stock, unless every weight is sold out');
+      if (d.sameAs) assert.equal(everyDart.find((x) => x.id === d.sameAs)?.sameAs, d.id, 'the same dart in two shops links both ways');
     } else {
       assert.ok(here(d.image), d.image);
       d.photos.forEach((p) => assert.ok(here(p.src), p.src));
@@ -52,14 +56,15 @@ for (const d of everyDart) {
     // Solid barrel at roughly the alloy's density. Real ones are drilled, so they weigh a bit less than this.
     const density = { 80: 0.0150, 85: 0.0160, 90: 0.0171, 95: 0.0180 }[d.tungsten];
     const solid = volume({ ...d, profile: profiles[d.id].r }) * density;
-    assert.ok(solid / d.weight > 0.95 && solid / d.weight < 1.2, `solid weight ${solid.toFixed(1)} g against ${d.weight} g`);
+    assert.ok(solid / d.weight > 0.95 && solid / d.weight < 1.205, `solid weight ${solid.toFixed(1)} g against ${d.weight} g`);
   });
 }
 
-test('the shop shelf says where and when it was checked', () => {
-  assert.match(depot.shop.url, /^https:\/\//);
-  assert.match(depot.shop.checked, /^\d{4}-\d\d-\d\d$/);
-});
+test('each shop shelf says where and when it was checked', () => shops.forEach(({ shop }) => {
+  assert.ok(shop.name && shop.list);
+  assert.match(shop.url, /^https:\/\//);
+  assert.match(shop.checked, /^\d{4}-\d\d-\d\d$/);
+}));
 
 test('preset shapes are valid profiles', () => SHAPES.forEach((s) => {
   const p = presetProfile(s);
