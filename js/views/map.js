@@ -6,14 +6,18 @@ import { apply, activeCount, emptyFilters } from '../filters.js';
 import { barrel } from '../barrel.js';
 import { hasSize, mostSimilar } from '../geometry.js';
 import { esc, field, hex, num, cost, shortName, $, $$, redraw } from '../util.js';
-import { pick } from '../ui.js';
+import { pick, mineSwitch, bindMine } from '../ui.js';
+
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 let chosen = null;
 
 export function render(el) {
-  const shelves = ['mine', ...Object.keys(SHOPS)];
+  const shops = Object.keys(SHOPS), shelves = ['mine', ...shops];
   const shelf = shelves.includes(view.mapShelf) ? view.mapShelf : 'all';
-  const used = (shelf === 'all' ? shelves : [shelf]).map((k) => [k === 'mine' ? store.all() : store.shop(k), filtersFor(k)]);
+  // The owner's darts are on their own tab, and join the shops' only when asked to.
+  const seen = shelf === 'mine' ? ['mine'] : [...(view.withMine ? ['mine'] : []), ...(shelf === 'all' ? shops : [shelf])];
+  const used = seen.map((k) => [k === 'mine' ? store.all() : store.shop(k), filtersFor(k)]);
   const filtered = used.some(([, f]) => activeCount(f) || f.q);
   const shown = used.flatMap(([list, f]) => apply(list, f));
   const darts = shown.filter(hasSize);
@@ -24,8 +28,8 @@ export function render(el) {
 
   el.innerHTML = `<div class="wrap" style="padding-block:20px 40px">
     <h1 style="font-size:clamp(34px,5vw,50px)">Long and slim, short and fat</h1>
-    <p class="soft" style="margin-top:6px;max-width:64ch">${twin && darts.length > 2 ? `${shelf === 'mine' ? 'Your closest twins are' : 'The closest twins are'} ${esc(shortName(twin.d))} and ${esc(shortName(twin.m.dart))}, ${twin.m.score}% alike. ${esc(shortName(loner.d))} has the fewest lookalikes.` : 'Darts close together on this map have similar proportions.'}${missing.length ? ` ${missing.map((d) => esc(shortName(d))).join(', ')} will appear once ${missing.length > 1 ? 'their sizes are' : 'its size is'} added.` : ''}</p>
-    <div class="tools"><div class="seg" role="group" aria-label="Which darts">${[['mine', 'Mine'], ...Object.entries(SHOPS).map(([k, s]) => [k, s.label]), ['all', 'All']].map(([k, l]) => `<button data-shelf="${k}" aria-pressed="${k === shelf}">${l}</button>`).join('')}</div><button class="chip" id="gh" aria-pressed="${view.ghosts}">Show other weights</button>${filtered ? `<button class="chip" id="cf">Showing ${darts.length} filtered. Show all</button>` : ''}${shelf === 'all' ? `<span class="soft small">Circles are yours, ${Object.values(SHOPS).map((s) => `${s.marker} are ${s.label}’s`).join(' and ')}.</span>` : ''}</div>
+    <p class="soft" style="margin-top:6px;max-width:64ch">${twin && darts.length > 2 ? `${shelf === 'mine' ? 'My closest twins are' : 'The closest twins are'} ${esc(shortName(twin.d))} and ${esc(shortName(twin.m.dart))}, ${twin.m.score}% alike. ${esc(shortName(loner.d))} has the fewest lookalikes.` : 'Darts close together on this map have similar proportions.'}${missing.length ? ` ${missing.map((d) => esc(shortName(d))).join(', ')} will appear once ${missing.length > 1 ? 'their sizes are' : 'its size is'} added.` : ''}</p>
+    <div class="tools"><div class="seg" role="group" aria-label="Which darts">${[...Object.entries(SHOPS).map(([k, s]) => [k, s.label]), ['all', 'Both'], ['mine', 'Mine']].map(([k, l]) => `<button data-shelf="${k}" aria-pressed="${k === shelf}">${l}</button>`).join('')}</div>${shelf === 'mine' ? '' : mineSwitch()}<button class="chip" id="gh" aria-pressed="${view.ghosts}">Show other weights</button>${filtered ? `<button class="chip" id="cf">Showing ${darts.length} filtered. Show all</button>` : ''}${seen.length > 1 ? `<span class="soft small">${cap(new Intl.ListFormat('en').format(seen.map((k) => (k === 'mine' ? 'circles are mine' : `${SHOPS[k].marker} are ${SHOPS[k].label}’s`))))}.</span>` : ''}</div>
     <div class="plot" id="plot"></div><div id="peek"></div></div>`;
 
   function draw() {
@@ -73,6 +77,7 @@ export function render(el) {
     $$('[data-under]', p).forEach((b) => { b.onclick = () => { chosen = b.dataset.under; draw(); peek(); }; });
     $('#pk', p).onclick = () => { pick(d.id); peek(); };
   }
+  bindMine(el);
   $('#gh', el).onclick = () => { view.ghosts = !view.ghosts; remember(); $('#gh', el).setAttribute('aria-pressed', view.ghosts); draw(); };
   $('#cf', el)?.addEventListener('click', () => { used.forEach(([, f]) => Object.assign(f, emptyFilters(), { sort: f.sort })); remember(); redraw(); });
   $$('[data-shelf]', el).forEach((b) => { b.onclick = () => { view.mapShelf = b.dataset.shelf; remember(); redraw(); $(`[data-shelf=${view.mapShelf}]`, el)?.focus(); }; });

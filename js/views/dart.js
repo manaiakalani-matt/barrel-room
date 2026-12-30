@@ -4,7 +4,7 @@ import { view, remember } from '../session.js';
 import { barrel, outlinePath } from '../barrel.js';
 import { diameterAt, widestAt, balancePoint, slimness, mostSimilar, describeDifference, hasSize, envelope } from '../geometry.js';
 import { esc, field, num, mm, price, cost, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
-import { pick, toast } from '../ui.js';
+import { pick, toast, mineSwitch, bindMine } from '../ui.js';
 import { openEditor } from './edit.js';
 import { SHOPS } from '../shops.js';
 
@@ -102,7 +102,9 @@ export function render(el, id) {
   $$('[data-w]', el).forEach((b) => { b.onclick = () => { view.weights[id] = +b.dataset.w; remember(); const y = scrollY; redraw(); scrollTo(0, y); $(`[data-w="${b.dataset.w}"]`, el)?.focus({ preventScroll: true }); }; });
   $('#edit', el)?.addEventListener('click', () => openEditor(id));
 
-  if (sized) $('#like', el).innerHTML = likeHtml(d, 'Closest in your collection', store.all(), 3) + likeHtml(d, sale ? 'Others like it in the shops' : 'Closest in the shops', store.shop(), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
+  // A shop dart is only set beside the owner's when they ask for it.
+  if (sized) $('#like', el).innerHTML = (sale ? `<p style="margin-bottom:18px">${mineSwitch()}</p>` : '') + (!sale || view.withMine ? likeHtml(d, 'Closest in my collection', store.all(), 3) : '') + likeHtml(d, sale ? 'Others like it in the shops' : 'Closest in the shops', store.shop(), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
+  bindMine(el);
   const family = () => { const f = $('#fam', el); if (!f) return;
     f.innerHTML = famHtml(d, f.clientWidth);
   };
@@ -165,7 +167,7 @@ function famHtml(d, W) {
   const s = Math.max(2, (W - 62) / SPAN);
   return `<h2>Every weight it comes in</h2><ul class="fam" style="${field(d)}">${d.variants.map((v) => {
     const me = v.weight === d.weight;
-    const note = d.forSale ? `, ${v.stock ? 'in stock' : 'sold out'}` : me ? ', yours' : '';
+    const note = d.forSale ? `, ${v.stock ? 'in stock' : 'sold out'}` : me ? ', mine' : '';
     if (!v.length) return `<li><b>${num(v.weight)}g</b><p>Size not listed${note}</p></li>`;
     const x = { ...d, ...v, profile: envelope(d.profile, 1) };
     return `<li class="${me ? 'me' : ''}"><b>${num(v.weight)}g</b><div><svg width="${v.length * s}" height="${v.diameter * s + 2}" aria-hidden="true"><path d="${outlinePath(x, s, { cy: (v.diameter * s) / 2 + 1 })}"/></svg><p>${mm(v.length)} × ${mm(v.diameter)}${note}</p></div></li>`;

@@ -4,7 +4,7 @@ import { view, remember, togglePick, MAX_PICKS } from '../session.js';
 import { barrel, outlinePath } from '../barrel.js';
 import { diameterAt, widestAt, balancePoint, slimness, similarity, mostSimilar, describeDifference, hasSize } from '../geometry.js';
 import { esc, field, num, cost, shortName, $, $$, redraw } from '../util.js';
-import { drawTray } from '../ui.js';
+import { drawTray, mineSwitch, bindMine } from '../ui.js';
 import { SHOPS } from '../shops.js';
 
 const LINES = ['#e0301e', '#1f6fe5', '#12936a', '#b45ad9', '#e08a00'];
@@ -15,13 +15,14 @@ export function render(el) {
   const darts = view.picks.map(store.get).filter(Boolean);
   if (darts.length < 2) return empty(el, darts);
   const sized = darts.filter(hasSize);
+  const withMine = view.withMine || darts.some((d) => !d.forSale);
 
   el.innerHTML = `<div class="wrap">
     <div class="tools" style="padding-top:20px;justify-content:space-between"><h1 style="font-size:clamp(32px,5vw,50px)">${darts.length} barrels, same scale</h1><button class="btn quiet" id="clear">Start again</button></div>
     <div class="tools" style="padding-top:0"><div class="seg" role="group" aria-label="View"><button data-mode="stack" aria-pressed="${view.mode === 'stack'}">Side by side</button><button data-mode="over" aria-pressed="${view.mode === 'over'}">Overlay</button></div>
     <div class="seg" role="group" aria-label="Line up by">${Object.entries(ALIGN).map(([k, l]) => `<button data-align="${k}" aria-pressed="${view.align === k}">${l}</button>`).join('')}</div><button class="chip" id="xw" aria-pressed="${view.exaggerate}">Double the widths</button></div>
     ${sized.length ? '<div class="cmp" id="cmp"></div><input class="cal" id="cal" type="range" min="0" max="55" step="0.1" aria-label="Shared caliper position"><p class="soft small">Drag across the barrels to read every width at the same spot.</p><ul class="key" id="key"></ul>' : ''}
-    <div class="tools">${darts.length < MAX_PICKS ? `<select id="addsel" aria-label="Add another dart" style="width:auto;max-width:100%"><option value="">+ Add another dart</option>${[['Mine', store.all()], ...Object.entries(SHOPS).map(([k, s]) => [s.label, store.shop(k)])].map(([l, list]) => `<optgroup label="${l}">${list.filter((d) => !view.picks.includes(d.id)).map((d) => `<option value="${esc(d.id)}">${esc(d.brand)} ${esc(shortName(d))} ${num(d.weight)}g</option>`).join('')}</optgroup>`).join('')}</select>` : ''}
+    <div class="tools">${darts.length < MAX_PICKS ? `<select id="addsel" aria-label="Add another dart" style="width:auto;max-width:100%"><option value="">+ Add another dart</option>${[...(withMine ? [['Mine', store.all()]] : []), ...Object.entries(SHOPS).map(([k, s]) => [s.label, store.shop(k)])].map(([l, list]) => `<optgroup label="${l}">${list.filter((d) => !view.picks.includes(d.id)).map((d) => `<option value="${esc(d.id)}">${esc(d.brand)} ${esc(shortName(d))} ${num(d.weight)}g</option>`).join('')}</optgroup>`).join('')}</select>${mineSwitch()}` : ''}
     ${darts.length > 2 ? `<label style="display:flex;align-items:center;gap:8px">Measure against<select id="base" style="width:auto;margin:0">${darts.map((d) => `<option value="${esc(d.id)}">${esc(shortName(d))}</option>`).join('')}</select></label>` : ''}</div>
     <section class="block" style="padding-block:18px 10px"><h2>What changes</h2><ul class="say">${darts.slice(1).map((d) => say(darts[0], d)).join('')}</ul></section>
     <section class="block" style="padding-block:18px 40px"><div class="tools" style="justify-content:space-between"><h2>Side by side</h2><button class="chip" id="diff" aria-pressed="${view.onlyDiff}">Only show differences</button></div><div class="scroll">${table(darts)}</div></section></div>`;
@@ -83,6 +84,7 @@ export function render(el) {
   function press(k, b) { remember(); $$(`[data-${k}]`, el).forEach((x) => x.setAttribute('aria-pressed', x === b)); stage(); }
   $('#xw', el).onclick = (e) => { view.exaggerate = !view.exaggerate; remember(); e.target.setAttribute('aria-pressed', view.exaggerate); stage(); };
   $('#clear', el).onclick = () => { view.picks = []; remember(); drawTray(); swap(); };
+  bindMine(el);
   $('#addsel', el)?.addEventListener('change', (e) => { if (e.target.value) { togglePick(e.target.value); drawTray(); swap(); } });
   $('#base', el)?.addEventListener('change', (e) => { view.picks = [e.target.value, ...view.picks.filter((x) => x !== e.target.value)]; remember(); swap(); });
   $('#diff', el).onclick = () => { view.onlyDiff = !view.onlyDiff; remember(); const y = scrollY; swap(); scrollTo(0, y); };
@@ -101,7 +103,7 @@ function say(a, b) {
 function table(darts) {
   const n = (get, unit, dp = 2, est) => ({ get, unit, dp, est });
   const rows = [
-    ['Price', (d) => (d.forSale ? `${cost(d)} at ${SHOPS[d.shelf].label}` : darts.some((x) => x.forSale) ? 'Yours' : null)],
+    ['Price', (d) => (d.forSale ? `${cost(d)} at ${SHOPS[d.shelf].label}` : darts.some((x) => x.forSale) ? 'Mine' : null)],
     ['Weight', n((d) => d.weight, 'g')], ['Length', n((d) => d.length, 'mm')], ['Widest', n((d) => d.diameter, 'mm')],
     ['Length ÷ width', n(slimness, '', 1)], ['Widest at', n(widestAt, 'mm', 1)], ['Balance point (est.)', n(balancePoint, 'mm', 1)],
     ['Tungsten', n((d) => d.tungsten, '%')], ['Grip level', n((d) => d.gripLevel, '/5')],
@@ -127,26 +129,35 @@ function table(darts) {
 }
 
 function empty(el, darts) {
-  const all = store.all().filter(hasSize);
-  const by = (k, dir) => [...all].sort((a, b) => (a[k] - b[k]) * dir)[0];
-  const near = store.shop().map((d) => ({ d, m: mostSimilar(d, all, 1)[0] })).filter((x) => x.m).sort((a, b) => b.m.score - a.m.score);
+  const all = store.all().filter(hasSize), shops = store.shop().filter(hasSize);
+  const by = (list, k, dir) => [...list].sort((a, b) => (a[k] - b[k]) * dir)[0];
+  const these = (...ids) => ids.map(store.get).filter(Boolean);
+  const near = !view.withMine ? [] : shops.map((d) => ({ d, m: mostSimilar(d, all, 1)[0] })).filter((x) => x.m).sort((a, b) => b.m.score - a.m.score);
   const starts = [
     ...(near.length > 1 ? [
-      ['Nearly the same, new', 'The dart for sale that is closest to one of yours', [near[0].d, near[0].m.dart]],
-      ['Something different', 'The dart for sale that is least like yours, beside your nearest', [near.at(-1).d, near.at(-1).m.dart]],
+      ['Nearly the same, new', 'The dart for sale that is closest to one of mine', [near[0].d, near[0].m.dart]],
+      ['Something different', 'The dart for sale that is least like mine, beside my nearest', [near.at(-1).d, near.at(-1).m.dart]],
     ] : []),
-    ['Five shapes, one range', 'Straight, torpedo, missile, scallop and bomb, all from Shot’s Zen range', ['straight', 'torpedo', 'missile', 'scallop', 'bomber'].map((k) => store.get(`shot-zen-${k}`)).filter(Boolean)],
-    ['One shape, three colours', 'Your Bolide 05 with Target’s Void and Envy versions', ['bolide-05', 'target-bolide-void-05', 'target-bolide-envy-05'].map(store.get).filter(Boolean)],
-    ['The Bolide family', 'Five shapes from one range', all.filter((d) => d.range === 'Bolide').slice(0, 5)],
-    ['Longest against shortest', 'The two extremes', [by('length', -1), by('length', 1)]],
-    ['Slimmest against fattest', 'How much width you own', [by('diameter', 1), by('diameter', -1)]],
-    ['Player darts', 'Bunting, Humphries and Littler', ['bunting-gen5', 'humphries-tx1-sp', 'littler-loadout'].map(store.get).filter(Boolean)],
-    ['Short and fat', 'Three that look alike on paper', ['bolide-05', 'redux-02', 'black-marque-pw2'].map(store.get).filter(Boolean)],
+    ...(view.withMine ? [
+      ['One shape, three colours', 'My Bolide 05 with Target’s Void and Envy versions', these('bolide-05', 'target-bolide-void-05', 'target-bolide-envy-05')],
+      ['My longest and shortest', 'The two extremes on my rack', [by(all, 'length', -1), by(all, 'length', 1)]],
+      ['My slimmest and fattest', 'How much width I own', [by(all, 'diameter', 1), by(all, 'diameter', -1)]],
+      ['My player darts', 'Bunting, Humphries and Littler', these('bunting-gen5', 'humphries-tx1-sp', 'littler-loadout')],
+      ['Short and fat', 'Three of mine that look alike on paper', these('bolide-05', 'redux-02', 'black-marque-pw2')],
+    ] : []),
+    ['Five shapes, one range', 'Straight, torpedo, missile, scallop and bomb, all from Shot’s Zen range', these('shot-zen-straight', 'shot-zen-torpedo', 'shot-zen-missile', 'shot-zen-scallop', 'shot-zen-bomber')],
+    ['The Bolide family', 'Five shapes from Target’s Bolide Void range', these(...[1, 2, 3, 4, 5].map((n) => `target-bolide-void-0${n}`))],
+    ['Luke Littler’s darts', 'His first Target dart beside the Nuke Fallout and the Edge', these('target-luke-littler-g1', 'target-luke-littler-nuke-fallout', 'target-luke-littler-edge')],
+    ['Longest and shortest', 'The two extremes in the shops', [by(shops, 'length', -1), by(shops, 'length', 1)]],
+    ['Slimmest and fattest', 'The two extremes in the shops', [by(shops, 'diameter', 1), by(shops, 'diameter', -1)]],
+    ['World champions', 'Phil Taylor, Raymond van Barneveld and Rob Cross', these('target-phil-taylor-9five-g11', 'target-raymond-van-barneveld-95k', 'target-rob-cross-95k')],
   ].filter((x) => new Set(x[2]).size > 1);
   el.innerHTML = `<div class="wrap" style="padding-block:24px 50px"><h1 style="font-size:clamp(34px,5vw,50px)">${darts.length ? `${esc(shortName(darts[0]))} against what?` : 'Pick two to five darts'}</h1>
-    <p class="soft" style="margin-top:8px">Tap + on the rack to choose your own, or start with one of these. You can mix your own darts with ones from the shops.</p>
+    <p class="soft" style="margin-top:8px">Tap + on any dart to choose your own, or start with one of these.</p>
+    <p style="margin-top:14px">${mineSwitch()}</p>
     <div class="starts">${starts.map(([n, t, list], i) => `<button data-i="${i}" style="${field(list[0])}"><b>${n}</b>${list.map((d) => barrel(d, 3.6)).join('')}<span>${t}</span></button>`).join('')}</div>
-    <p style="margin-top:20px"><a class="btn" href="#rack">Choose from the rack</a></p></div>`;
+    <p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px">${Object.entries(SHOPS).map(([k, s]) => `<a class="btn" href="#${k}">Choose from ${s.label}</a>`).join('')}<a class="btn" href="#rack">Choose from the rack</a></p></div>`;
+  bindMine(el);
   $$('[data-i]', el).forEach((b) => { b.onclick = () => { view.picks = starts[b.dataset.i][2].map((d) => d.id); remember(); drawTray(); redraw(); }; });
   return { resize() {}, picks() {} };
 }

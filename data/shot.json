@@ -3312,7 +3312,7 @@
           "stock": true
         }
       ],
-      "summary": "From the same Zen range as your Tanto, but shaped with a dip that steers your fingers to one spot.",
+      "summary": "From the same Zen range as the Zen Tanto, but shaped with a dip that steers your fingers to one spot.",
       "colour": {
         "field": "#efe4d0",
         "ink": "#17120a",
@@ -3408,7 +3408,7 @@
           "stock": true
         }
       ],
-      "summary": "The plain one, and the closest of these to your Tanto. Same length, a little fatter.",
+      "summary": "The plain one, and the closest of these to the Zen Tanto. Same length, a little fatter.",
       "colour": {
         "field": "#e9d5c0",
         "ink": "#17120a",
@@ -3711,6 +3711,122 @@
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/zen-missile-steel-tip-dart-set",
           "covers": "Sizes, stock, price, specs and description"
+        }
+      ]
+    },
+    {
+      "id": "shot-zen-juji",
+      "listOrder": 746,
+      "brand": "Shot",
+      "name": "Zen Juji",
+      "player": null,
+      "range": "Zen",
+      "weight": 23,
+      "length": 46,
+      "diameter": 7.7,
+      "tungsten": 80,
+      "shape": "Bomb",
+      "balance": "Front",
+      "nose": "Rounded with grooves",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot",
+      "gripType": "Wave cuts, square grooves and rings",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rounded nose with thin pink reference grooves"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth, rolling wave cuts between pink bands"
+        },
+        {
+          "at": "Rear",
+          "what": "Close pink and silver rings, then a plain tail"
+        }
+      ],
+      "finish": "Silver with rose pink PCT bands",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": 35,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Shot Aluminium, in between",
+        "length": null
+      },
+      "flight": {
+        "name": "Zen Juji",
+        "shape": "Small standard"
+      },
+      "thread": "2BA",
+      "sku": "ZUST-23",
+      "variants": [
+        {
+          "weight": 23,
+          "length": 46,
+          "diameter": 7.7,
+          "sku": "ZUST-23",
+          "stock": true
+        },
+        {
+          "weight": 24,
+          "length": 47,
+          "diameter": 7.8,
+          "sku": "ZUST-24",
+          "stock": true
+        },
+        {
+          "weight": 26,
+          "length": 48,
+          "diameter": 7.8,
+          "sku": "ZUST-26",
+          "stock": true
+        },
+        {
+          "weight": 28,
+          "length": 48,
+          "diameter": 8,
+          "sku": "ZUST-28",
+          "stock": false
+        }
+      ],
+      "summary": "Short, fat and front-weighted, with a smooth rolling grip and bright pink bands. The points are fixed, so you can’t swap them.",
+      "colour": {
+        "field": "#d94fa0",
+        "ink": "#1a0612",
+        "accent": "#1a0612"
+      },
+      "shop": {
+        "handle": "zen-juji-steel-tip-dart-set",
+        "price": 69.97,
+        "was": 139.95
+      },
+      "notes": [
+        "Not part of the Turbo Point range: this one has standard fixed points.",
+        "The barrel in Shot’s photo is about 9% fatter for its length than the listed size. The listed size is used.",
+        "Sizes are from retailers, because Shot’s main site leaves them blank. They agree except on 28g, which one lists as 49 × 7.9 mm."
+      ],
+      "sources": [
+        {
+          "name": "Shot Darts",
+          "url": "https://shotdarts.co.nz/products/zen-juji-steel-tip-dart-set",
+          "covers": "Price and stock"
+        },
+        {
+          "name": "Shot Darts, main site",
+          "url": "https://www.shotdarts.com/products/zen-juji-steel-tip-dart-set",
+          "covers": "Tungsten, shape, balance, grip level, points, stems, flights and photo"
+        },
+        {
+          "name": "Darts Online",
+          "url": "https://dartsonline.com.au/products/shot-zen-juji-80-tungsten-steel-tip-darts",
+          "covers": "Sizes"
         }
       ]
     },

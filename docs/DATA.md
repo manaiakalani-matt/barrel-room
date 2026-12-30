@@ -47,6 +47,8 @@ Sizes, tungsten, balance, price and stock are the shop's. `shape` follows the sh
 
 Shot publishes a size table and spec list for every dart, so its shape, balance, grip level, points, stems and flights are all its own figures. Its size table and its weight options disagree for Goths Visara, and its product codes are muddled for Goths Wulfaz. Both are explained in `notes`.
 
+The Shot shelf is the Turbo Point range plus the Zen Juji, which the owner asked for. It has `Fixed` points. `check-shops` fetches it separately because it isn't in the Turbo Point list.
+
 ### What is on the Target shelf
 
 Every tungsten steel tip dart in Target's global store on 30 December 2026 whose page says it takes Swiss Points: 120 darts. Left out:

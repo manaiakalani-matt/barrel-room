@@ -6,7 +6,7 @@ export const SHOPS = {
     label: 'Target',
     marker: 'squares',
     title: (n) => `Target Swiss Point: ${n} to try`,
-    intro: 'Target’s tungsten darts with Swiss Points, the kind you can pull out and swap. Drawn to the same scale as yours.',
+    intro: 'Target’s tungsten darts with Swiss Points, the kind you can pull out and swap. Every barrel is drawn to the same scale.',
     order: 'Target’s own order',
     quick: [
       ['My shortlist', { fav: true }],
@@ -23,8 +23,8 @@ export const SHOPS = {
   shot: {
     label: 'Shot',
     marker: 'diamonds',
-    title: (n) => `Shot Turbo Point: ${n} to try`,
-    intro: 'Every dart in Shot’s Turbo Point range, with points you can unscrew and swap. Drawn to the same scale as yours.',
+    title: (n) => `Shot: ${n} to try`,
+    intro: 'Every dart in Shot’s Turbo Point range, with points you can unscrew and swap, plus the Zen Juji. Every barrel is drawn to the same scale.',
     order: 'Shot’s own order',
     quick: [
       ['My shortlist', { fav: true }],

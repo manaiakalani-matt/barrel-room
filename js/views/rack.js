@@ -8,7 +8,7 @@ import { barrel } from '../barrel.js';
 import { hasSize, mostSimilar } from '../geometry.js';
 import { lifeSize, isCalibrated, knownScreen } from '../scale.js';
 import { esc, field, num, price, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
-import { openDialog, pick, ruler } from '../ui.js';
+import { openDialog, pick, ruler, mineSwitch, bindMine } from '../ui.js';
 import { openEditor } from './edit.js';
 import { openCalibrate } from './calibrate.js';
 
@@ -23,15 +23,16 @@ const QUICK = [
 const same = (a, b) => JSON.stringify({ ...emptyFilters(), ...a, sort: 0, q: '' }) === JSON.stringify({ ...emptyFilters(), ...b, sort: 0, q: '' });
 
 const day = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' });
-// " All 20% off when checked." when a whole shelf is reduced by the same amount.
+// " All at least 20% off when checked." when a whole shelf is reduced.
 const sale = (darts) => {
-  const cuts = new Set(darts.map((d) => (d.was ? Math.round((1 - d.price / d.was) * 100) : 0)));
-  const [cut] = cuts;
-  return cuts.size === 1 && cut > 0 ? ` All ${cut}% off when checked.` : '';
+  const cuts = darts.map((d) => (d.was ? Math.round((1 - d.price / d.was) * 100) : 0));
+  const least = Math.min(...cuts);
+  return least > 0 ? ` All ${Math.max(...cuts) > least ? 'at least ' : ''}${least}% off when checked.` : '';
 };
 const load = (shelf) => {
   const own = store.all();
   if (shelf === 'mine') return own;
+  if (!view.withMine) return store.shop(shelf);
   return store.shop(shelf).map((d) => ({ ...d, match: mostSimilar(d, own, 1)[0] }));
 };
 
@@ -50,7 +51,7 @@ export function render(el, shelf = 'mine') {
   el.innerHTML = `
   <div class="rackhead" style="padding-inline:var(--pad)">
     <div>${shop ? `<h1>${shop.title(darts.length)}</h1>
-    <p class="soft">${shop.intro}${sale(darts)} Prices and stock checked ${esc(day(info.checked))}. The % match is size and outline, not grip.</p>` : `<h1>${darts.length} sets, one ruler</h1>
+    <p class="soft">${shop.intro}${sale(darts)} Prices and stock checked ${esc(day(info.checked))}.${view.withMine ? ' The % match is size and outline, not grip.' : ''}</p>` : `<h1>${darts.length} sets, one ruler</h1>
     <p class="soft">Every barrel is drawn to the same scale, from ${num(Math.min(...lens))} to ${num(Math.max(...lens))} mm long. Tap one for the full story, or + to compare.</p>`}</div>
     <div class="bar">
       <input class="find" id="q" type="search" placeholder="Search name, player, grip…" aria-label="Search" value="${esc(f.q)}">
@@ -58,7 +59,7 @@ export function render(el, shelf = 'mine') {
       <select id="sort" aria-label="Sort by">${sorts.map(([k, s]) => `<option value="${k}" ${k === f.sort ? 'selected' : ''}>${(k === 'list' && shop?.order) || s.label}</option>`).join('')}</select>
       <div class="seg" role="group" aria-label="Scale"><button data-scale="life" aria-pressed="${life}">Life size</button><button data-scale="fit" aria-pressed="${!life}">Enlarged</button></div>
     </div>
-    <div class="quick">${quick.map(([n, q], i) => `<button class="chip" data-quick="${i}" aria-pressed="${same(q, f)}">${n}</button>`).join('')}
+    <div class="quick">${shop ? mineSwitch() : ''}${quick.map(([n, q], i) => `<button class="chip" data-quick="${i}" aria-pressed="${same(q, f)}">${n}</button>`).join('')}
       ${shop ? '' : '<button class="chip" id="add">+ Add a dart</button>'}${life ? '<button class="chip" id="cal">Check life size</button>' : ''}</div>
   </div>
   <div class="ruler" id="ruler"></div>
@@ -81,7 +82,7 @@ export function render(el, shelf = 'mine') {
     rows.innerHTML = list.map((d) => `
       <article class="row" style="${field(d)}">
         <a href="#dart-${esc(d.id)}" aria-label="${esc(d.brand)} ${esc(d.name)}, ${num(d.weight)} grams">
-          <div class="nm"><b>${esc(shortName(d))}</b><span>${esc((shop && d.range) || d.brand)}${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}${d.mine.fav ? ' ♥' : ''}</span>${d.match ? `<span class="match">${d.match.score}% like your ${esc(shortName(d.match.dart))}</span>` : ''}</div>
+          <div class="nm"><b>${esc(shortName(d))}</b><span>${esc((shop && d.range) || d.brand)}${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}${d.mine.fav ? ' ♥' : ''}</span>${d.match ? `<span class="match">${d.match.score}% like my ${esc(shortName(d.match.dart))}</span>` : ''}</div>
           <div class="zone">${barrel(d, s, { lazy: true })}</div>
         </a>
         <div class="sp"><div class="long"><b>${num(d.length)}</b><span>mm long</span></div><div class="wide"><b>${num(d.diameter)}</b><span>mm wide</span></div><div class="wt"><b>${num(d.weight)}</b><span>g</span></div>${shop ? `<div class="pr"><b>${price(d.price, d.currency)}</b><span>${d.soldOut ? 'sold out' : d.nzd ? `about NZ$${d.nzd}` : 'NZD'}</span></div>` : ''}
@@ -123,6 +124,7 @@ export function render(el, shelf = 'mine') {
       $('.quick', el).scrollLeft = x;
     };
   });
+  bindMine(el);
   $('#add', el)?.addEventListener('click', () => openEditor(null));
   $('#cal', el)?.addEventListener('click', () => openCalibrate(() => redraw()));
   return { resize: () => { if ((innerWidth <= 820) !== narrow) redraw(); else draw(); }, picks: draw };

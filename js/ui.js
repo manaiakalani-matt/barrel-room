@@ -1,6 +1,6 @@
 // Shared interface pieces: toast, dialog, tray, ruler.
-import { $, esc } from './util.js';
-import { view, togglePick, MAX_PICKS } from './session.js';
+import { $, esc, redraw } from './util.js';
+import { view, togglePick, toggleMine, MAX_PICKS } from './session.js';
 import * as store from './store.js';
 
 let timer;
@@ -33,6 +33,18 @@ export function drawTray() {
   tray.hidden = !n || document.body.dataset.tab === 'compare';
   tray.innerHTML = `<span><b>${n}</b> picked</span><button class="btn" id="trayClear">Clear</button><a class="btn solid" href="#compare">Compare</a>`;
   $('#trayClear').onclick = () => { known.forEach(togglePick); drawTray(); document.dispatchEvent(new Event('picks')); };
+}
+/** The "Compare with my darts" switch. Put mineSwitch() in the page, then call bindMine(page). */
+export const mineSwitch = () => `<button class="chip" id="withMine" aria-pressed="${view.withMine}">Compare with my darts</button>`;
+export function bindMine(el) {
+  $('#withMine', el)?.addEventListener('click', () => {
+    const y = scrollY, x = $('.quick', el)?.scrollLeft;
+    toggleMine();
+    redraw();
+    scrollTo(0, y);
+    if (x) $('.quick', el).scrollLeft = x;
+    $('#withMine', el)?.focus({ preventScroll: true });
+  });
 }
 export function pick(id) {
   if (!togglePick(id)) toast(`You can compare up to ${MAX_PICKS} at once`);

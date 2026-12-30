@@ -9,11 +9,12 @@ This repository and the site are public. They include manufacturers' product pho
 ## What it does
 
 - **Rack:** every barrel against one millimetre ruler. Search, filter by brand, weight, shape, balance, grip, finish, points, tungsten, length and diameter, and sort ten ways.
-- **Target:** 120 tungsten darts with Swiss Points from [Target Darts](https://www.targetdarts.com), at the same scale. Each shows its price in US dollars with a rough New Zealand figure, which weights are in stock, and how close it is to a dart I own. Pick a weight to redraw the barrel at that size, shortlist it, or mark it as bought to move it to the rack. This project is not connected to the shop.
-- **Shot:** the whole Turbo Point range from [Shot Darts](https://shotdarts.co.nz), 45 darts, with the same features plus a filter for grip level.
-- **Dart page:** drag a caliper along the barrel, see its width profile, full specs, every weight it is sold in, its closest matches in the collection and in the shops, photos, my notes, and where each figure came from.
+- **Target:** 120 tungsten darts with Swiss Points from [Target Darts](https://www.targetdarts.com), at the same scale. Each shows its price in US dollars with a rough New Zealand figure and which weights are in stock. Pick a weight to redraw the barrel at that size, shortlist it, or mark it as bought to move it to the rack. This project is not connected to the shop.
+- **Shot:** the whole Turbo Point range from [Shot Darts](https://shotdarts.co.nz), 45 darts, plus the Zen Juji, with the same features and a filter for grip level.
+- **Compare with my darts:** one switch, off to start with, so visitors see the shops on their own. Turn it on and every dart for sale shows how close it is to one of mine, the map adds my darts, and Compare offers sets that mix them in. It is remembered on that device.
+- **Dart page:** drag a caliper along the barrel, see its width profile, full specs, every weight it is sold in, its closest matches in the shops (and in my collection, with the switch on), photos, my notes, and where each figure came from.
 - **Compare:** up to five barrels at one scale, lined up by nose, middle, widest point or rear, or overlaid. One caliper reads them all.
-- **Map:** length against diameter, to spot twins and gaps, for my darts, either shop's, or all of them.
+- **Map:** length against diameter, to spot twins and gaps, for either shop, both, or my own darts.
 - **Add or correct a dart** in the app, with an optional web lookup when it runs inside Claude.
 
 ## Run it

@@ -5,16 +5,27 @@ import { SHOPS } from './shops.js';
 const KEY = 'barrel-room:view';
 export const MAX_PICKS = 5;
 // `filters` is for the owner's rack. Each shop has its own, under the shop's key.
-const start = { filters: emptyFilters(), ...Object.fromEntries(Object.keys(SHOPS).map((k) => [k, emptyFilters()])), mapShelf: 'mine', weights: {}, picks: [], scale: 'auto', align: 'nose', mode: 'stack', onlyDiff: false, exaggerate: false, ghosts: false };
+const start = { filters: emptyFilters(), ...Object.fromEntries(Object.keys(SHOPS).map((k) => [k, emptyFilters()])), mapShelf: 'all', withMine: false, weights: {}, picks: [], scale: 'auto', align: 'nose', mode: 'stack', onlyDiff: false, exaggerate: false, ghosts: false };
 
 function load() {
   try {
     const v = JSON.parse(localStorage.getItem(KEY)) || {};
     const saved = Object.fromEntries(['filters', ...Object.keys(SHOPS)].map((k) => [k, { ...emptyFilters(), ...(v[k] || {}) }]));
-    return { ...start, ...v, ...saved, weights: v.weights || {} };
+    return tidy({ ...start, ...v, ...saved, weights: v.weights || {} });
   } catch { return structuredClone(start); }
 }
+// Two orders only mean something while shop darts are being compared with the owner's.
+function tidy(v) {
+  if (!v.withMine) Object.keys(SHOPS).forEach((k) => { if (['alike', 'fresh'].includes(v[k].sort)) v[k].sort = 'list'; });
+  return v;
+}
 export const view = load();
+/** Turns "Compare with my darts" on or off, everywhere at once. Off until someone asks for it, so visitors see the shops on their own. */
+export function toggleMine() {
+  view.withMine = !view.withMine;
+  tidy(view);
+  remember();
+}
 export const filtersFor = (shelf) => (shelf === 'mine' ? view.filters : view[shelf]);
 export function remember() {
   try { localStorage.setItem(KEY, JSON.stringify(view)); } catch { /* storage blocked */ }

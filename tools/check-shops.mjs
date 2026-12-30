@@ -16,6 +16,15 @@ if (unknown) throw new Error(`No shop called ${unknown}. Use one of: ${Object.ke
 
 for (const key of wanted.length ? wanted : Object.keys(SHOPS)) await check(key);
 
+// A dart outside the range, such as the Zen Juji, isn't in the list, so ask for its own page. This one gives cents.
+async function single(db, d) {
+  const r = await fetch(`${db.shop.url}${db.shop.path}${d.shop.handle}.js`);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`${db.shop.name} answered ${r.status}. Its file was not changed.`);
+  const p = await r.json();
+  return { ...p, variants: p.variants.map((v) => ({ ...v, price: v.price / 100, compare_at_price: v.compare_at_price / 100 })) };
+}
+
 async function check(key) {
   const file = new URL(`../data/${key}.json`, import.meta.url);
   const db = JSON.parse(await readFile(file, 'utf8'));
@@ -36,7 +45,7 @@ async function check(key) {
   console.log(`\n${db.shop.name}`);
   const say = (d, text) => console.log(`  ${d.brand} ${d.name}: ${text}`);
   for (const d of db.darts) {
-    const p = found.get(d.shop.handle);
+    const p = found.get(d.shop.handle) || await single(db, d);
     if (!p) {
       say(d, 'no longer listed. Consider removing it.');
       d.variants.forEach((v) => { v.stock = false; });
@@ -59,7 +68,7 @@ async function check(key) {
       say(d, `the weight shown first (${d.weight}g) is sold out. Pick another: set weight, length, diameter and sku.`);
     }
   }
-  // The Shot shelf is meant to be the whole range, so point out anything new.
+  // The Shot shelf is meant to be the whole Turbo Point range, so point out anything new.
   if (key === 'shot') {
     const have = new Set(db.darts.map((d) => d.shop.handle));
     [...found.values()].filter((p) => !have.has(p.handle)).forEach((p) => console.log(`  New in the range, not in the app yet: ${p.title}`));

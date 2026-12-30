@@ -45,7 +45,9 @@ Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns
 
 Target's shelf is, by the owner's choice, only tungsten darts with Swiss Points, and leaves out the ones they already own. Its prices are in US dollars. `cost(d)` in `js/util.js` writes a price with the rough New Zealand figure. Don't sort or compare prices between shops without converting: `d.price` is in the shop's own currency.
 
-Keep them apart: counts, "your collection" wording and closest matches all rely on `all()` meaning owned darts only. "I bought these" sets `owned` in the personal record, which moves a shop dart onto the rack at the chosen weight.
+The two are only shown together when `view.withMine` is on, which is the "Compare with my darts" switch (`mineSwitch()` and `bindMine()` in `js/ui.js`). It is off by default because the owner shares the site with friends. Anything new that sets a shop dart beside the owner's, or says "mine", must check it. Don't mention the owner's darts in shop data either.
+
+Keep them apart: counts, "my collection" wording and closest matches all rely on `all()` meaning owned darts only. "I bought these" sets `owned` in the personal record, which moves a shop dart onto the rack at the chosen weight.
 
 ## Traps
 

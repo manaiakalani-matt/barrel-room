@@ -54,6 +54,7 @@
   "shot-zen-torpedo": {"src": "shot-zen-torpedo", "crop": [0.802, 0.9505], "rotate": -90, "threshold": 14, "nose": 209, "rear": 1727, "width": 1300, "shelf": "shot"},
   "shot-zen-bomber": {"src": "shot-zen-bomber", "crop": [0.787, 0.9665], "rotate": -90, "threshold": 14, "nose": 353, "rear": 1705, "width": 1300, "shelf": "shot"},
   "shot-zen-missile": {"src": "shot-zen-missile", "crop": [0.806, 0.947], "rotate": -90, "threshold": 14, "nose": 212, "rear": 1730, "width": 1300, "shelf": "shot"},
+  "shot-zen-juji": {"src": "shot-zen-juji", "crop": [0.805, 0.965], "rotate": -90, "threshold": 34, "nose": 77, "rear": 976, "shelf": "shot"},
   "shot-smith-series-2": {"src": "shot-smith-series-2", "crop": [0.814, 0.9385], "rotate": -90, "threshold": 14, "nose": 222, "rear": 1713, "width": 1300, "shelf": "shot"},
   "shot-gnasha": {"src": "shot-gnasha", "angle": -45.5, "threshold": 14, "nose": 155, "rear": 2455, "width": 1300, "shelf": "shot"},
   "shot-wulfaz": {"src": "shot-wulfaz", "crop": [0.809, 0.9435], "rotate": -90, "threshold": 14, "nose": 212, "rear": 1734, "width": 1300, "shelf": "shot"},
