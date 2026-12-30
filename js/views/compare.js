@@ -172,7 +172,7 @@ function empty(el, darts) {
     ] : []),
     ['Five shapes, one range', 'Straight, torpedo, missile, scallop and bomb, all from Shot’s Zen range', these('shot-zen-straight', 'shot-zen-torpedo', 'shot-zen-missile', 'shot-zen-scallop', 'shot-zen-bomber')],
     ['The Bolide family', 'Five shapes from Target’s Bolide Void range', these(...[1, 2, 3, 4, 5].map((n) => `target-bolide-void-0${n}`))],
-    ['Luke Littler’s darts', 'His first Target dart beside the Nuke Fallout and the Edge', these('target-luke-littler-g1', 'target-luke-littler-nuke-fallout', 'target-luke-littler-edge')],
+    ['Luke Littler’s darts', 'The first Target dart beside the Nuke Fallout and the Edge', these('target-luke-littler-g1', 'target-luke-littler-nuke-fallout', 'target-luke-littler-edge')],
     ['Longest and shortest', 'The two extremes from Target and Shot', [by(shops, 'length', -1), by(shops, 'length', 1)]],
     ['Slimmest and fattest', 'The two extremes from Target and Shot', [by(shops, 'diameter', 1), by(shops, 'diameter', -1)]],
     ['World champions', 'Phil Taylor, Raymond van Barneveld and Rob Cross', these('target-phil-taylor-9five-g11', 'target-raymond-van-barneveld-95k', 'target-rob-cross-95k')],
