@@ -39,9 +39,9 @@ for (const d of everyDart) {
       assert.ok(!d.image && !d.photos, 'no shop photos in the public data');
       assert.ok(profiles[d.id].c.every((c) => /^#[0-9a-f]{6}$/.test(c)));
       assert.match(d.shop.handle, /^[a-z0-9-]+$/);
-      assert.ok(d.shop.price > 0 && (!d.shop.was || d.shop.was > d.shop.price), 'has a price, and the usual price is higher');
-      const canBuy = d.variants.filter((v) => v.stock && v.length);
-      assert.ok(own.stock || !canBuy.length, 'the weight shown first is in stock, unless every weight is sold out');
+      // The owner doesn't want prices or stock in the app.
+      assert.deepEqual(Object.keys(d.shop), ['handle']);
+      assert.ok(d.variants.every((v) => !('stock' in v)), 'no stock');
     } else {
       assert.ok(here(d.image), d.image);
       d.photos.forEach((p) => assert.ok(here(p.src), p.src));
@@ -61,7 +61,6 @@ for (const d of everyDart) {
 
 test('each shop shelf says where and when it was checked', () => shops.forEach(({ shop }) => {
   assert.ok(shop.name && shop.list && shop.path);
-  assert.ok(shop.currency === 'NZD' || (shop.nzd > 0 && shop.nzdDate), 'another currency needs a dated New Zealand rate');
   assert.match(shop.url, /^https:\/\//);
   assert.match(shop.checked, /^\d{4}-\d\d-\d\d$/);
 }));

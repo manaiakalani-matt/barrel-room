@@ -17,7 +17,7 @@ const COLLECTION = 'mine';
 const listeners = new Set();
 let library = [];
 let forSale = [];         // every shop's darts, each with `seller`, the shop's key
-export const shopInfo = {}; // { [shop]: {name, url, path, list, currency, checked}, and {nzd, nzdDate} if not in NZD }
+export const shopInfo = {}; // { [shop]: {name, url, path, list, checked} }
 let profiles = {};
 let mine = {};       // { [dartId]: {rating, fav, status, notes, setup, specs, photos, added, dirty} }
 let db = null;
@@ -39,12 +39,6 @@ function build(base, rec) {
   d.forSale = !!base.shop && !rec?.owned;
   d.shelf = d.forSale ? base.seller : 'mine';
   if (d.forSale) {
-    d.price = base.shop.price;
-    d.was = base.shop.was;
-    const { currency, nzd } = shopInfo[base.seller];
-    d.currency = currency;
-    if (currency !== 'NZD') d.nzd = Math.round(d.price * nzd);
-    d.soldOut = !base.variants.some((x) => x.stock);
     // The weight being looked at. Each weight has its own published size.
     const v = base.variants.find((x) => x.weight === view.weights[base.id] && x.length);
     if (v) Object.assign(d, { weight: v.weight, length: v.length, diameter: v.diameter });
@@ -64,7 +58,7 @@ export function all() {
   const bought = forSale.filter((b) => mine[b.id]?.owned);
   return [...[...library, ...bought].map((b) => build(b, mine[b.id])), ...added];
 }
-/** Darts for sale that the owner hasn't bought: one shop's, or every shop's if you don't say which. */
+/** Shop darts that the owner hasn't bought: one shop's, or every shop's if you don't say which. */
 export function shop(key) {
   return forSale.filter((b) => (!key || b.seller === key) && !mine[b.id]?.owned).map((b) => build(b, mine[b.id]));
 }

@@ -19,7 +19,7 @@ npm start             # serve on :8080
 npm test              # data checks and logic tests
 npm run build:public  # dist-public/, a copy with no photos
 npm run build:private # private/site/, the files that differ in the owner's private copy
-npm run check-shops   # refresh shop prices and stock (-- --dry only looks, -- shot does one shop)
+npm run check-shops   # list darts that have joined or left Shot's Turbo Point range
 python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles (needs Pillow and numpy)
 ```
 
@@ -28,12 +28,13 @@ python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles 
 | To change | Edit |
 | --- | --- |
 | A dart's specs, colour or sources | `data/darts.json` |
-| A dart for sale, its price or stock | `data/target.json`, `data/shot.json` |
+| A Target or Shot dart | `data/target.json`, `data/shot.json` |
 | A shop's name, intro or quick filters, or a new shop | `js/shops.js` |
 | Measuring, balance or similarity | `js/geometry.js` (pure, tested) |
 | A filter or sort | `FACETS`, `RANGES`, `SORTS` in `js/filters.js` (pure, tested) |
 | Life size | `js/scale.js` |
 | How a barrel is drawn | `js/barrel.js` |
+| The length by width map, on the Map and Compare pages | `js/plot.js` |
 | Saving and syncing | `js/store.js` |
 | A screen | `js/views/<name>.js` |
 
@@ -43,7 +44,7 @@ Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns
 
 `store.all()` is the owner's darts. `store.shop('shot')` is one shop's shelf, and `store.shop()` is every shop's. `store.get(id)` finds any dart. Each dart has `shelf` (`'mine'` or the shop's key) and `forSale`.
 
-Target's shelf is, by the owner's choice, only tungsten darts with Swiss Points, and leaves out the ones they already own. Its prices are in US dollars. `cost(d)` in `js/util.js` writes a price with the rough New Zealand figure. Don't sort or compare prices between shops without converting: `d.price` is in the shop's own currency.
+Target's shelf is, by the owner's choice, only tungsten darts with Swiss Points, and leaves out the ones they already own. The app has no prices, stock or sale information, also by the owner's choice (a test checks this). `forSale` in the code only means "on a shop shelf, not owned".
 
 The two are only shown together when `view.withMine` is on, which is the "Compare with my darts" switch (`mineSwitch()` and `bindMine()` in `js/ui.js`). It is off by default because the owner shares the site with friends. Anything new that sets a shop dart beside the owner's, or says "mine", must check it. Don't mention the owner's darts in shop data either.
 

@@ -64,17 +64,11 @@ test('facet counts ignore their own facet but respect the others', () => {
   assert.deepEqual(bounds(set, 'length'), [44, 50]);
 });
 
-test('a shop dart matches every weight in stock, an owned one only its own', () => {
-  const variants = [{ weight: 22, stock: true }, { weight: 24, stock: true }, { weight: 26, stock: false }];
+test('a shop dart matches every weight it comes in, an owned one only its own', () => {
+  const variants = [{ weight: 22 }, { weight: 24 }];
   const f = (w) => ({ ...emptyFilters(), facets: { weight: [w] } });
   const shop = { forSale: true, weight: 22, variants, gripFeatures: [] };
   assert.ok(matches(shop, f('24g')));
   assert.ok(!matches(shop, f('26g')));
   assert.ok(!matches({ ...shop, forSale: false }, f('24g')));
-});
-
-test('price sorts and filters only darts that have one', () => {
-  const a = { price: 200, listOrder: 1 }, b = { price: 90, listOrder: 2 };
-  assert.deepEqual(apply([a, b], { ...emptyFilters(), sort: 'cheap' }).map((d) => d.price), [90, 200]);
-  assert.equal(apply([a, b, { listOrder: 3 }], { ...emptyFilters(), ranges: { price: [0, 119] } }).length, 1);
 });

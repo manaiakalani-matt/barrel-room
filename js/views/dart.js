@@ -3,7 +3,7 @@ import * as store from '../store.js';
 import { view, remember } from '../session.js';
 import { barrel, outlinePath } from '../barrel.js';
 import { diameterAt, widestAt, balancePoint, slimness, mostSimilar, describeDifference, hasSize, envelope } from '../geometry.js';
-import { esc, field, num, mm, price, cost, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
+import { esc, field, num, mm, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
 import { pick, toast, mineSwitch, bindMine } from '../ui.js';
 import { openEditor } from './edit.js';
 import { SHOPS } from '../shops.js';
@@ -28,14 +28,14 @@ export function render(el, id) {
     <h1>${esc(shortName(d))}</h1>
     ${d.summary ? `<p class="lede">${esc(d.summary)}</p>` : ''}
     <div id="stage"></div>
-    ${sale ? `<div class="wts" role="group" aria-label="Weight">${d.variants.map((v) => `<button class="chip" data-w="${num(v.weight)}" aria-pressed="${v.weight === d.weight}" ${v.length ? '' : 'disabled'}>${num(v.weight)}g${v.length ? (v.stock ? '' : ' <i>sold out</i>') : ' <i>size not listed</i>'}</button>`).join('')}</div>` : ''}
-    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${SHOPS[d.seller].label}, ${price(d.price, d.currency)}</a>` : ''}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
+    ${sale ? `<div class="wts" role="group" aria-label="Weight">${d.variants.map((v) => `<button class="chip" data-w="${num(v.weight)}" aria-pressed="${v.weight === d.weight}" ${v.length ? '' : 'disabled'}>${num(v.weight)}g${v.length ? '' : ' <i>size not listed</i>'}</button>`).join('')}</div>` : ''}
+    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${SHOPS[d.seller].label}</a>` : ''}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
   </div></section>
   <div class="facts">
     <div><b>${num(d.weight)}<small> g</small></b><span>weight</span></div>
     <div><b>${num(d.length)}<small> mm</small></b><span>barrel length</span></div>
     <div><b>${num(d.diameter)}<small> mm</small></b><span>widest point</span></div>
-    ${sale ? `<div><b>${price(d.price, d.currency)}</b><span>${[d.nzd ? `about NZ$${d.nzd}` : 'NZD', d.soldOut ? 'sold out' : d.was ? `was ${price(d.was, d.currency)}` : 'for the set'].join(', ')}</span></div>` : `<div><b>${num(d.tungsten)}<small> %</small></b><span>tungsten</span></div>`}
+    <div><b>${num(d.tungsten)}<small> %</small></b><span>tungsten</span></div>
   </div>
   <div class="wrap">
     <div class="cols">
@@ -103,7 +103,7 @@ export function render(el, id) {
   $('#edit', el)?.addEventListener('click', () => openEditor(id));
 
   // A shop dart is only set beside the owner's when they ask for it.
-  if (sized) $('#like', el).innerHTML = (sale ? `<p style="margin-bottom:18px">${mineSwitch()}</p>` : '') + (!sale || view.withMine ? likeHtml(d, 'Closest in my collection', store.all(), 3) : '') + likeHtml(d, sale ? 'Others like it in the shops' : 'Closest in the shops', store.shop(), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
+  if (sized) $('#like', el).innerHTML = (sale ? `<p style="margin-bottom:18px">${mineSwitch()}</p>` : '') + (!sale || view.withMine ? likeHtml(d, 'Closest in my collection', store.all(), 3) : '') + likeHtml(d, sale ? 'Others like it' : 'Closest from Target and Shot', store.shop(), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
   bindMine(el);
   const family = () => { const f = $('#fam', el); if (!f) return;
     f.innerHTML = famHtml(d, f.clientWidth);
@@ -159,7 +159,7 @@ function likeHtml(d, title, all, n) {
   const list = mostSimilar(d, all, n);
   if (!list.length) return '';
   return `<h2>${title}</h2><div class="like">${list.map(({ dart, score }) => `
-    <a href="#dart-${esc(dart.id)}" style="${field(dart)}"><b>${esc(shortName(dart))}</b><b class="pc">${score}%</b><p>${dart.forSale ? `${SHOPS[dart.shelf].label}, ${cost(dart)}. ` : ''}${esc(cap(describeDifference(d, dart)))}</p></a>`).join('')}</div>`;
+    <a href="#dart-${esc(dart.id)}" style="${field(dart)}"><b>${esc(shortName(dart))}</b><b class="pc">${score}%</b><p>${dart.forSale ? `${SHOPS[dart.shelf].label}. ` : ''}${esc(cap(describeDifference(d, dart)))}</p></a>`).join('')}</div>`;
 }
 const cap = (s) => s && s[0].toUpperCase() + s.slice(1);
 
@@ -167,7 +167,7 @@ function famHtml(d, W) {
   const s = Math.max(2, (W - 62) / SPAN);
   return `<h2>Every weight it comes in</h2><ul class="fam" style="${field(d)}">${d.variants.map((v) => {
     const me = v.weight === d.weight;
-    const note = d.forSale ? `, ${v.stock ? 'in stock' : 'sold out'}` : me ? ', mine' : '';
+    const note = !d.forSale && me ? ', mine' : '';
     if (!v.length) return `<li><b>${num(v.weight)}g</b><p>Size not listed${note}</p></li>`;
     const x = { ...d, ...v, profile: envelope(d.profile, 1) };
     return `<li class="${me ? 'me' : ''}"><b>${num(v.weight)}g</b><div><svg width="${v.length * s}" height="${v.diameter * s + 2}" aria-hidden="true"><path d="${outlinePath(x, s, { cy: (v.diameter * s) / 2 + 1 })}"/></svg><p>${mm(v.length)} × ${mm(v.diameter)}${note}</p></div></li>`;
@@ -198,7 +198,7 @@ function mineForm(el, d) {
   const shop = SHOPS[d.seller]?.label;
   const owned = d.shop && `<div><button class="btn" id="own">${m.owned ? `Move back to ${shop}` : `I bought these in ${num(d.weight)}g`}</button><p class="soft small" style="margin-top:8px">${m.owned ? 'Takes them off your rack. Your notes stay.' : 'Moves them onto your own rack.'}</p></div>`;
   if (d.forSale) {
-    el.innerHTML = `<label>Notes<textarea id="notes" placeholder="Tried them in the shop? Saw them on sale?">${esc(m.notes || '')}</textarea></label><p class="soft small" id="sync"></p>${owned}`;
+    el.innerHTML = `<label>Notes<textarea id="notes" placeholder="Tried them? What did you think?">${esc(m.notes || '')}</textarea></label><p class="soft small" id="sync"></p>${owned}`;
   } else el.innerHTML = `
     <div><p style="font-weight:600">How do they feel?</p><div class="stars">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}" class="${n <= (m.rating || 0) ? 'on' : ''}" aria-label="${n} out of 5" aria-pressed="${n === m.rating}">★</button>`).join('')}</div></div>
     <label>Status<select id="status">${['', 'Playing with now', 'In the case', 'Backup', 'Retired', 'Lent out'].map((x) => `<option ${x === (m.status || '') ? 'selected' : ''} value="${x}">${x || 'Not set'}</option>`).join('')}</select></label>

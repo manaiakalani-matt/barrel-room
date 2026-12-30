@@ -3,13 +3,15 @@ import * as store from '../store.js';
 import { view, remember, togglePick, MAX_PICKS } from '../session.js';
 import { barrel, outlinePath } from '../barrel.js';
 import { diameterAt, widestAt, balancePoint, slimness, similarity, mostSimilar, describeDifference, hasSize } from '../geometry.js';
-import { esc, field, num, cost, shortName, $, $$, redraw } from '../util.js';
+import { esc, field, num, shortName, $, $$, redraw } from '../util.js';
 import { drawTray, mineSwitch, bindMine } from '../ui.js';
 import { SHOPS } from '../shops.js';
+import { plot } from '../plot.js';
 
 const LINES = ['#e0301e', '#1f6fe5', '#12936a', '#b45ad9', '#e08a00'];
 const ALIGN = { nose: 'Nose', middle: 'Middle', widest: 'Widest', rear: 'Rear' };
 let cursor = 20;
+let chosen = null; // the dart tapped on the map
 
 export function render(el) {
   const darts = view.picks.map(store.get).filter(Boolean);
@@ -25,6 +27,7 @@ export function render(el) {
     <div class="tools">${darts.length < MAX_PICKS ? `<select id="addsel" aria-label="Add another dart" style="width:auto;max-width:100%"><option value="">+ Add another dart</option>${[...(withMine ? [['Mine', store.all()]] : []), ...Object.entries(SHOPS).map(([k, s]) => [s.label, store.shop(k)])].map(([l, list]) => `<optgroup label="${l}">${list.filter((d) => !view.picks.includes(d.id)).map((d) => `<option value="${esc(d.id)}">${esc(d.brand)} ${esc(shortName(d))} ${num(d.weight)}g</option>`).join('')}</optgroup>`).join('')}</select>${mineSwitch()}` : ''}
     ${darts.length > 2 ? `<label style="display:flex;align-items:center;gap:8px">Measure against<select id="base" style="width:auto;margin:0">${darts.map((d) => `<option value="${esc(d.id)}">${esc(shortName(d))}</option>`).join('')}</select></label>` : ''}</div>
     <section class="block" style="padding-block:18px 10px"><h2>What changes</h2><ul class="say">${darts.slice(1).map((d) => say(darts[0], d)).join('')}</ul></section>
+    ${sized.length > 1 ? `<section class="block" style="padding-block:18px 10px"><div class="tools" style="justify-content:space-between"><h2>On the map</h2><button class="chip" id="gh" aria-pressed="${view.ghosts}">Show other weights</button></div><p class="soft small">Longer barrels sit further right, fatter ones higher up.${sharing(sized)}</p><div class="plot" id="plot"></div><div id="peek"></div></section>` : ''}
     <section class="block" style="padding-block:18px 40px"><div class="tools" style="justify-content:space-between"><h2>Side by side</h2><button class="chip" id="diff" aria-pressed="${view.onlyDiff}">Only show differences</button></div><div class="scroll">${table(darts)}</div></section></div>`;
 
   const s = () => $('#cmp', el).clientWidth;
@@ -69,7 +72,21 @@ export function render(el) {
     $$('.band .val', el).forEach((v, i) => { v.textContent = txt(vals[i]); });
     $('#key', el).innerHTML = view.mode === 'over' ? sized.map((d, i) => `<li><i style="background:${LINES[darts.indexOf(d)]}"></i>${esc(shortName(d))}<span>${txt(vals[i])}</span></li>`).join('') : '';
   }
-  let handle = { resize: stage, picks: () => {} };
+  function grid() {
+    const box = $('#plot', el);
+    if (!box) return;
+    const W = box.clientWidth;
+    if (!sized.some((d) => d.id === chosen)) chosen = null;
+    box.innerHTML = plot(sized, { W, H: Math.max(320, Math.min(460, W * 0.5)), ghosts: view.ghosts, chosen, span: [10, 1.2] });
+    $$('[data-id]', box).forEach((n) => {
+      const go = () => { chosen = n.dataset.id; grid(); $(`[data-id="${CSS.escape(chosen)}"]`, box)?.focus({ preventScroll: true }); };
+      n.onclick = go;
+      n.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+    });
+    const d = sized.find((x) => x.id === chosen);
+    $('#peek', el).innerHTML = d ? `<div class="peek" style="${field(d)}"><b>${esc(shortName(d))}</b>${barrel(d, Math.min(12, (W - 40) / 54))}<p style="font-weight:600">${num(d.length)} × ${num(d.diameter)} mm, ${num(d.weight)}g${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}</p><p><a class="btn" href="#dart-${esc(d.id)}">Full details</a></p></div>` : '<p class="soft small" style="margin-top:12px">Tap a marker to see the barrel.</p>';
+  }
+  let handle = { resize: () => { stage(); grid(); }, picks: () => {} };
   const swap = () => document.dispatchEvent(new Event('rerender'));
 
   if (sized.length) {
@@ -83,13 +100,21 @@ export function render(el) {
   $$('[data-align]', el).forEach((b) => { b.onclick = () => { view.align = b.dataset.align; press('align', b); }; });
   function press(k, b) { remember(); $$(`[data-${k}]`, el).forEach((x) => x.setAttribute('aria-pressed', x === b)); stage(); }
   $('#xw', el).onclick = (e) => { view.exaggerate = !view.exaggerate; remember(); e.target.setAttribute('aria-pressed', view.exaggerate); stage(); };
+  $('#gh', el)?.addEventListener('click', (e) => { view.ghosts = !view.ghosts; remember(); e.target.setAttribute('aria-pressed', view.ghosts); grid(); });
   $('#clear', el).onclick = () => { view.picks = []; remember(); drawTray(); swap(); };
   bindMine(el);
   $('#addsel', el)?.addEventListener('change', (e) => { if (e.target.value) { togglePick(e.target.value); drawTray(); swap(); } });
   $('#base', el)?.addEventListener('change', (e) => { view.picks = [e.target.value, ...view.picks.filter((x) => x !== e.target.value)]; remember(); swap(); });
   $('#diff', el).onclick = () => { view.onlyDiff = !view.onlyDiff; remember(); const y = scrollY; swap(); scrollTo(0, y); };
-  stage();
+  stage(); grid();
   return handle;
+}
+
+/** Darts of exactly the same size cover each other on the map, so say which. */
+function sharing(darts) {
+  const spots = new Map();
+  darts.forEach((d) => { const k = `${d.length} ${d.diameter}`; spots.set(k, [...(spots.get(k) || []), shortName(d)]); });
+  return [...spots.values()].filter((n) => n.length > 1).map((n) => ` ${esc(new Intl.ListFormat('en').format(n))} are the same size, so they share a spot.`).join('');
 }
 
 function say(a, b) {
@@ -103,7 +128,7 @@ function say(a, b) {
 function table(darts) {
   const n = (get, unit, dp = 2, est) => ({ get, unit, dp, est });
   const rows = [
-    ['Price', (d) => (d.forSale ? `${cost(d)} at ${SHOPS[d.shelf].label}` : darts.some((x) => x.forSale) ? 'Mine' : null)],
+    ['From', (d) => (d.forSale ? SHOPS[d.shelf].label : 'My rack')],
     ['Weight', n((d) => d.weight, 'g')], ['Length', n((d) => d.length, 'mm')], ['Widest', n((d) => d.diameter, 'mm')],
     ['Length ÷ width', n(slimness, '', 1)], ['Widest at', n(widestAt, 'mm', 1)], ['Balance point (est.)', n(balancePoint, 'mm', 1)],
     ['Tungsten', n((d) => d.tungsten, '%')], ['Grip level', n((d) => d.gripLevel, '/5')],
@@ -135,8 +160,8 @@ function empty(el, darts) {
   const near = !view.withMine ? [] : shops.map((d) => ({ d, m: mostSimilar(d, all, 1)[0] })).filter((x) => x.m).sort((a, b) => b.m.score - a.m.score);
   const starts = [
     ...(near.length > 1 ? [
-      ['Nearly the same, new', 'The dart for sale that is closest to one of mine', [near[0].d, near[0].m.dart]],
-      ['Something different', 'The dart for sale that is least like mine, beside my nearest', [near.at(-1).d, near.at(-1).m.dart]],
+      ['Nearly the same', 'The Target or Shot dart closest to one of mine', [near[0].d, near[0].m.dart]],
+      ['Something different', 'The Target or Shot dart least like mine, beside my nearest', [near.at(-1).d, near.at(-1).m.dart]],
     ] : []),
     ...(view.withMine ? [
       ['One shape, three colours', 'My Bolide 05 with Target’s Void and Envy versions', these('bolide-05', 'target-bolide-void-05', 'target-bolide-envy-05')],
@@ -148,8 +173,8 @@ function empty(el, darts) {
     ['Five shapes, one range', 'Straight, torpedo, missile, scallop and bomb, all from Shot’s Zen range', these('shot-zen-straight', 'shot-zen-torpedo', 'shot-zen-missile', 'shot-zen-scallop', 'shot-zen-bomber')],
     ['The Bolide family', 'Five shapes from Target’s Bolide Void range', these(...[1, 2, 3, 4, 5].map((n) => `target-bolide-void-0${n}`))],
     ['Luke Littler’s darts', 'His first Target dart beside the Nuke Fallout and the Edge', these('target-luke-littler-g1', 'target-luke-littler-nuke-fallout', 'target-luke-littler-edge')],
-    ['Longest and shortest', 'The two extremes in the shops', [by(shops, 'length', -1), by(shops, 'length', 1)]],
-    ['Slimmest and fattest', 'The two extremes in the shops', [by(shops, 'diameter', 1), by(shops, 'diameter', -1)]],
+    ['Longest and shortest', 'The two extremes from Target and Shot', [by(shops, 'length', -1), by(shops, 'length', 1)]],
+    ['Slimmest and fattest', 'The two extremes from Target and Shot', [by(shops, 'diameter', 1), by(shops, 'diameter', -1)]],
     ['World champions', 'Phil Taylor, Raymond van Barneveld and Rob Cross', these('target-phil-taylor-9five-g11', 'target-raymond-van-barneveld-95k', 'target-rob-cross-95k')],
   ].filter((x) => new Set(x[2]).size > 1);
   el.innerHTML = `<div class="wrap" style="padding-block:24px 50px"><h1 style="font-size:clamp(34px,5vw,50px)">${darts.length ? `${esc(shortName(darts[0]))} against what?` : 'Pick two to five darts'}</h1>

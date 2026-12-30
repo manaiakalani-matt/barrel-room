@@ -2,13 +2,12 @@
 import { balancePoint, slimness, hasSize } from './geometry.js';
 
 const uniq = (a) => [...new Set(a)];
-// A shop dart counts as every weight that's in stock. An owned one is just the weight you have.
-const weights = (d) => (d.forSale ? d.variants.filter((v) => v.stock).map((v) => v.weight) : d.weight ? [d.weight] : []);
+// A shop dart counts as every weight it comes in. An owned one is just the weight you have.
+const weights = (d) => (d.forSale ? d.variants.map((v) => v.weight) : d.weight ? [d.weight] : []);
 
 // Each facet returns the list of values a dart has for it.
 export const FACETS = {
   brand: { label: 'Brand', of: (d) => [d.brand] },
-  stock: { label: 'Stock', on: 'shop', of: (d) => [d.soldOut ? 'Sold out' : 'In stock'] },
   range: { label: 'Range', on: 'shop', of: (d) => (d.range ? [d.range] : []) },
   weight: { label: 'Weight', of: (d) => weights(d).map((w) => `${w}g`) },
   shape: { label: 'Shape', of: (d) => (d.shape ? [d.shape] : []) },
@@ -21,15 +20,12 @@ export const FACETS = {
 };
 
 export const RANGES = {
-  price: { label: 'Price', step: 5 }, // shown in the shop's own currency
   length: { label: 'Barrel length', unit: 'mm', step: 0.5 },
   diameter: { label: 'Maximum diameter', unit: 'mm', step: 0.05 },
 };
 
 export const SORTS = {
   list: { label: 'My list order', by: (d) => d.listOrder, dir: 1 },
-  cheap: { label: 'Cheapest first', on: 'shop', by: (d) => d.price, dir: 1 },
-  dear: { label: 'Dearest first', on: 'shop', by: (d) => d.price, dir: -1 },
   alike: { label: 'Most like mine', on: 'shop', by: (d) => d.match?.score, dir: -1 },
   fresh: { label: 'Least like mine', on: 'shop', by: (d) => d.match?.score, dir: 1 },
   long: { label: 'Longest first', by: (d) => d.length, dir: -1 },

@@ -1,5 +1,5 @@
 // Small bits of view state that are remembered on this device: filters, picks, toggles.
-import { emptyFilters } from './filters.js';
+import { FACETS, RANGES, SORTS, emptyFilters } from './filters.js';
 import { SHOPS } from './shops.js';
 
 const KEY = 'barrel-room:view';
@@ -14,9 +14,15 @@ function load() {
     return tidy({ ...start, ...v, ...saved, weights: v.weights || {} });
   } catch { return structuredClone(start); }
 }
-// Two orders only mean something while shop darts are being compared with the owner's.
+// Drops saved orders and filters that don't exist (any more), such as price. Two orders also only mean something
+// while shop darts are being compared with the owner's.
 function tidy(v) {
-  if (!v.withMine) Object.keys(SHOPS).forEach((k) => { if (['alike', 'fresh'].includes(v[k].sort)) v[k].sort = 'list'; });
+  ['filters', ...Object.keys(SHOPS)].forEach((k) => {
+    const f = v[k];
+    if (!Object.hasOwn(SORTS, f.sort) || (!v.withMine && ['alike', 'fresh'].includes(f.sort))) f.sort = 'list';
+    f.facets = Object.fromEntries(Object.entries(f.facets).filter(([x]) => Object.hasOwn(FACETS, x)));
+    f.ranges = Object.fromEntries(Object.entries(f.ranges).filter(([x]) => Object.hasOwn(RANGES, x)));
+  });
   return v;
 }
 export const view = load();

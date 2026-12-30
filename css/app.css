@@ -88,7 +88,7 @@ label input,label select,label textarea{margin-top:4px;font-weight:400}
   .sp{grid-column:1/-1;grid-row:3;padding:0 var(--pad);gap:16px;flex-wrap:wrap}
   .sp div{flex-direction:row;align-items:baseline;gap:4px}
   .sp b{font-size:19px}.sp span{font-size:14px}
-  .sp .long{order:1}.sp .wide{order:2}.sp .wt{order:3}.sp .pr{order:4}.nm{padding-right:10px}.nm .match{flex-basis:100%;font-size:14px;margin-top:2px}
+  .sp .long{order:1}.sp .wide{order:2}.sp .wt{order:3}.nm{padding-right:10px}.nm .match{flex-basis:100%;font-size:14px;margin-top:2px}
   .pick{grid-column:2;grid-row:1;width:44px;height:44px}
   .rackhead{padding-block:14px 12px;gap:10px}.rackhead .soft{font-size:15px;line-height:1.4}
   .bar select#sort{flex:1 1 130px}.rackhead .seg button{padding:0 11px}

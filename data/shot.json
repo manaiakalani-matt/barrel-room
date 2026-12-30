@@ -3,7 +3,6 @@
     "name": "Shot Darts",
     "url": "https://shotdarts.co.nz",
     "list": "turbo-point-darts",
-    "currency": "NZD",
     "checked": "2026-12-30",
     "path": "/products/"
   },
@@ -68,22 +67,19 @@
           "weight": 23,
           "length": 47,
           "diameter": 7.6,
-          "sku": "KSTP-23",
-          "stock": true
+          "sku": "KSTP-23"
         },
         {
           "weight": 24,
           "length": 49,
           "diameter": 7.6,
-          "sku": "KSTP-24",
-          "stock": true
+          "sku": "KSTP-24"
         },
         {
           "weight": 25,
           "length": 50,
           "diameter": 7.6,
-          "sku": "KSTP-25",
-          "stock": true
+          "sku": "KSTP-25"
         }
       ],
       "summary": "Wide body, maximum bite. The faceted middle is the hook, and it rates 5 out of 5 for grip.",
@@ -93,16 +89,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "future-knights-darkstar-turbo-point-90-steel-tip-darts",
-        "price": 215.95,
-        "was": 269.95
+        "handle": "future-knights-darkstar-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/future-knights-darkstar-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -165,29 +159,25 @@
           "weight": 23,
           "length": 49,
           "diameter": 7.5,
-          "sku": "BTTP-23",
-          "stock": true
+          "sku": "BTTP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 7.5,
-          "sku": "BTTP-24",
-          "stock": true
+          "sku": "BTTP-24"
         },
         {
           "weight": 25,
           "length": 51,
           "diameter": 7.6,
-          "sku": "BTTP-25",
-          "stock": true
+          "sku": "BTTP-25"
         },
         {
           "weight": 26,
           "length": 52,
           "diameter": 7.7,
-          "sku": "BTTP-26",
-          "stock": false
+          "sku": "BTTP-26"
         }
       ],
       "summary": "Tyre tread on a torpedo. Chunky pattern under the front fingers, plain rings behind.",
@@ -197,16 +187,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "badlands-tova-turbo-point-90-steel-tip-darts",
-        "price": 151.95,
-        "was": 189.95
+        "handle": "badlands-tova-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/badlands-tova-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -269,22 +257,19 @@
           "weight": 23,
           "length": 49,
           "diameter": 7.3,
-          "sku": "VMTP-423",
-          "stock": true
+          "sku": "VMTP-423"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 7.5,
-          "sku": "VMTP-424",
-          "stock": true
+          "sku": "VMTP-424"
         },
         {
           "weight": 27,
           "length": 51,
           "diameter": 7.7,
-          "sku": "VMTP-427",
-          "stock": true
+          "sku": "VMTP-427"
         }
       ],
       "summary": "Front-weighted with three separate places to hold, so your fingers always know where they are.",
@@ -294,9 +279,7 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "viking-shield-maiden-turbo-point-90-steel-tip-darts",
-        "price": 135.95,
-        "was": 169.95
+        "handle": "viking-shield-maiden-turbo-point-90-steel-tip-darts"
       },
       "notes": [
         "The product photo looks about 7% stockier than the listed size. The listed size is what is drawn."
@@ -305,7 +288,7 @@
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/viking-shield-maiden-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -367,22 +350,19 @@
           "weight": 23,
           "length": 49,
           "diameter": 6.8,
-          "sku": "VWTP-23",
-          "stock": true
+          "sku": "VWTP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 6.9,
-          "sku": "VWTP-24",
-          "stock": true
+          "sku": "VWTP-24"
         },
         {
           "weight": 25,
           "length": 50,
           "diameter": 7.1,
-          "sku": "VWTP-25",
-          "stock": true
+          "sku": "VWTP-25"
         }
       ],
       "summary": "Slim, straight and rated 5 out of 5. The dip in the middle gives your thumb a home.",
@@ -392,16 +372,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "viking-wolf-turbo-point-90-steel-tip-darts",
-        "price": 159.95,
-        "was": 199.95
+        "handle": "viking-wolf-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/viking-wolf-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -463,48 +441,42 @@
           "weight": 23,
           "length": 48,
           "diameter": 7.1,
-          "sku": "SCTP-23",
-          "stock": true
+          "sku": "SCTP-23"
         },
         {
           "weight": 24,
           "length": 49,
           "diameter": 7.1,
-          "sku": "SCTP-24",
-          "stock": true
+          "sku": "SCTP-24"
         },
         {
           "weight": 25,
           "length": 50,
           "diameter": 7.2,
-          "sku": "SCTP-25",
-          "stock": true
+          "sku": "SCTP-25"
         },
         {
           "weight": 27,
           "length": 51,
           "diameter": 7.4,
-          "sku": "SCTP-27",
-          "stock": false
+          "sku": "SCTP-27"
         }
       ],
-      "summary": "The front and back match, with a dip between them to push from. One of the cheapest in the range.",
+      "summary": "The front and back match, with a dip between them to push from.",
       "colour": {
         "field": "#c9d3da",
         "ink": "#101112",
         "accent": "#101112"
       },
       "shop": {
-        "handle": "ai-scorpula-turbo-point-90-steel-tip-darts",
-        "price": 95.95,
-        "was": 119.95
+        "handle": "ai-scorpula-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/ai-scorpula-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -566,22 +538,19 @@
           "weight": 23,
           "length": 50,
           "diameter": 7.4,
-          "sku": "REPTP-23",
-          "stock": true
+          "sku": "REPTP-23"
         },
         {
           "weight": 24,
           "length": 51,
           "diameter": 7.5,
-          "sku": "REPTP-24",
-          "stock": true
+          "sku": "REPTP-24"
         },
         {
           "weight": 25,
           "length": 52,
           "diameter": 7.5,
-          "sku": "REPTP-25",
-          "stock": true
+          "sku": "REPTP-25"
         }
       ],
       "summary": "A slick missile with a different feel every few millimetres.",
@@ -591,16 +560,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "ai-replicant-turbo-point-90-steel-tip-darts",
-        "price": 215.95,
-        "was": 269.95
+        "handle": "ai-replicant-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/ai-replicant-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -663,22 +630,19 @@
           "weight": 23,
           "length": 48,
           "diameter": 7.6,
-          "sku": "ALRTP-23",
-          "stock": true
+          "sku": "ALRTP-23"
         },
         {
           "weight": 24,
           "length": 49,
           "diameter": 7.6,
-          "sku": "ALRTP-24",
-          "stock": true
+          "sku": "ALRTP-24"
         },
         {
           "weight": 26,
           "length": 51,
           "diameter": 7.6,
-          "sku": "ALRTP-26",
-          "stock": true
+          "sku": "ALRTP-26"
         }
       ],
       "summary": "Looks like patterned steel. The etching adds a little grip on top of the shark cuts.",
@@ -688,16 +652,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "alchemy-runstel-turbo-point-90-steel-tip-darts",
-        "price": 135.95,
-        "was": 169.95
+        "handle": "alchemy-runstel-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/alchemy-runstel-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -760,22 +722,19 @@
           "weight": 23,
           "length": 46,
           "diameter": 7.5,
-          "sku": "ALVTP-23",
-          "stock": true
+          "sku": "ALVTP-23"
         },
         {
           "weight": 24,
           "length": 47,
           "diameter": 7.5,
-          "sku": "ALVTP-24",
-          "stock": true
+          "sku": "ALVTP-24"
         },
         {
           "weight": 25,
           "length": 47,
           "diameter": 7.65,
-          "sku": "ALVTP-25",
-          "stock": true
+          "sku": "ALVTP-25"
         }
       ],
       "summary": "Short and stocky with the weight up front. The swept nose is like nothing else in the range.",
@@ -785,16 +744,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "alchemy-volta-turbo-point-90-steel-tip-darts",
-        "price": 215.95,
-        "was": 269.95
+        "handle": "alchemy-volta-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/alchemy-volta-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -857,22 +814,19 @@
           "weight": 23,
           "length": 50,
           "diameter": 7,
-          "sku": "ALATP-23",
-          "stock": true
+          "sku": "ALATP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 7.1,
-          "sku": "ALATP-24",
-          "stock": true
+          "sku": "ALATP-24"
         },
         {
           "weight": 25,
           "length": 51,
           "diameter": 7.2,
-          "sku": "ALATP-25",
-          "stock": true
+          "sku": "ALATP-25"
         }
       ],
       "summary": "95% tungsten, so it stays slim for a torpedo. The wide spiral windows are the place to hold it.",
@@ -882,16 +836,14 @@
         "accent": "#f0c659"
       },
       "shop": {
-        "handle": "alchemy-auro-turbo-point-95-steel-tip-darts",
-        "price": 255.95,
-        "was": 319.95
+        "handle": "alchemy-auro-turbo-point-95-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/alchemy-auro-turbo-point-95-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -954,34 +906,29 @@
           "weight": 23,
           "length": 52,
           "diameter": 6.6,
-          "sku": "KITP-23",
-          "stock": true
+          "sku": "KITP-23"
         },
         {
           "weight": 24,
           "length": 53,
           "diameter": 6.7,
-          "sku": "KITP-24",
-          "stock": true
+          "sku": "KITP-24"
         },
         {
           "weight": 26,
           "length": 54,
           "diameter": 6.8,
-          "sku": "KITP-26",
-          "stock": false
+          "sku": "KITP-26"
         }
       ],
-      "summary": "Long, slim and rated 5 out of 5 for grip, and one of the cheapest here.",
+      "summary": "Long, slim and rated 5 out of 5 for grip.",
       "colour": {
         "field": "#33415c",
         "ink": "#ffffff",
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "future-knights-ironsoul-turbo-point-90-steel-tip-darts",
-        "price": 95.95,
-        "was": 119.95
+        "handle": "future-knights-ironsoul-turbo-point-90-steel-tip-darts"
       },
       "notes": [
         "The product photo looks about 7% stockier than the listed size. The listed size is what is drawn."
@@ -990,7 +937,7 @@
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/future-knights-ironsoul-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -1053,15 +1000,13 @@
           "weight": 23,
           "length": 49,
           "diameter": 6.5,
-          "sku": "MSATP-23",
-          "stock": true
+          "sku": "MSATP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 6.6,
-          "sku": "MSATP-24",
-          "stock": true
+          "sku": "MSATP-24"
         }
       ],
       "summary": "Slim and simple. The black band in the middle tells your fingers where they are.",
@@ -1071,16 +1016,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "michael-smith-achieve-turbo-point-90-steel-tip-darts",
-        "price": 119.95,
-        "was": 149.95
+        "handle": "michael-smith-achieve-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/michael-smith-achieve-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -1143,22 +1086,19 @@
           "weight": 23,
           "length": 51,
           "diameter": 6.9,
-          "sku": "KGTP-23",
-          "stock": true
+          "sku": "KGTP-23"
         },
         {
           "weight": 24,
           "length": 52,
           "diameter": 7,
-          "sku": "KGTP-24",
-          "stock": true
+          "sku": "KGTP-24"
         },
         {
           "weight": 25,
           "length": 52,
           "diameter": 7.1,
-          "sku": "KGTP-25",
-          "stock": true
+          "sku": "KGTP-25"
         }
       ],
       "summary": "95% tungsten and the busiest barrel here. The scaly tail is the grip to look at.",
@@ -1168,16 +1108,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "future-knights-st-george-turbo-point-95-steel-tip-darts",
-        "price": 255.95,
-        "was": 319.95
+        "handle": "future-knights-st-george-turbo-point-95-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/future-knights-st-george-turbo-point-95-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -1240,22 +1178,19 @@
           "weight": 23,
           "length": 51,
           "diameter": 7.1,
-          "sku": "ALMTP-23",
-          "stock": true
+          "sku": "ALMTP-23"
         },
         {
           "weight": 24,
           "length": 51,
           "diameter": 7.2,
-          "sku": "ALMTP-24",
-          "stock": true
+          "sku": "ALMTP-24"
         },
         {
           "weight": 25,
           "length": 52,
           "diameter": 7.2,
-          "sku": "ALMTP-25",
-          "stock": true
+          "sku": "ALMTP-25"
         }
       ],
       "summary": "Two gentle dips cut with 45-degree channels give you a firm push point at the back.",
@@ -1265,16 +1200,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "alchemy-mythril-turbo-point-90-steel-tip-darts",
-        "price": 135.95,
-        "was": 169.95
+        "handle": "alchemy-mythril-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/alchemy-mythril-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -1337,15 +1270,13 @@
           "weight": 23,
           "length": 48,
           "diameter": 7.2,
-          "sku": "CDTP-23",
-          "stock": true
+          "sku": "CDTP-23"
         },
         {
           "weight": 24,
           "length": 49,
           "diameter": 7.4,
-          "sku": "CDTP-24",
-          "stock": true
+          "sku": "CDTP-24"
         }
       ],
       "summary": "Three very different grips on one missile, with a spiral tail that suits rolling the dart as you draw back.",
@@ -1355,16 +1286,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "celt-druid-turbo-point-90-steel-tip-darts",
-        "price": 175.95,
-        "was": 219.95
+        "handle": "celt-druid-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/celt-druid-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -1428,29 +1357,25 @@
           "weight": 22,
           "length": 46,
           "diameter": 7.6,
-          "sku": "CNTP-22",
-          "stock": true
+          "sku": "CNTP-22"
         },
         {
           "weight": 23,
           "length": 47,
           "diameter": 7.7,
-          "sku": "CNTP-23",
-          "stock": true
+          "sku": "CNTP-23"
         },
         {
           "weight": 24,
           "length": 49,
           "diameter": 7.7,
-          "sku": "CNTP-24",
-          "stock": true
+          "sku": "CNTP-24"
         },
         {
           "weight": 25,
           "length": 50,
           "diameter": 7.8,
-          "sku": "CNTP-25",
-          "stock": true
+          "sku": "CNTP-25"
         }
       ],
       "summary": "Fat at the front and thinning quickly, so the weight sits right behind the point.",
@@ -1460,16 +1385,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "celt-cernunnos-turbo-point-90-steel-tip-darts",
-        "price": 215.95,
-        "was": 269.95
+        "handle": "celt-cernunnos-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/celt-cernunnos-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -1531,29 +1454,25 @@
           "weight": 21,
           "length": 48,
           "diameter": 6.5,
-          "sku": "WITP-21",
-          "stock": true
+          "sku": "WITP-21"
         },
         {
           "weight": 23,
           "length": 49,
           "diameter": 6.6,
-          "sku": "WITP-23",
-          "stock": true
+          "sku": "WITP-23"
         },
         {
           "weight": 24,
           "length": 49,
           "diameter": 6.7,
-          "sku": "WITP-24",
-          "stock": true
+          "sku": "WITP-24"
         },
         {
           "weight": 26,
           "length": 50,
           "diameter": 6.9,
-          "sku": "WITP-26",
-          "stock": true
+          "sku": "WITP-26"
         }
       ],
       "summary": "The carving is by master carver Whare Thompson. Slim, straight and the only one here that goes down to 21g.",
@@ -1563,16 +1482,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "warrior-taiaha-turbo-point-90-steel-tip-darts",
-        "price": 111.95,
-        "was": 139.95
+        "handle": "warrior-taiaha-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/warrior-taiaha-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -1634,15 +1551,13 @@
           "weight": 23,
           "length": 50,
           "diameter": 6.6,
-          "sku": "WOTP-23",
-          "stock": true
+          "sku": "WOTP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 6.8,
-          "sku": "WOTP-24",
-          "stock": true
+          "sku": "WOTP-24"
         }
       ],
       "summary": "Built around O'Connor's rear grip: sharp slots up front, a clean tail to push from.",
@@ -1652,16 +1567,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "pro-series-willie-oconnor-turbo-point-90-steel-tip-darts",
-        "price": 159.95,
-        "was": 199.95
+        "handle": "pro-series-willie-oconnor-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/pro-series-willie-oconnor-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -1724,15 +1637,13 @@
           "weight": 23,
           "length": 50,
           "diameter": 6.6,
-          "sku": "WOMTP-23",
-          "stock": true
+          "sku": "WOMTP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 6.8,
-          "sku": "WOMTP-24",
-          "stock": true
+          "sku": "WOMTP-24"
         }
       ],
       "summary": "The same barrel as the green and orange O'Connor, in black and silver, for less.",
@@ -1742,16 +1653,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "pro-series-willie-oconnor-magpie-turbo-point-90-steel-tip-darts",
-        "price": 135.95,
-        "was": 169.95
+        "handle": "pro-series-willie-oconnor-magpie-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/pro-series-willie-oconnor-magpie-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -1812,41 +1721,36 @@
           "weight": 23,
           "length": 50,
           "diameter": 6.8,
-          "sku": "CPTP-23",
-          "stock": true
+          "sku": "CPTP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 6.9,
-          "sku": "CPTP-24",
-          "stock": true
+          "sku": "CPTP-24"
         },
         {
           "weight": 25,
           "length": 50,
           "diameter": 7,
-          "sku": "CPTP-25",
-          "stock": true
+          "sku": "CPTP-25"
         }
       ],
-      "summary": "Rated 5 out of 5 for grip and one of the cheapest here. The blasted finish makes it dry and matt to touch.",
+      "summary": "Rated 5 out of 5 for grip. The blasted finish makes it dry and matt to touch.",
       "colour": {
         "field": "#dfe6ec",
         "ink": "#101112",
         "accent": "#101112"
       },
       "shop": {
-        "handle": "camo-polar-turbo-point-90-steel-tip-darts",
-        "price": 95.95,
-        "was": 119.95
+        "handle": "camo-polar-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/camo-polar-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -1908,22 +1812,19 @@
           "weight": 23,
           "length": 49,
           "diameter": 7.2,
-          "sku": "CGTP-23",
-          "stock": true
+          "sku": "CGTP-23"
         },
         {
           "weight": 24,
           "length": 49,
           "diameter": 7.3,
-          "sku": "CGTP-24",
-          "stock": true
+          "sku": "CGTP-24"
         },
         {
           "weight": 25,
           "length": 49,
           "diameter": 7.5,
-          "sku": "CGTP-25",
-          "stock": true
+          "sku": "CGTP-25"
         }
       ],
       "summary": "The camo is a ceramic coating with grip in it, meant to hold in dry or sweaty hands.",
@@ -1933,16 +1834,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "camo-ghillie-turbo-point-90-steel-tip-darts",
-        "price": 239.95,
-        "was": 299.95
+        "handle": "camo-ghillie-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/camo-ghillie-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2004,22 +1903,19 @@
           "weight": 23,
           "length": 46,
           "diameter": 7.1,
-          "sku": "CLSTP-23",
-          "stock": true
+          "sku": "CLSTP-23"
         },
         {
           "weight": 24,
           "length": 46,
           "diameter": 7.2,
-          "sku": "CLSTP-24",
-          "stock": true
+          "sku": "CLSTP-24"
         },
         {
           "weight": 25,
           "length": 46,
           "diameter": 7.3,
-          "sku": "CLSTP-25",
-          "stock": true
+          "sku": "CLSTP-25"
         }
       ],
       "summary": "95% tungsten with four raised dials, like a rifle scope. The shortest scallop here.",
@@ -2029,16 +1925,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "camo-longshot-turbo-point-95-steel-tip-darts",
-        "price": 279.95,
-        "was": 349.95
+        "handle": "camo-longshot-turbo-point-95-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/camo-longshot-turbo-point-95-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2100,8 +1994,7 @@
           "weight": 23,
           "length": 51,
           "diameter": 7,
-          "sku": "AMXTP-23",
-          "stock": true
+          "sku": "AMXTP-23"
         }
       ],
       "summary": "One big sweeping dip in the middle that you can find with your eyes shut. Comes in 23g only.",
@@ -2111,16 +2004,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "pro-series-alexander-merkx-turbo-point-90-steel-tip-darts",
-        "price": 143.95,
-        "was": 179.95
+        "handle": "pro-series-alexander-merkx-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/pro-series-alexander-merkx-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2182,8 +2073,7 @@
           "weight": 22,
           "length": 48,
           "diameter": 7,
-          "sku": "RSGTP-22",
-          "stock": true
+          "sku": "RSGTP-22"
         }
       ],
       "summary": "A teardrop with plain, even rings. Nothing tricky about it, in 22g only.",
@@ -2193,16 +2083,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "pro-series-raymond-smith-guru-turbo-point-90-steel-tip-darts",
-        "price": 143.95,
-        "was": 179.95
+        "handle": "pro-series-raymond-smith-guru-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/pro-series-raymond-smith-guru-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2264,8 +2152,7 @@
           "weight": 24,
           "length": 50,
           "diameter": 7.1,
-          "sku": "JTTP-24",
-          "stock": true
+          "sku": "JTTP-24"
         }
       ],
       "summary": "The only rear-weighted dart in the range. Made with Tata, who threw the first nine-darter on the DPNZ Pro Tour.",
@@ -2275,16 +2162,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "pro-series-jonny-tata-turbo-point-90-steel-tip-darts",
-        "price": 151.95,
-        "was": 189.95
+        "handle": "pro-series-jonny-tata-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/pro-series-jonny-tata-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2347,8 +2232,7 @@
           "weight": 23,
           "length": 55,
           "diameter": 6.3,
-          "sku": "SBTP3-23",
-          "stock": true
+          "sku": "SBTP3-23"
         }
       ],
       "summary": "The longest and slimmest here at 55 by 6.3 mm. Every set comes out of the coating a different colour.",
@@ -2358,16 +2242,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "pro-series-stowe-buntz-3-0-turbo-point-90-steel-tip-darts",
-        "price": 143.95,
-        "was": 179.95
+        "handle": "pro-series-stowe-buntz-3-0-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/pro-series-stowe-buntz-3-0-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2430,8 +2312,7 @@
           "weight": 23,
           "length": 50,
           "diameter": 6.5,
-          "sku": "NZTP-23",
-          "stock": false
+          "sku": "NZTP-23"
         }
       ],
       "summary": "More than 300 contact points on a slim barrel. The 2.0 is nearly the same size.",
@@ -2441,16 +2322,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "niels-zonneveld-turbo-point-90-steel-tip-darts",
-        "price": 191.95,
-        "was": 239.95
+        "handle": "niels-zonneveld-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/niels-zonneveld-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2513,15 +2392,13 @@
           "weight": 23,
           "length": 50,
           "diameter": 6.6,
-          "sku": "NZTP2-23",
-          "stock": true
+          "sku": "NZTP2-23"
         },
         {
           "weight": 24,
           "length": 51,
           "diameter": 6.6,
-          "sku": "NZTP2-24",
-          "stock": true
+          "sku": "NZTP2-24"
         }
       ],
       "summary": "Slim, straight and grippy at both ends, with fine rings right at the tail if you hold it far back.",
@@ -2531,16 +2408,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "pro-series-niels-zonneveld-2-0-turbo-point-90-steel-tip-darts",
-        "price": 151.95,
-        "was": 189.95
+        "handle": "pro-series-niels-zonneveld-2-0-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/pro-series-niels-zonneveld-2-0-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2602,48 +2477,42 @@
           "weight": 22,
           "length": 46,
           "diameter": 7,
-          "sku": "WATP-22",
-          "stock": true
+          "sku": "WATP-22"
         },
         {
           "weight": 23,
           "length": 46,
           "diameter": 7.2,
-          "sku": "WATP-23",
-          "stock": true
+          "sku": "WATP-23"
         },
         {
           "weight": 24,
           "length": 47,
           "diameter": 7.3,
-          "sku": "WATP-24",
-          "stock": true
+          "sku": "WATP-24"
         },
         {
           "weight": 26,
           "length": 48,
           "diameter": 7.4,
-          "sku": "WATP-26",
-          "stock": true
+          "sku": "WATP-26"
         }
       ],
-      "summary": "Short and front-weighted, with a feather pattern by Whare Thompson. Good value in four weights.",
+      "summary": "Short and front-weighted, with a feather pattern by Whare Thompson. Comes in four weights.",
       "colour": {
         "field": "#e8604a",
         "ink": "#101112",
         "accent": "#101112"
       },
       "shop": {
-        "handle": "warrior-awe-turbo-point-90-steel-tip-darts",
-        "price": 111.95,
-        "was": 139.95
+        "handle": "warrior-awe-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/warrior-awe-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2705,22 +2574,19 @@
           "weight": 23,
           "length": 52,
           "diameter": 6.6,
-          "sku": "WKTP-23",
-          "stock": true
+          "sku": "WKTP-23"
         },
         {
           "weight": 24,
           "length": 52,
           "diameter": 6.7,
-          "sku": "WKTP-24",
-          "stock": true
+          "sku": "WKTP-24"
         },
         {
           "weight": 25,
           "length": 53,
           "diameter": 6.8,
-          "sku": "WKTP-25",
-          "stock": true
+          "sku": "WKTP-25"
         }
       ],
       "summary": "Shot's 50th birthday dart, with a ta moko design by Whare Thompson running the whole length.",
@@ -2730,16 +2596,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "warrior-kapene-turbo-point-90-steel-tip-darts",
-        "price": 143.95,
-        "was": 179.95
+        "handle": "warrior-kapene-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/warrior-kapene-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2802,29 +2666,25 @@
           "weight": 22,
           "length": 48,
           "diameter": 7.1,
-          "sku": "TWTP-422",
-          "stock": true
+          "sku": "TWTP-422"
         },
         {
           "weight": 23,
           "length": 49,
           "diameter": 7.4,
-          "sku": "TWTP-423",
-          "stock": true
+          "sku": "TWTP-423"
         },
         {
           "weight": 24,
           "length": 49,
           "diameter": 7.5,
-          "sku": "TWTP-424",
-          "stock": true
+          "sku": "TWTP-424"
         },
         {
           "weight": 26,
           "length": 50,
           "diameter": 7.6,
-          "sku": "TWTP-426",
-          "stock": false
+          "sku": "TWTP-426"
         }
       ],
       "summary": "A wide dip at the back and long ridges at the front. The number 4 is the black one.",
@@ -2834,16 +2694,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "tribal-weapon-4-turbo-point-90-steel-tip-darts",
-        "price": 159.95,
-        "was": 199.95
+        "handle": "tribal-weapon-4-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/tribal-weapon-4-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2906,15 +2764,13 @@
           "weight": 23,
           "length": 48,
           "diameter": 7.7,
-          "sku": "TWTP-123",
-          "stock": true
+          "sku": "TWTP-123"
         },
         {
           "weight": 25,
           "length": 50,
           "diameter": 7.6,
-          "sku": "TWTP-125",
-          "stock": true
+          "sku": "TWTP-125"
         }
       ],
       "summary": "The bronze one of the pair. Fat in the middle with a deep dip to push from.",
@@ -2924,16 +2780,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "tribal-weapon-1-turbo-point-90-steel-tip-darts",
-        "price": 159.95,
-        "was": 199.95
+        "handle": "tribal-weapon-1-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/tribal-weapon-1-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -2996,22 +2850,19 @@
           "weight": 23,
           "length": 50,
           "diameter": 7.1,
-          "sku": "GSTP-23",
-          "stock": true
+          "sku": "GSTP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 7.2,
-          "sku": "GSTP-24",
-          "stock": true
+          "sku": "GSTP-24"
         },
         {
           "weight": 26,
           "length": 51,
           "diameter": 7.4,
-          "sku": "GSTP-26",
-          "stock": true
+          "sku": "GSTP-26"
         }
       ],
       "summary": "Shot rates it 6 out of 5 for grip. A straight barrel with a lot of bite at the back.",
@@ -3021,16 +2872,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "gnarly-shredda-turbo-point-90-steel-tip-darts",
-        "price": 167.95,
-        "was": 209.95
+        "handle": "gnarly-shredda-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/gnarly-shredda-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -3093,29 +2942,25 @@
           "weight": 22,
           "length": 47,
           "diameter": 7.6,
-          "sku": "GRTP-22",
-          "stock": true
+          "sku": "GRTP-22"
         },
         {
           "weight": 23,
           "length": 48,
           "diameter": 7.7,
-          "sku": "GRTP-23",
-          "stock": true
+          "sku": "GRTP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 7.7,
-          "sku": "GRTP-24",
-          "stock": true
+          "sku": "GRTP-24"
         },
         {
           "weight": 26,
           "length": 52,
           "diameter": 7.7,
-          "sku": "GRTP-26",
-          "stock": true
+          "sku": "GRTP-26"
         }
       ],
       "summary": "Shot rates it 6 out of 5 for grip. A fat torpedo, and one of the widest choices of weight.",
@@ -3125,16 +2970,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "gnarly-rippah-turbo-point-90-steel-tip-darts",
-        "price": 167.95,
-        "was": 209.95
+        "handle": "gnarly-rippah-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/gnarly-rippah-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -3198,22 +3041,19 @@
           "weight": 23,
           "length": 46,
           "diameter": 7.5,
-          "sku": "GATP-23",
-          "stock": true
+          "sku": "GATP-23"
         },
         {
           "weight": 24,
           "length": 47,
           "diameter": 7.6,
-          "sku": "GATP-24",
-          "stock": true
+          "sku": "GATP-24"
         },
         {
           "weight": 25,
           "length": 49,
           "diameter": 7.6,
-          "sku": "GATP-25",
-          "stock": true
+          "sku": "GATP-25"
         }
       ],
       "summary": "The grippiest dart Shot makes: 7 out of 5, by its own scale. Short, fat and front-weighted.",
@@ -3223,16 +3063,14 @@
         "accent": "#101112"
       },
       "shop": {
-        "handle": "gnarly-smasha-turbo-point-90-steel-tip-darts",
-        "price": 167.95,
-        "was": 209.95
+        "handle": "gnarly-smasha-turbo-point-90-steel-tip-darts"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/gnarly-smasha-turbo-point-90-steel-tip-darts",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -3294,22 +3132,19 @@
           "weight": 23,
           "length": 50,
           "diameter": 7.4,
-          "sku": "ZSCTP-23",
-          "stock": true
+          "sku": "ZSCTP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 7.5,
-          "sku": "ZSCTP-24",
-          "stock": true
+          "sku": "ZSCTP-24"
         },
         {
           "weight": 25,
           "length": 50,
           "diameter": 7.6,
-          "sku": "ZSCTP-25",
-          "stock": true
+          "sku": "ZSCTP-25"
         }
       ],
       "summary": "From the same Zen range as the Zen Tanto, but shaped with a dip that steers your fingers to one spot.",
@@ -3319,16 +3154,14 @@
         "accent": "#17120a"
       },
       "shop": {
-        "handle": "zen-scallop-steel-tip-dart-set",
-        "price": 127.95,
-        "was": 159.95
+        "handle": "zen-scallop-steel-tip-dart-set"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/zen-scallop-steel-tip-dart-set",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -3390,22 +3223,19 @@
           "weight": 23,
           "length": 50,
           "diameter": 6.8,
-          "sku": "ZSTTP-23",
-          "stock": true
+          "sku": "ZSTTP-23"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 6.9,
-          "sku": "ZSTTP-24",
-          "stock": true
+          "sku": "ZSTTP-24"
         },
         {
           "weight": 25,
           "length": 51,
           "diameter": 6.9,
-          "sku": "ZSTTP-25",
-          "stock": true
+          "sku": "ZSTTP-25"
         }
       ],
       "summary": "The plain one, and the closest of these to the Zen Tanto. Same length, a little fatter.",
@@ -3415,16 +3245,14 @@
         "accent": "#17120a"
       },
       "shop": {
-        "handle": "zen-straight-steel-tip-dart-set",
-        "price": 127.95,
-        "was": 159.95
+        "handle": "zen-straight-steel-tip-dart-set"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/zen-straight-steel-tip-dart-set",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -3485,22 +3313,19 @@
           "weight": 23,
           "length": 46,
           "diameter": 7.5,
-          "sku": "ZTOTP-23",
-          "stock": true
+          "sku": "ZTOTP-23"
         },
         {
           "weight": 24,
           "length": 46,
           "diameter": 7.7,
-          "sku": "ZTOTP-24",
-          "stock": true
+          "sku": "ZTOTP-24"
         },
         {
           "weight": 26,
           "length": 49,
           "diameter": 7.7,
-          "sku": "ZTOTP-26",
-          "stock": true
+          "sku": "ZTOTP-26"
         }
       ],
       "summary": "Short and front-weighted, for holding near the front.",
@@ -3510,16 +3335,14 @@
         "accent": "#17120a"
       },
       "shop": {
-        "handle": "zen-torpedo-steel-tip-dart-set",
-        "price": 127.95,
-        "was": 159.95
+        "handle": "zen-torpedo-steel-tip-dart-set"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/zen-torpedo-steel-tip-dart-set",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -3580,22 +3403,19 @@
           "weight": 23,
           "length": 37,
           "diameter": 8.5,
-          "sku": "ZBOTP-23",
-          "stock": true
+          "sku": "ZBOTP-23"
         },
         {
           "weight": 24,
           "length": 38,
           "diameter": 8.5,
-          "sku": "ZBOTP-24",
-          "stock": true
+          "sku": "ZBOTP-24"
         },
         {
           "weight": 26,
           "length": 41,
           "diameter": 8.5,
-          "sku": "ZBOTP-26",
-          "stock": true
+          "sku": "ZBOTP-26"
         }
       ],
       "summary": "Only 37 mm long and 8.5 mm wide. The shortest and fattest dart in the whole app.",
@@ -3605,16 +3425,14 @@
         "accent": "#17120a"
       },
       "shop": {
-        "handle": "zen-bomber-steel-tip-dart-set",
-        "price": 127.95,
-        "was": 159.95
+        "handle": "zen-bomber-steel-tip-dart-set"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/zen-bomber-steel-tip-dart-set",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -3676,22 +3494,19 @@
           "weight": 22,
           "length": 46,
           "diameter": 7.3,
-          "sku": "ZMITP-22",
-          "stock": true
+          "sku": "ZMITP-22"
         },
         {
           "weight": 23,
           "length": 48,
           "diameter": 7.3,
-          "sku": "ZMITP-23",
-          "stock": true
+          "sku": "ZMITP-23"
         },
         {
           "weight": 24,
           "length": 48,
           "diameter": 7.5,
-          "sku": "ZMITP-24",
-          "stock": true
+          "sku": "ZMITP-24"
         }
       ],
       "summary": "Tapered at both ends with the weight in the middle, and comes in a lighter 22g.",
@@ -3701,16 +3516,14 @@
         "accent": "#17120a"
       },
       "shop": {
-        "handle": "zen-missile-steel-tip-dart-set",
-        "price": 127.95,
-        "was": 159.95
+        "handle": "zen-missile-steel-tip-dart-set"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/zen-missile-steel-tip-dart-set",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -3771,29 +3584,25 @@
           "weight": 23,
           "length": 46,
           "diameter": 7.7,
-          "sku": "ZUST-23",
-          "stock": true
+          "sku": "ZUST-23"
         },
         {
           "weight": 24,
           "length": 47,
           "diameter": 7.8,
-          "sku": "ZUST-24",
-          "stock": true
+          "sku": "ZUST-24"
         },
         {
           "weight": 26,
           "length": 48,
           "diameter": 7.8,
-          "sku": "ZUST-26",
-          "stock": true
+          "sku": "ZUST-26"
         },
         {
           "weight": 28,
           "length": 48,
           "diameter": 8,
-          "sku": "ZUST-28",
-          "stock": false
+          "sku": "ZUST-28"
         }
       ],
       "summary": "Short, fat and front-weighted, with a smooth rolling grip and bright pink bands. The points are fixed, so you can’t swap them.",
@@ -3803,9 +3612,7 @@
         "accent": "#1a0612"
       },
       "shop": {
-        "handle": "zen-juji-steel-tip-dart-set",
-        "price": 69.97,
-        "was": 139.95
+        "handle": "zen-juji-steel-tip-dart-set"
       },
       "notes": [
         "Not part of the Turbo Point range: this one has standard fixed points.",
@@ -3816,7 +3623,7 @@
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/zen-juji-steel-tip-dart-set",
-          "covers": "Price and stock"
+          "covers": "Weights and product codes"
         },
         {
           "name": "Shot Darts, main site",
@@ -3889,29 +3696,25 @@
           "weight": 22,
           "length": 49,
           "diameter": 6.5,
-          "sku": "MSS2TP-22",
-          "stock": true
+          "sku": "MSS2TP-22"
         },
         {
           "weight": 23,
           "length": 49,
           "diameter": 6.6,
-          "sku": "MSS2TP-23",
-          "stock": false
+          "sku": "MSS2TP-23"
         },
         {
           "weight": 24,
           "length": 49,
           "diameter": 6.7,
-          "sku": "MSS2TP-24",
-          "stock": false
+          "sku": "MSS2TP-24"
         },
         {
           "weight": 25,
           "length": 50,
           "diameter": 6.8,
-          "sku": "MSS2TP-25",
-          "stock": true
+          "sku": "MSS2TP-25"
         }
       ],
       "summary": "Michael Smith's own shape: slim, straight and dry to touch.",
@@ -3921,16 +3724,14 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "michael-smith-series-ii-steel-tip-dart-set",
-        "price": 191.95,
-        "was": 239.95
+        "handle": "michael-smith-series-ii-steel-tip-dart-set"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/michael-smith-series-ii-steel-tip-dart-set",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -3993,41 +3794,36 @@
           "weight": 23,
           "length": 51,
           "diameter": 6.8,
-          "sku": "GNGTP-23",
-          "stock": true
+          "sku": "GNGTP-23"
         },
         {
           "weight": 24,
           "length": 51,
           "diameter": 6.9,
-          "sku": "GNGTP-24",
-          "stock": true
+          "sku": "GNGTP-24"
         },
         {
           "weight": 25,
           "length": 53,
           "diameter": 6.9,
-          "sku": "GNGTP-25",
-          "stock": true
+          "sku": "GNGTP-25"
         }
       ],
-      "summary": "Shot's most expensive Turbo Point dart: 95% tungsten, a different grip in each third, 6 out of 5.",
+      "summary": "95% tungsten with a different grip in each third, rated 6 out of 5.",
       "colour": {
         "field": "#4a3426",
         "ink": "#ffffff",
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "gnarly-gnasha-steel-tip-dart-set-95-tungsten-barrels",
-        "price": 319.95,
-        "was": 399.95
+        "handle": "gnarly-gnasha-steel-tip-dart-set-95-tungsten-barrels"
       },
       "notes": [],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/gnarly-gnasha-steel-tip-dart-set-95-tungsten-barrels",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -4090,22 +3886,19 @@
           "weight": 23,
           "length": 49,
           "diameter": 7.1,
-          "sku": "GOWTP-24",
-          "stock": true
+          "sku": "GOWTP-24"
         },
         {
           "weight": 24,
           "length": 50,
           "diameter": 7.2,
-          "sku": "GOWTP-25",
-          "stock": true
+          "sku": "GOWTP-25"
         },
         {
           "weight": 25,
           "length": 51,
           "diameter": 7.3,
-          "sku": "GOWTP-23",
-          "stock": true
+          "sku": "GOWTP-23"
         }
       ],
       "summary": "Wide, woven-looking fins at the front and a square grid at the tail.",
@@ -4115,9 +3908,7 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "goths-wulfaz-steel-tip-dart-set-90-tungsten-barrels",
-        "price": 191.95,
-        "was": 239.95
+        "handle": "goths-wulfaz-steel-tip-dart-set-90-tungsten-barrels"
       },
       "notes": [
         "Shot's product codes for the 23, 24 and 25g don't match its own size table. Check the weight on the order before you pay."
@@ -4126,7 +3917,7 @@
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/goths-wulfaz-steel-tip-dart-set-90-tungsten-barrels",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -4189,22 +3980,19 @@
           "weight": 23,
           "length": 50,
           "diameter": 6.9,
-          "sku": "GOVTP-22",
-          "stock": true
+          "sku": "GOVTP-22"
         },
         {
           "weight": 24,
           "length": 51,
           "diameter": 7,
-          "sku": "GOVTP-23",
-          "stock": true
+          "sku": "GOVTP-23"
         },
         {
           "weight": 25,
           "length": null,
           "diameter": null,
-          "sku": "GOVTP-24",
-          "stock": true
+          "sku": "GOVTP-24"
         }
       ],
       "summary": "Rated 5 out of 5. The woven purple tail is the part your fingers will notice.",
@@ -4214,9 +4002,7 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "goths-visara-steel-tip-dart-set-90-tungsten-barrels",
-        "price": 279.95,
-        "was": 349.95
+        "handle": "goths-visara-steel-tip-dart-set-90-tungsten-barrels"
       },
       "notes": [
         "Check the weight before you order. Shot sells this as 23, 24 and 25g, but its product codes and size table say 22, 23 and 24g. No size is listed for 25g."
@@ -4225,7 +4011,7 @@
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/goths-visara-steel-tip-dart-set-90-tungsten-barrels",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -4288,22 +4074,19 @@
           "weight": 23,
           "length": 48,
           "diameter": 7,
-          "sku": "GOATP-23",
-          "stock": true
+          "sku": "GOATP-23"
         },
         {
           "weight": 24,
           "length": 49,
           "diameter": 7.2,
-          "sku": "GOATP-24",
-          "stock": true
+          "sku": "GOATP-24"
         },
         {
           "weight": 25,
           "length": 49,
           "diameter": 7.3,
-          "sku": "GOATP-25",
-          "stock": true
+          "sku": "GOATP-25"
         }
       ],
       "summary": "95% tungsten with the grip up front, then a smooth gold band as a landmark.",
@@ -4313,9 +4096,7 @@
         "accent": "#ffe08a"
       },
       "shop": {
-        "handle": "goths-alaric-steel-tip-dart-set-95-tungsten-barrels",
-        "price": 311.95,
-        "was": 389.95
+        "handle": "goths-alaric-steel-tip-dart-set-95-tungsten-barrels"
       },
       "notes": [
         "Shot's description says the front grip is 5 out of 5. Its spec list says 4 out of 5, which is used here."
@@ -4324,7 +4105,7 @@
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/goths-alaric-steel-tip-dart-set-95-tungsten-barrels",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     },
@@ -4389,8 +4170,7 @@
           "weight": 24,
           "length": 48,
           "diameter": 6.9,
-          "sku": "HPTP2-24",
-          "stock": false
+          "sku": "HPTP2-24"
         }
       ],
       "summary": "Version two of the dart made with Haupai Puha, known as Hopes.",
@@ -4400,9 +4180,7 @@
         "accent": "#ffffff"
       },
       "shop": {
-        "handle": "haupai-puha-steel-tip-dart-set",
-        "price": 151.95,
-        "was": 189.95
+        "handle": "haupai-puha-steel-tip-dart-set"
       },
       "notes": [
         "Shot's shop tags call this straight and its spec list says torpedo. Torpedo is used here."
@@ -4411,7 +4189,7 @@
         {
           "name": "Shot Darts",
           "url": "https://shotdarts.co.nz/products/haupai-puha-steel-tip-dart-set",
-          "covers": "Sizes, stock, price, specs and description"
+          "covers": "Sizes, specs and description"
         }
       ]
     }
