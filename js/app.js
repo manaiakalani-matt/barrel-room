@@ -9,6 +9,7 @@ import * as map from './views/map.js';
 import { restoreDraft } from './views/edit.js';
 import { SHOPS } from './shops.js';
 
+const HOME = 'target'; // where a link without a # lands. The owner's rack is a tab away, so visitors see a shop first.
 const el = $('#view');
 let live = {};
 let stale = false;
@@ -16,7 +17,7 @@ let lastHash = null;
 const scrolls = {};
 
 function route() {
-  const h = location.hash.slice(1) || 'rack';
+  const h = location.hash.slice(1) || HOME;
   if (h.startsWith('dart-')) {
     const d = store.get(h.slice(5));
     return [d?.forSale ? d.shelf : 'rack', () => dart.render(el, h.slice(5))];
@@ -24,10 +25,11 @@ function route() {
   if (Object.hasOwn(SHOPS, h)) return [h, () => rack.render(el, h)];
   if (h === 'compare') return ['compare', () => compare.render(el)];
   if (h === 'map') return ['map', () => map.render(el)];
-  return ['rack', () => rack.render(el)];
+  if (h === 'rack') return ['rack', () => rack.render(el)];
+  return [HOME, () => rack.render(el, HOME)];
 }
 function show() {
-  const hash = location.hash || '#rack';
+  const hash = location.hash || `#${HOME}`;
   const moved = hash !== lastHash;
   if (moved && lastHash) scrolls[lastHash] = lastY;
   const [tab, draw] = route();

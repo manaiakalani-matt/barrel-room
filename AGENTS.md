@@ -38,7 +38,7 @@ python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles 
 | Saving and syncing | `js/store.js` |
 | A screen | `js/views/<name>.js` |
 
-Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns routing and decides when to redraw. The rack and both shop screens are the same view: `render(el, shelf)`, where shelf is `'mine'` or a key in `SHOPS`.
+Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns routing and decides when to redraw. The site opens on Target (`HOME`), by the owner's choice, and `#rack` is their own darts. The rack and both shop screens are the same view: `render(el, shelf)`, where shelf is `'mine'` or a key in `SHOPS`.
 
 ## Shelves
 

@@ -9,7 +9,7 @@ This repository and the site are public. They include manufacturers' product pho
 ## What it does
 
 - **Rack:** every barrel against one millimetre ruler. Search, filter by brand, weight, shape, balance, grip, finish, points, tungsten, length and diameter, and sort ten ways.
-- **Target:** 120 tungsten darts with Swiss Points from [Target Darts](https://www.targetdarts.com), at the same scale. Pick a weight to redraw the barrel at that size, shortlist it, or mark it as bought to move it to the rack. Each links to its page at Target. There are no prices or stock, by choice, and this project is not connected to either maker.
+- **Target:** the page the site opens on. 120 tungsten darts with Swiss Points from [Target Darts](https://www.targetdarts.com), at the same scale. Pick a weight to redraw the barrel at that size, shortlist it, or mark it as bought to move it to the rack. Each links to its page at Target. There are no prices or stock, by choice, and this project is not connected to either maker.
 - **Shot:** the whole Turbo Point range from [Shot Darts](https://shotdarts.co.nz), 45 darts, plus the Zen Juji, with the same features and a filter for grip level.
 - **Compare with my darts:** one switch, off to start with, so visitors see Target's and Shot's darts on their own. Turn it on and each of those shows how close it is to one of mine, the map adds my darts, and Compare offers sets that mix them in. It is remembered on that device.
 - **Dart page:** drag a caliper along the barrel, see its width profile, full specs, every weight it is sold in, its closest matches in the shops (and in my collection, with the switch on), photos, my notes, and where each figure came from.
