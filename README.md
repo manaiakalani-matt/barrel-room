@@ -9,8 +9,8 @@ This repository and the site are public. They include manufacturers' product pho
 ## What it does
 
 - **Rack:** every barrel against one millimetre ruler. Search, filter by brand, weight, shape, balance, grip, finish, points, tungsten, length and diameter, and sort ten ways.
-- **Dart Depot:** 20 popular darts on sale at [The Dart Depot](https://www.thedartdepot.co.nz), a New Zealand shop, at the same scale. Each shows its price, which weights are in stock, and how close it is to a dart I own. Pick a weight to redraw the barrel at that size, shortlist it, or mark it as bought to move it to the rack. This project is not connected to the shop.
-- **Shot:** the whole Turbo Point range from [Shot Darts](https://shotdarts.co.nz), 45 darts, with the same features plus filters for range and grip level. Darts sold by both shops link to each other with both prices.
+- **Target:** 120 tungsten darts with Swiss Points from [Target Darts](https://www.targetdarts.com), at the same scale. Each shows its price in US dollars with a rough New Zealand figure, which weights are in stock, and how close it is to a dart I own. Pick a weight to redraw the barrel at that size, shortlist it, or mark it as bought to move it to the rack. This project is not connected to the shop.
+- **Shot:** the whole Turbo Point range from [Shot Darts](https://shotdarts.co.nz), 45 darts, with the same features plus a filter for grip level.
 - **Dart page:** drag a caliper along the barrel, see its width profile, full specs, every weight it is sold in, its closest matches in the collection and in the shops, photos, my notes, and where each figure came from.
 - **Compare:** up to five barrels at one scale, lined up by nose, middle, widest point or rear, or overlaid. One caliper reads them all.
 - **Map:** length against diameter, to spot twins and gaps, for my darts, either shop's, or all of them.
@@ -25,7 +25,7 @@ npm start        # http://localhost:8080 (any static server works)
 npm test         # Node 20 or newer
 ```
 
-Shop prices and stock are a snapshot, and each page shows the date. To refresh them, run `npm run check-shops`, look at the changes, then commit. It also lists anything new in Shot's range.
+Shop prices and stock are a snapshot, and each page shows the date. To refresh them, run `npm run check-shops`, look at the changes, then commit. It also lists anything new in Shot's range. It can't do Target, whose shop has no public product list: see [Refreshing Target](docs/DATA.md#refreshing-target).
 
 It must be served over HTTP. Opening `index.html` as a file will not work, because it loads JavaScript modules and JSON.
 
@@ -35,7 +35,7 @@ It must be served over HTTP. Opening `index.html` as a file will not work, becau
 | --- | --- |
 | `data/darts.json` | The library. Start here to add or fix a dart |
 | `data/profiles.json` | Barrel outlines traced from photos (generated) |
-| `data/depot.json`, `data/depot-profiles.json` | The Dart Depot shelf, and its outlines and colours (generated) |
+| `data/target.json`, `data/target-profiles.json` | The Target shelf, and its outlines and colours (generated) |
 | `data/shot.json`, `data/shot-profiles.json` | The same for the Shot shelf |
 | `js/` | The app, as plain JavaScript modules |
 | `assets/barrels/`, `assets/photos/` | Photo cut-outs and product photos |
@@ -47,7 +47,7 @@ It must be served over HTTP. Opening `index.html` as a file will not work, becau
 
 Product photos and the barrel cut-outs made from them belong to Target Darts, Red Dragon and Shot Darts. They are shown on a personal hobby page. The manufacturers have not given permission to publish them, so please do not reuse them. The Goodwin Gen1 photos were supplied by the dart's owner.
 
-The Dart Depot and Shot shelves have no photos here. Their barrels are drawn from outlines and colours traced from the shops' product pictures.
+The Target and Shot shelves have no photos here. Their barrels are drawn from outlines and colours traced from the shops' product pictures.
 
 If a manufacturer asks for its photos to be removed:
 

@@ -16,9 +16,9 @@ Tap **+ Add a dart** on the rack. Without a photo cut-out it is drawn as a gener
 
 ## On a shop shelf
 
-1. Copy an entry in `data/depot.json` or `data/shot.json`. Take the handle, price, weights, stock and size table from the shop's product page. The weight shown first must have a listed size, and be in stock unless every weight is sold out.
-2. Add the product picture's address to `tools/image-sources.json`, and an entry with `"shelf": "depot"` or `"shelf": "shot"` to `tools/cutouts.json`. If the barrel is at an angle, give `angle` in degrees instead of `crop` and `rotate`: the script keeps the biggest thing in the picture and turns it level.
+1. Copy an entry in `data/target.json` or `data/shot.json`. Take the handle, price, weights, stock and size table from the shop's product page. The weight shown first must have a listed size, and be in stock unless every weight is sold out.
+2. Add the product picture's address to `tools/image-sources.json`, and an entry with `"shelf": "target"` or `"shelf": "shot"` to `tools/cutouts.json`. If the barrel is at an angle, give `angle` in degrees instead of `crop` and `rotate`: the script keeps the biggest thing in the picture and turns it level.
 3. Run `python3 tools/cutout.py <folder> <id>`. The outline and colours go in `data/<shop>-profiles.json`. The photo cut-out goes in `private/`, which git ignores. Do not commit it.
 4. Run `npm test`.
 
-`npm run check-shops` updates prices and stock for every dart on both shelves, and lists new Turbo Point darts that aren't in the app yet.
+`npm run check-shops` updates prices and stock for the Shot shelf, and lists new Turbo Point darts that aren't in the app yet. Target has to be done another way: see [DATA.md](DATA.md#refreshing-target).

@@ -8,7 +8,8 @@ const weights = (d) => (d.forSale ? d.variants.filter((v) => v.stock).map((v) =>
 // Each facet returns the list of values a dart has for it.
 export const FACETS = {
   brand: { label: 'Brand', of: (d) => [d.brand] },
-  range: { label: 'Range', on: 'shot', of: (d) => (d.range ? [d.range] : []) },
+  stock: { label: 'Stock', on: 'shop', of: (d) => [d.soldOut ? 'Sold out' : 'In stock'] },
+  range: { label: 'Range', on: 'shop', of: (d) => (d.range ? [d.range] : []) },
   weight: { label: 'Weight', of: (d) => weights(d).map((w) => `${w}g`) },
   shape: { label: 'Shape', of: (d) => (d.shape ? [d.shape] : []) },
   balance: { label: 'Balance', of: (d) => (d.balance ? [d.balance] : []) },
@@ -20,7 +21,7 @@ export const FACETS = {
 };
 
 export const RANGES = {
-  price: { label: 'Price', unit: 'NZD', step: 5 },
+  price: { label: 'Price', step: 5 }, // shown in the shop's own currency
   length: { label: 'Barrel length', unit: 'mm', step: 0.5 },
   diameter: { label: 'Maximum diameter', unit: 'mm', step: 0.05 },
 };

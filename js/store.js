@@ -17,7 +17,7 @@ const COLLECTION = 'mine';
 const listeners = new Set();
 let library = [];
 let forSale = [];         // every shop's darts, each with `seller`, the shop's key
-export const shopInfo = {}; // { [shop]: {name, url, list, currency, checked} }
+export const shopInfo = {}; // { [shop]: {name, url, path, list, currency, checked}, and {nzd, nzdDate} if not in NZD }
 let profiles = {};
 let mine = {};       // { [dartId]: {rating, fav, status, notes, setup, specs, photos, added, dirty} }
 let db = null;
@@ -41,6 +41,9 @@ function build(base, rec) {
   if (d.forSale) {
     d.price = base.shop.price;
     d.was = base.shop.was;
+    const { currency, nzd } = shopInfo[base.seller];
+    d.currency = currency;
+    if (currency !== 'NZD') d.nzd = Math.round(d.price * nzd);
     d.soldOut = !base.variants.some((x) => x.stock);
     // The weight being looked at. Each weight has its own published size.
     const v = base.variants.find((x) => x.weight === view.weights[base.id] && x.length);
@@ -63,17 +66,9 @@ export function all() {
 }
 /** Darts for sale that the owner hasn't bought: one shop's, or every shop's if you don't say which. */
 export function shop(key) {
-  // The same dart can be in two shops, linked by `sameAs`. Buying it takes it off both shelves.
-  const list = forSale.filter((b) => (!key || b.seller === key) && !mine[b.id]?.owned && !mine[b.sameAs]?.owned);
-  return (key ? list : once(list, (b) => b.shop.price)).map((b) => build(b, mine[b.id]));
+  return forSale.filter((b) => (!key || b.seller === key) && !mine[b.id]?.owned).map((b) => build(b, mine[b.id]));
 }
-/** Leaves out second copies of a dart that two shops sell, keeping the cheaper one. */
-export const once = (list, cost = (d) => d.price) => list.filter((d) => {
-  const twin = d.sameAs && list.find((x) => x.id === d.sameAs);
-  return !twin || cost(d) < cost(twin) || (cost(d) === cost(twin) && d.id < twin.id);
-});
-const inShops = () => Object.keys(SHOPS).flatMap((k) => shop(k));
-export const get = (id) => all().find((d) => d.id === id) || inShops().find((d) => d.id === id);
+export const get = (id) => all().find((d) => d.id === id) || shop().find((d) => d.id === id);
 
 /** Move a shop dart onto the owner's rack at the weight being viewed, or put it back. */
 export function setOwned(id, owned) {

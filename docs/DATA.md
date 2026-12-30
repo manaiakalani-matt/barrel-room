@@ -30,23 +30,39 @@ How far to trust them:
 
 ## The shop shelves
 
-`data/depot.json` (The Dart Depot) and `data/shot.json` (Shot Darts) each hold `shop` (name, url, `list` to check for prices, currency, date `checked`) and `darts`. A dart there has the same fields as in `darts.json`, with these differences:
+`data/target.json` (Target Darts) and `data/shot.json` (Shot Darts) each hold `shop` (name, url, `path` before a product's address, `list` to check for prices, currency, date `checked`) and `darts`. A shop that charges in another currency also has `nzd`, what one unit is worth in New Zealand dollars, and `nzdDate`. A dart there has the same fields as in `darts.json`, with these differences:
 
 | Field | Meaning |
 | --- | --- |
-| `shop.handle` | The product's address at the shop: `<shop.url>/products/<handle>` |
-| `shop.price` | Price for the set, in New Zealand dollars |
+| `shop.handle` | The product's address at the shop: `<shop.url><shop.path><handle>` |
+| `shop.price` | Price for the set, in the shop's `currency` |
 | `shop.was` | The usual price, if the shop shows one. The whole Shot range was 20% off on 30 December 2026 |
-| `sameAs` | The id of the same dart at the other shop. It must link both ways |
 | `variants[].stock` | `true` in stock, `false` sold out, on the date checked |
 | `variants[].length`, `diameter` | `null` if the shop sells that weight but lists no size for it. The app then won't draw it |
-| `listOrder` | The shop's own order when the darts were added: best sellers first at Dart Depot |
+| `listOrder` | The shop's own order when the darts were added |
 
 There is no `image` or `photos`. In `data/<shop>-profiles.json`, `r` is the outline and `c` is 240 colours from nose to rear, which `drawn()` in `js/barrel.js` shades to look round.
 
 Sizes, tungsten, balance, price and stock are the shop's. `shape` follows the shop's description where it gives one and otherwise the outline. `gripZones` were written by looking at the pictures. The shop's picture may show a different weight from the one listed, so its proportions can be a few percent out. The listed size always wins, and gaps over 6% are explained in `notes`.
 
 Shot publishes a size table and spec list for every dart, so its shape, balance, grip level, points, stems and flights are all its own figures. Its size table and its weight options disagree for Goths Visara, and its product codes are muddled for Goths Wulfaz. Both are explained in `notes`.
+
+### What is on the Target shelf
+
+Every tungsten steel tip dart in Target's global store on 30 December 2026 whose page says it takes Swiss Points: 120 darts. Left out:
+
+- The nine Target darts already on the rack.
+- Brass sets, and older darts with fixed or standard points (Gabriel Clemens G1 and Black, Taylor 9Five G4 and G5, Glen Durrant, Keane Barry, Danny Lauby, Danny Baggish).
+- The two Star Wars lightsaber sets, because their only photos are at an angle and can't be traced.
+- Taylor 9Five Gen 9, which was listed with no price, and the Marvel 100-piece set.
+
+Target's figures: sizes, tungsten, price, stock, codes, points, stems and flights. `shape` is its shop filter, except where that disagrees with its own description or a matching dart, which `notes` explains. `balance` is only filled in when Target's text says so, for seven darts. Target publishes no grip level, so it is `null`. Stem lengths come from the box contents, or from Target's standard sizes where it only says short or intermediate. Grip names, zones, finishes, summaries and `range` groups were written for this app from the photos and text.
+
+Prices are the full list price in US dollars. Some product pages show about a sixth less, which looks like the price without UK tax, so the checkout may be lower. Shipping to New Zealand isn't published.
+
+### Refreshing Target
+
+Its shop has no public product list, so `check-shops` skips it. The listing pages load prices and stock from Adobe Commerce Catalog Service while you watch, and pick a store from your location: a US connection gets US prices. New Zealand shoppers are sent to the global store, store view `default_global`. To refresh, open the product pages from New Zealand, or read the listing's own requests in a browser with that store view. Then update `price`, `was`, `stock`, `checked`, `nzd` and `nzdDate`.
 
 ## Calculated figures
 

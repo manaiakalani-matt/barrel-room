@@ -1,5 +1,5 @@
 // The rack: every barrel zeroed on one ruler, all at the same scale. Every shelf uses this same code:
-// 'mine' (the collection, #rack) and one for each shop in js/shops.js (#depot, #shot).
+// 'mine' (the collection, #rack) and one for each shop in js/shops.js (#target, #shot).
 import * as store from '../store.js';
 import { view, remember, filtersFor } from '../session.js';
 import { SHOPS } from '../shops.js';
@@ -22,7 +22,6 @@ const QUICK = [
 ];
 const same = (a, b) => JSON.stringify({ ...emptyFilters(), ...a, sort: 0, q: '' }) === JSON.stringify({ ...emptyFilters(), ...b, sort: 0, q: '' });
 
-const amount = (k, v) => (k === 'price' ? price(v) : num(v));
 const day = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' });
 // " All 20% off when checked." when a whole shelf is reduced by the same amount.
 const sale = (darts) => {
@@ -41,6 +40,8 @@ export function render(el, shelf = 'mine') {
   const f = filtersFor(shelf);
   const quick = shop?.quick || QUICK;
   const darts = load(shelf);
+  // Leave out orders that would do nothing here, such as grip for a shop that doesn't rate it.
+  const sorts = Object.entries(SORTS).filter(([k, s]) => (!s.on || s.on === (shop ? 'shop' : 'mine')) && (k === f.sort || k === 'rating' || darts.some((d) => s.by(d) != null)));
   const narrow = innerWidth <= 820;
   const life = view.scale === 'life' || (view.scale === 'auto' && narrow);
   const sized = darts.filter(hasSize);
@@ -54,7 +55,7 @@ export function render(el, shelf = 'mine') {
     <div class="bar">
       <input class="find" id="q" type="search" placeholder="Search name, player, grip…" aria-label="Search" value="${esc(f.q)}">
       <button class="btn quiet" id="openFilters">Filters${activeCount(f) ? `<b class="n">${activeCount(f)}</b>` : ''}</button>
-      <select id="sort" aria-label="Sort by">${Object.entries(SORTS).filter(([, s]) => !s.on || s.on === (shop ? 'shop' : 'mine')).map(([k, s]) => `<option value="${k}" ${k === f.sort ? 'selected' : ''}>${(k === 'list' && shop?.order) || s.label}</option>`).join('')}</select>
+      <select id="sort" aria-label="Sort by">${sorts.map(([k, s]) => `<option value="${k}" ${k === f.sort ? 'selected' : ''}>${(k === 'list' && shop?.order) || s.label}</option>`).join('')}</select>
       <div class="seg" role="group" aria-label="Scale"><button data-scale="life" aria-pressed="${life}">Life size</button><button data-scale="fit" aria-pressed="${!life}">Enlarged</button></div>
     </div>
     <div class="quick">${quick.map(([n, q], i) => `<button class="chip" data-quick="${i}" aria-pressed="${same(q, f)}">${n}</button>`).join('')}
@@ -80,15 +81,15 @@ export function render(el, shelf = 'mine') {
     rows.innerHTML = list.map((d) => `
       <article class="row" style="${field(d)}">
         <a href="#dart-${esc(d.id)}" aria-label="${esc(d.brand)} ${esc(d.name)}, ${num(d.weight)} grams">
-          <div class="nm"><b>${esc(shortName(d))}</b><span>${esc((shelf === 'shot' && d.range) || d.brand)}${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}${d.mine.fav ? ' ♥' : ''}</span>${d.match ? `<span class="match">${d.match.score}% like your ${esc(shortName(d.match.dart))}</span>` : ''}</div>
+          <div class="nm"><b>${esc(shortName(d))}</b><span>${esc((shop && d.range) || d.brand)}${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}${d.mine.fav ? ' ♥' : ''}</span>${d.match ? `<span class="match">${d.match.score}% like your ${esc(shortName(d.match.dart))}</span>` : ''}</div>
           <div class="zone">${barrel(d, s, { lazy: true })}</div>
         </a>
-        <div class="sp"><div class="long"><b>${num(d.length)}</b><span>mm long</span></div><div class="wide"><b>${num(d.diameter)}</b><span>mm wide</span></div><div class="wt"><b>${num(d.weight)}</b><span>g</span></div>${shop ? `<div class="pr"><b>${price(d.price)}</b><span>${d.soldOut ? 'sold out' : 'NZD'}</span></div>` : ''}
+        <div class="sp"><div class="long"><b>${num(d.length)}</b><span>mm long</span></div><div class="wide"><b>${num(d.diameter)}</b><span>mm wide</span></div><div class="wt"><b>${num(d.weight)}</b><span>g</span></div>${shop ? `<div class="pr"><b>${price(d.price, d.currency)}</b><span>${d.soldOut ? 'sold out' : d.nzd ? `about NZ$${d.nzd}` : 'NZD'}</span></div>` : ''}
         ${narrow ? '' : pickBtn(d)}</div>${narrow ? pickBtn(d) : ''}
       </article>`).join('') || `<div class="empty"><p>No darts match those filters.</p><button class="btn" id="clear">Clear filters</button></div>`;
     $('#clear', rows)?.addEventListener('click', () => { Object.assign(f, emptyFilters()); remember(); redraw(); });
     const off = list.length < darts.length ? `Showing ${list.length} of ${darts.length}.` : '';
-    if (shop) $('#count', el).innerHTML = `${off} Sizes, prices and stock are from <a href="${esc(safeUrl(info.url) || '#')}" target="_blank" rel="noopener">${esc(info.name)}</a>, in New Zealand dollars. Check the shop before you buy. This page isn’t run by the shop.`;
+    if (shop) $('#count', el).innerHTML = `${off} Sizes, prices and stock are from <a href="${esc(safeUrl(info.url) || '#')}" target="_blank" rel="noopener">${esc(info.name)}</a>, in ${info.currency === 'USD' ? `US dollars. New Zealand figures are rough, at the rate on ${esc(day(info.nzdDate))}, before shipping` : 'New Zealand dollars'}. Check the shop before you buy. This page isn’t run by the shop.`;
     else $('#count', el).textContent = `${off} Sizes are the makers’ published figures, or retailers’ where the maker doesn’t list them.`.trim();
   }
   const pickBtn = (d) => { const on = view.picks.includes(d.id); return `<button class="pick" data-pick="${esc(d.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Add to'} comparison: ${esc(d.name)}">${on ? '✓' : '+'}</button>`; };
@@ -132,7 +133,10 @@ function openFilters(shelf, done) {
   const darts = load(shelf);
   // A filter with only one possible answer is no use, such as Brand when every dart is from Shot.
   const facets = Object.entries(FACETS).map(([k, x]) => [k, x, facetCounts(darts, f, k)])
-    .filter(([k, x, o]) => (!x.on || x.on === shelf) && (o.length > 1 || f.facets[k]?.length)).map(([k, x]) => [k, x]);
+    .filter(([k, x, o]) => (!x.on || (x.on === 'shop' && shelf !== 'mine')) && (o.length > 1 || f.facets[k]?.length)).map(([k, x]) => [k, x]);
+  const { currency } = store.shopInfo[shelf] || {};
+  const amount = (k, v) => (k === 'price' ? price(v, currency) : num(v));
+  const unit = (k) => (k !== 'price' ? RANGES[k].unit : currency === 'NZD' ? 'NZD' : '');
   const dlg = openDialog('Filters', '<div id="fbody" class="db" style="padding:0"></div>',
     '<button class="btn quiet" id="fclear">Clear all</button><button class="btn solid" id="fshow" data-close></button>');
   const count = () => { $('#fshow', dlg).textContent = `Show ${apply(darts, f).length} darts`; };
@@ -160,7 +164,7 @@ function openFilters(shelf, done) {
     const [lo, hi] = bounds(darts, k);
     const v = f.ranges[k] || [lo, hi];
     const pc = (x) => ((x - lo) / (hi - lo)) * 100;
-    return `<div class="facet"><h3>${r.label} <span class="soft num" data-out="${k}">${amount(k, Math.max(lo, v[0]))} to ${amount(k, Math.min(hi, v[1]))} ${r.unit}</span></h3>
+    return `<div class="facet"><h3>${r.label} <span class="soft num" data-out="${k}">${amount(k, Math.max(lo, v[0]))} to ${amount(k, Math.min(hi, v[1]))} ${unit(k)}</span></h3>
       <div class="dual" data-k="${k}">${darts.filter((d) => d[k]).map((d) => `<i data-at="${d[k]}" style="left:${pc(d[k])}%"></i>`).join('')}
       <div class="track"></div><div class="fill"></div>
       ${[0, 1].map((i) => `<input type="range" aria-label="${r.label}, ${i ? 'maximum' : 'minimum'}" min="${lo}" max="${hi}" step="${r.step}" value="${i ? Math.min(hi, v[1]) : Math.max(lo, v[0])}">`).join('')}</div></div>`;
@@ -174,7 +178,7 @@ function openFilters(shelf, done) {
       const pc = (v) => ((v - lo) / (hi - lo)) * 100;
       $('.fill', box).style.cssText = `left:${pc(x)}%;right:${100 - pc(y)}%`;
       $$('i', box).forEach((i) => i.classList.toggle('on', +i.dataset.at >= x - 1e-9 && +i.dataset.at <= y + 1e-9));
-      $(`[data-out="${k}"]`, dlg).textContent = `${amount(k, x)} to ${amount(k, y)} ${RANGES[k].unit}`;
+      $(`[data-out="${k}"]`, dlg).textContent = `${amount(k, x)} to ${amount(k, y)} ${unit(k)}`;
       a.style.zIndex = x > (lo + hi) / 2 ? 2 : 1;
     };
     const move = (e) => {

@@ -5,7 +5,7 @@ import { SHOPS } from '../shops.js';
 import { apply, activeCount, emptyFilters } from '../filters.js';
 import { barrel } from '../barrel.js';
 import { hasSize, mostSimilar } from '../geometry.js';
-import { esc, field, hex, num, price, shortName, $, $$, redraw } from '../util.js';
+import { esc, field, hex, num, cost, shortName, $, $$, redraw } from '../util.js';
 import { pick } from '../ui.js';
 
 let chosen = null;
@@ -15,7 +15,7 @@ export function render(el) {
   const shelf = shelves.includes(view.mapShelf) ? view.mapShelf : 'all';
   const used = (shelf === 'all' ? shelves : [shelf]).map((k) => [k === 'mine' ? store.all() : store.shop(k), filtersFor(k)]);
   const filtered = used.some(([, f]) => activeCount(f) || f.q);
-  const shown = store.once(used.flatMap(([list, f]) => apply(list, f)));
+  const shown = used.flatMap(([list, f]) => apply(list, f));
   const darts = shown.filter(hasSize);
   const missing = shown.filter((d) => !hasSize(d));
   const pair = darts.map((d) => ({ d, m: mostSimilar(d, darts, 1)[0] })).filter((x) => x.m).sort((a, b) => b.m.score - a.m.score);
@@ -25,7 +25,7 @@ export function render(el) {
   el.innerHTML = `<div class="wrap" style="padding-block:20px 40px">
     <h1 style="font-size:clamp(34px,5vw,50px)">Long and slim, short and fat</h1>
     <p class="soft" style="margin-top:6px;max-width:64ch">${twin && darts.length > 2 ? `${shelf === 'mine' ? 'Your closest twins are' : 'The closest twins are'} ${esc(shortName(twin.d))} and ${esc(shortName(twin.m.dart))}, ${twin.m.score}% alike. ${esc(shortName(loner.d))} has the fewest lookalikes.` : 'Darts close together on this map have similar proportions.'}${missing.length ? ` ${missing.map((d) => esc(shortName(d))).join(', ')} will appear once ${missing.length > 1 ? 'their sizes are' : 'its size is'} added.` : ''}</p>
-    <div class="tools"><div class="seg" role="group" aria-label="Which darts">${[['mine', 'Mine'], ...Object.entries(SHOPS).map(([k, s]) => [k, s.label]), ['all', 'All']].map(([k, l]) => `<button data-shelf="${k}" aria-pressed="${k === shelf}">${l}</button>`).join('')}</div><button class="chip" id="gh" aria-pressed="${view.ghosts}">Show other weights</button>${filtered ? `<button class="chip" id="cf">Showing ${darts.length} filtered. Show all</button>` : ''}${shelf === 'all' ? '<span class="soft small">Circles are yours, squares are at Dart Depot and diamonds are Shot’s.</span>' : ''}</div>
+    <div class="tools"><div class="seg" role="group" aria-label="Which darts">${[['mine', 'Mine'], ...Object.entries(SHOPS).map(([k, s]) => [k, s.label]), ['all', 'All']].map(([k, l]) => `<button data-shelf="${k}" aria-pressed="${k === shelf}">${l}</button>`).join('')}</div><button class="chip" id="gh" aria-pressed="${view.ghosts}">Show other weights</button>${filtered ? `<button class="chip" id="cf">Showing ${darts.length} filtered. Show all</button>` : ''}${shelf === 'all' ? `<span class="soft small">Circles are yours, ${Object.values(SHOPS).map((s) => `${s.marker} are ${s.label}’s`).join(' and ')}.</span>` : ''}</div>
     <div class="plot" id="plot"></div><div id="peek"></div></div>`;
 
   function draw() {
@@ -54,7 +54,7 @@ export function render(el) {
       const named = on || darts.length < 18 || clash < 12; // on a crowded map, drop the names that won't fit
       if (named) boxes.push(best);
       const r = on ? 13 : 9, paint = `class="dot" fill="${hex(d.colour?.field, '#5b6470')}" stroke="var(--ink)" stroke-width="${on ? 3 : 1.5}"`;
-      return `<g role="button" tabindex="0" data-id="${esc(d.id)}" aria-label="${esc(d.name)}: ${num(d.length)} by ${num(d.diameter)} mm"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/>${d.forSale ? `<rect ${paint} x="${x - r * 0.9}" y="${y - r * 0.9}" width="${r * 1.8}" height="${r * 1.8}" rx="2"${d.shelf === 'shot' ? ` transform="rotate(45 ${x} ${y})"` : ''}/>` : `<circle ${paint} cx="${x}" cy="${y}" r="${r}"/>`}${named ? `<text x="${best[0] + 2}" y="${best[1] + 12}">${esc(n)}</text>` : ''}</g>`;
+      return `<g role="button" tabindex="0" data-id="${esc(d.id)}" aria-label="${esc(d.name)}: ${num(d.length)} by ${num(d.diameter)} mm"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/>${d.forSale ? `<rect ${paint} x="${x - r * 0.9}" y="${y - r * 0.9}" width="${r * 1.8}" height="${r * 1.8}" rx="2"${SHOPS[d.shelf].marker === 'diamonds' ? ` transform="rotate(45 ${x} ${y})"` : ''}/>` : `<circle ${paint} cx="${x}" cy="${y}" r="${r}"/>`}${named ? `<text x="${best[0] + 2}" y="${best[1] + 12}">${esc(n)}</text>` : ''}</g>`;
     }).join('');
     box.innerHTML = `<svg width="${W}" height="${H}">${g}${dots}</svg>`;
     $$('[data-id]', box).forEach((n) => {
@@ -69,7 +69,7 @@ export function render(el) {
     const s = Math.min(12, (el.clientWidth - 90) / 54), on = view.picks.includes(d.id);
     // Some darts share a size, so their markers hide each other. Offer the ones underneath.
     const under = darts.filter((x) => x.id !== d.id && Math.abs(x.length - d.length) < 0.6 && Math.abs(x.diameter - d.diameter) < 0.06);
-    p.innerHTML = `<div class="peek" style="${field(d)}"><b>${esc(shortName(d))}</b>${barrel(d, s)}<p style="font-weight:600">${num(d.length)} × ${num(d.diameter)} mm, ${num(d.weight)}g, ${esc((d.shape || '').toLowerCase())}${d.forSale ? `, ${price(d.price)} at ${SHOPS[d.shelf].label}` : ''}</p><div class="bar"><a class="btn" href="#dart-${esc(d.id)}">Open</a><button class="btn" id="pk">${on ? '✓ In comparison' : '+ Compare'}</button></div></div>${under.length ? `<div class="tools"><span class="soft">In the same spot:</span>${under.map((x) => `<button class="chip" data-under="${esc(x.id)}">${esc(shortName(x))}</button>`).join('')}</div>` : ''}`;
+    p.innerHTML = `<div class="peek" style="${field(d)}"><b>${esc(shortName(d))}</b>${barrel(d, s)}<p style="font-weight:600">${num(d.length)} × ${num(d.diameter)} mm, ${num(d.weight)}g, ${esc((d.shape || '').toLowerCase())}${d.forSale ? `, ${cost(d)} at ${SHOPS[d.shelf].label}` : ''}</p><div class="bar"><a class="btn" href="#dart-${esc(d.id)}">Open</a><button class="btn" id="pk">${on ? '✓ In comparison' : '+ Compare'}</button></div></div>${under.length ? `<div class="tools"><span class="soft">In the same spot:</span>${under.map((x) => `<button class="chip" data-under="${esc(x.id)}">${esc(shortName(x))}</button>`).join('')}</div>` : ''}`;
     $$('[data-under]', p).forEach((b) => { b.onclick = () => { chosen = b.dataset.under; draw(); peek(); }; });
     $('#pk', p).onclick = () => { pick(d.id); peek(); };
   }

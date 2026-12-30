@@ -1,24 +1,28 @@
-// The shops whose darts are on sale in the app. Each has its own tab (#depot, #shot), its own data file
+// The shops whose darts are on sale in the app. Each has its own tab (#target, #shot), its own data file
 // (data/<key>.json and data/<key>-profiles.json) and its own filters (view[key] in js/session.js).
 // To add another: add an entry here, the two data files, and a tab in index.html.
 export const SHOPS = {
-  depot: {
-    label: 'Dart Depot',
-    title: (n) => `Dart Depot: ${n} to try`,
-    intro: 'Popular darts on sale at The Dart Depot, drawn to the same scale as yours.',
-    order: 'Best sellers first',
+  target: {
+    label: 'Target',
+    marker: 'squares',
+    title: (n) => `Target Swiss Point: ${n} to try`,
+    intro: 'Target’s tungsten darts with Swiss Points, the kind you can pull out and swap. Drawn to the same scale as yours.',
+    order: 'Target’s own order',
     quick: [
       ['My shortlist', { fav: true }],
-      ['Under $120', { ranges: { price: [0, 119] } }],
+      ['Under US$100', { ranges: { price: [0, 99.99] } }],
       ['23g in stock', { facets: { weight: ['23g'] } }],
-      ['Front-weighted', { facets: { balance: ['Front'] } }],
+      ['Bolide', { facets: { range: ['Bolide Envy', 'Bolide Void'] } }],
+      ['Luke Littler', { facets: { range: ['Luke Littler'] } }],
+      ['Target Japan', { facets: { brand: ['Target Japan'] } }],
       ['Slim, 6.5 mm or less', { ranges: { diameter: [0, 6.5] } }],
-      ['Short, 50 mm or less', { ranges: { length: [0, 50] } }],
-      ['Swiss Point', { facets: { points: ['Swiss Point'] } }],
+      ['Short, 47 mm or less', { ranges: { length: [0, 47] } }],
+      ['95% tungsten or more', { facets: { tungsten: ['95%', '97.5%'] } }],
     ],
   },
   shot: {
     label: 'Shot',
+    marker: 'diamonds',
     title: (n) => `Shot Turbo Point: ${n} to try`,
     intro: 'Every dart in Shot’s Turbo Point range, with points you can unscrew and swap. Drawn to the same scale as yours.',
     order: 'Shot’s own order',

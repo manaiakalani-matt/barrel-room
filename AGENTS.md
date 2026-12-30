@@ -28,7 +28,7 @@ python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles 
 | To change | Edit |
 | --- | --- |
 | A dart's specs, colour or sources | `data/darts.json` |
-| A dart for sale, its price or stock | `data/depot.json`, `data/shot.json` |
+| A dart for sale, its price or stock | `data/target.json`, `data/shot.json` |
 | A shop's name, intro or quick filters, or a new shop | `js/shops.js` |
 | Measuring, balance or similarity | `js/geometry.js` (pure, tested) |
 | A filter or sort | `FACETS`, `RANGES`, `SORTS` in `js/filters.js` (pure, tested) |
@@ -43,7 +43,7 @@ Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns
 
 `store.all()` is the owner's darts. `store.shop('shot')` is one shop's shelf, and `store.shop()` is every shop's. `store.get(id)` finds any dart. Each dart has `shelf` (`'mine'` or the shop's key) and `forSale`.
 
-Two darts, Zen Scallop and Zen Bomber, are in both shops. They have separate entries linked by `sameAs`. `store.shop()` and the map's All view keep only the cheaper one, and buying either takes both off the shelves.
+Target's shelf is, by the owner's choice, only tungsten darts with Swiss Points, and leaves out the ones they already own. Its prices are in US dollars. `cost(d)` in `js/util.js` writes a price with the rough New Zealand figure. Don't sort or compare prices between shops without converting: `d.price` is in the shop's own currency.
 
 Keep them apart: counts, "your collection" wording and closest matches all rely on `all()` meaning owned darts only. "I bought these" sets `owned` in the personal record, which moves a shop dart onto the rack at the chosen weight.
 

@@ -68,7 +68,8 @@ label input,label select,label textarea{margin-top:4px;font-weight:400}
 .nm{padding:18px 0 18px var(--pad);position:relative}
 .nm b{display:block;font-size:30px;line-height:1;font-weight:850;font-stretch:66%;text-wrap:balance}
 .nm span{font-weight:600;font-size:15px}
-.zone{position:relative;height:calc(var(--s)*9 + 34px);display:flex;align-items:center}
+/* Its height is fixed, so barrels off screen can be left undrawn without moving anything. */
+.zone{content-visibility:auto;position:relative;height:calc(var(--s)*9 + 34px);display:flex;align-items:center}
 .sp{pointer-events:none;display:flex;gap:22px;padding-right:18px;position:relative}
 .sp div{display:flex;flex-direction:column;align-items:flex-end}
 .sp b{font-size:26px;line-height:1.05;font-weight:800;font-stretch:72%;font-variant-numeric:tabular-nums}

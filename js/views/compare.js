@@ -3,7 +3,7 @@ import * as store from '../store.js';
 import { view, remember, togglePick, MAX_PICKS } from '../session.js';
 import { barrel, outlinePath } from '../barrel.js';
 import { diameterAt, widestAt, balancePoint, slimness, similarity, mostSimilar, describeDifference, hasSize } from '../geometry.js';
-import { esc, field, num, price, shortName, $, $$, redraw } from '../util.js';
+import { esc, field, num, cost, shortName, $, $$, redraw } from '../util.js';
 import { drawTray } from '../ui.js';
 import { SHOPS } from '../shops.js';
 
@@ -101,7 +101,7 @@ function say(a, b) {
 function table(darts) {
   const n = (get, unit, dp = 2, est) => ({ get, unit, dp, est });
   const rows = [
-    ['Price (NZD)', (d) => (d.forSale ? `${price(d.price)} at ${SHOPS[d.shelf].label}` : darts.some((x) => x.forSale) ? 'Yours' : null)],
+    ['Price', (d) => (d.forSale ? `${cost(d)} at ${SHOPS[d.shelf].label}` : darts.some((x) => x.forSale) ? 'Yours' : null)],
     ['Weight', n((d) => d.weight, 'g')], ['Length', n((d) => d.length, 'mm')], ['Widest', n((d) => d.diameter, 'mm')],
     ['Length ÷ width', n(slimness, '', 1)], ['Widest at', n(widestAt, 'mm', 1)], ['Balance point (est.)', n(balancePoint, 'mm', 1)],
     ['Tungsten', n((d) => d.tungsten, '%')], ['Grip level', n((d) => d.gripLevel, '/5')],
@@ -136,6 +136,7 @@ function empty(el, darts) {
       ['Something different', 'The dart for sale that is least like yours, beside your nearest', [near.at(-1).d, near.at(-1).m.dart]],
     ] : []),
     ['Five shapes, one range', 'Straight, torpedo, missile, scallop and bomb, all from Shot’s Zen range', ['straight', 'torpedo', 'missile', 'scallop', 'bomber'].map((k) => store.get(`shot-zen-${k}`)).filter(Boolean)],
+    ['One shape, three colours', 'Your Bolide 05 with Target’s Void and Envy versions', ['bolide-05', 'target-bolide-void-05', 'target-bolide-envy-05'].map(store.get).filter(Boolean)],
     ['The Bolide family', 'Five shapes from one range', all.filter((d) => d.range === 'Bolide').slice(0, 5)],
     ['Longest against shortest', 'The two extremes', [by('length', -1), by('length', 1)]],
     ['Slimmest against fattest', 'How much width you own', [by('diameter', 1), by('diameter', -1)]],

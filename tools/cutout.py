@@ -133,7 +133,7 @@ def main():
         img, prof, ratio, colours = cut(config[i], folder)
         if config[i].get("width"):  # large original: no need to ship more pixels than a phone shows
             img = img.resize((config[i]["width"], round(img.height * config[i]["width"] / img.width)), Image.LANCZOS)
-        shelf = config[i].get("shelf")  # "depot" or "shot" for a dart in a shop, nothing for the owner's
+        shelf = config[i].get("shelf")  # "target" or "shot" for a dart in a shop, nothing for the owner's
         if shelf:
             # Shop darts: only the outline and colours are public. The cut-out photo goes in private/,
             # which git ignores.

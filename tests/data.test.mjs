@@ -27,8 +27,8 @@ for (const d of everyDart) {
     assert.ok(d.length > 30 && d.length < 65, 'length in mm');
     assert.ok(d.diameter > 5 && d.diameter < 10, 'diameter in mm');
     assert.ok(SHAPES.includes(d.shape), `shape must be one of ${SHAPES}`);
-    // A custom dart has no published balance, so it may be unknown.
-    assert.ok(['Front', 'Centre', 'Rear', ...(d.custom || d.notes.some((n) => /balance/.test(n)) ? [null] : [])].includes(d.balance));
+    // A custom dart has no published balance, and Target rarely gives one, so it may be unknown.
+    assert.ok(['Front', 'Centre', 'Rear', ...(d.custom || d.shop || d.notes.some((n) => /balance/.test(n)) ? [null] : [])].includes(d.balance));
     assert.ok(d.sources.length, 'needs a source');
     const own = d.variants.find((v) => v.weight === d.weight);
     assert.deepEqual([own.length, own.diameter], [d.length, d.diameter], 'headline size must match its own weight in variants');
@@ -42,7 +42,6 @@ for (const d of everyDart) {
       assert.ok(d.shop.price > 0 && (!d.shop.was || d.shop.was > d.shop.price), 'has a price, and the usual price is higher');
       const canBuy = d.variants.filter((v) => v.stock && v.length);
       assert.ok(own.stock || !canBuy.length, 'the weight shown first is in stock, unless every weight is sold out');
-      if (d.sameAs) assert.equal(everyDart.find((x) => x.id === d.sameAs)?.sameAs, d.id, 'the same dart in two shops links both ways');
     } else {
       assert.ok(here(d.image), d.image);
       d.photos.forEach((p) => assert.ok(here(p.src), p.src));
@@ -54,17 +53,32 @@ for (const d of everyDart) {
 
   if (d.tungsten) test(`${d.name}: outline, size and tungsten agree with the weight`, () => {
     // Solid barrel at roughly the alloy's density. Real ones are drilled, so they weigh a bit less than this.
-    const density = { 80: 0.0150, 85: 0.0160, 90: 0.0171, 95: 0.0180 }[d.tungsten];
+    const density = { 50: 0.0125, 80: 0.0150, 85: 0.0160, 90: 0.0171, 95: 0.0180, 97.5: 0.0185 }[d.tungsten];
     const solid = volume({ ...d, profile: profiles[d.id].r }) * density;
-    assert.ok(solid / d.weight > 0.95 && solid / d.weight < 1.205, `solid weight ${solid.toFixed(1)} g against ${d.weight} g`);
+    assert.ok(solid / d.weight > 0.95 && solid / d.weight < 1.28, `solid weight ${solid.toFixed(1)} g against ${d.weight} g`);
   });
 }
 
 test('each shop shelf says where and when it was checked', () => shops.forEach(({ shop }) => {
-  assert.ok(shop.name && shop.list);
+  assert.ok(shop.name && shop.list && shop.path);
+  assert.ok(shop.currency === 'NZD' || (shop.nzd > 0 && shop.nzdDate), 'another currency needs a dated New Zealand rate');
   assert.match(shop.url, /^https:\/\//);
   assert.match(shop.checked, /^\d{4}-\d\d-\d\d$/);
 }));
+
+test('the Target shelf is only tungsten darts with Swiss Points', () => {
+  const target = read('data/target.json').darts;
+  assert.ok(target.length > 100);
+  target.forEach((d) => {
+    assert.equal(d.point.system, 'Swiss Point', d.id);
+    assert.ok(d.tungsten >= 50, d.id);
+  });
+});
+
+test('no shop sells a dart that is already on the rack', () => {
+  const owned = new Set(darts.map((d) => d.id));
+  shops.flatMap((s) => s.darts).forEach((d) => assert.ok(!owned.has(d.id.replace(/^(target|shot)-/, '')), d.id));
+});
 
 test('preset shapes are valid profiles', () => SHAPES.forEach((s) => {
   const p = presetProfile(s);

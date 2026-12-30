@@ -52,8 +52,12 @@ export function diameterAt(d, mm) {
 
 /** The outline without its grooves: the local maximum either side of each point. */
 export function envelope(profile, reach = 3) {
-  return profile.map((_, i) => Math.max(...profile.slice(Math.max(0, i - reach), i + reach + 1)));
+  // Remembered per profile, because matching a shelf against the rack asks for the same few thousands of times.
+  // Treat the result as read-only.
+  if (!envelopes.has(profile)) envelopes.set(profile, {});
+  return (envelopes.get(profile)[reach] ||= profile.map((_, i) => Math.max(...profile.slice(Math.max(0, i - reach), i + reach + 1))));
 }
+const envelopes = new WeakMap();
 
 /** Middle of the section within 1% of full width, in mm from the nose. */
 export function widestAt(d) {

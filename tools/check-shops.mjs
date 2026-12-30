@@ -2,6 +2,8 @@
 //   npm run check-shops                 every shop: show what changed and save it
 //   npm run check-shops -- shot         one shop
 //   npm run check-shops -- --dry        only show what changed
+// Shot's shop publishes a product list. Target's doesn't, so its shelf is skipped: see "Refreshing Target" in
+// docs/DATA.md.
 // It changes price, usual price, stock and the date checked, nothing else. Sizes and descriptions stay as reviewed.
 import { readFile, writeFile } from 'node:fs/promises';
 import { SHOPS } from '../js/shops.js';
@@ -17,6 +19,10 @@ for (const key of wanted.length ? wanted : Object.keys(SHOPS)) await check(key);
 async function check(key) {
   const file = new URL(`../data/${key}.json`, import.meta.url);
   const db = JSON.parse(await readFile(file, 'utf8'));
+  if (db.shop.path !== '/products/') {
+    console.log(`\n${db.shop.name}\n  Skipped: no public product list. Last checked ${db.shop.checked}. See docs/DATA.md.`);
+    return;
+  }
   const found = new Map();
   for (let page = 1; page < 10; page++) {
     const r = await fetch(`${db.shop.url}/collections/${db.shop.list}/products.json?limit=250&page=${page}`);

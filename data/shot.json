@@ -4,7 +4,8 @@
     "url": "https://shotdarts.co.nz",
     "list": "turbo-point-darts",
     "currency": "NZD",
-    "checked": "2026-12-30"
+    "checked": "2026-12-30",
+    "path": "/products/"
   },
   "darts": [
     {
@@ -3329,8 +3330,7 @@
           "url": "https://shotdarts.co.nz/products/zen-scallop-steel-tip-dart-set",
           "covers": "Sizes, stock, price, specs and description"
         }
-      ],
-      "sameAs": "zen-scallop"
+      ]
     },
     {
       "id": "shot-zen-straight",
@@ -3616,8 +3616,7 @@
           "url": "https://shotdarts.co.nz/products/zen-bomber-steel-tip-dart-set",
           "covers": "Sizes, stock, price, specs and description"
         }
-      ],
-      "sameAs": "zen-bomber"
+      ]
     },
     {
       "id": "shot-zen-missile",

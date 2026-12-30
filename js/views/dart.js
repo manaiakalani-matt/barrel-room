@@ -3,7 +3,7 @@ import * as store from '../store.js';
 import { view, remember } from '../session.js';
 import { barrel, outlinePath } from '../barrel.js';
 import { diameterAt, widestAt, balancePoint, slimness, mostSimilar, describeDifference, hasSize, envelope } from '../geometry.js';
-import { esc, field, num, mm, price, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
+import { esc, field, num, mm, price, cost, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
 import { pick, toast } from '../ui.js';
 import { openEditor } from './edit.js';
 import { SHOPS } from '../shops.js';
@@ -17,8 +17,7 @@ export function render(el, id) {
   const sized = hasSize(d);
   const sale = d.forSale;
   const all = sale ? store.shop(d.shelf) : store.all();
-  const buy = sale && safeUrl(`${store.shopInfo[d.seller].url}/products/${d.shop.handle}`);
-  const twin = sale && d.sameAs && store.get(d.sameAs);
+  const buy = sale && safeUrl(`${store.shopInfo[d.seller].url}${store.shopInfo[d.seller].path}${d.shop.handle}`);
   const i = all.findIndex((x) => x.id === id);
   const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
 
@@ -30,14 +29,13 @@ export function render(el, id) {
     ${d.summary ? `<p class="lede">${esc(d.summary)}</p>` : ''}
     <div id="stage"></div>
     ${sale ? `<div class="wts" role="group" aria-label="Weight">${d.variants.map((v) => `<button class="chip" data-w="${num(v.weight)}" aria-pressed="${v.weight === d.weight}" ${v.length ? '' : 'disabled'}>${num(v.weight)}g${v.length ? (v.stock ? '' : ' <i>sold out</i>') : ' <i>size not listed</i>'}</button>`).join('')}</div>` : ''}
-    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${SHOPS[d.seller].label}, ${price(d.price)}</a>` : ''}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
-    ${twin ? `<p style="margin-top:12px;font-weight:600">Also at <a id="twin" href="#dart-${esc(twin.id)}">${SHOPS[twin.seller].label} for ${price(twin.price)}</a>.</p>` : ''}
+    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${SHOPS[d.seller].label}, ${price(d.price, d.currency)}</a>` : ''}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
   </div></section>
   <div class="facts">
     <div><b>${num(d.weight)}<small> g</small></b><span>weight</span></div>
     <div><b>${num(d.length)}<small> mm</small></b><span>barrel length</span></div>
     <div><b>${num(d.diameter)}<small> mm</small></b><span>widest point</span></div>
-    ${sale ? `<div><b>${price(d.price)}</b><span>${d.soldOut ? 'NZD, sold out' : `NZD${d.was ? `, was ${price(d.was)}` : ', for the set'}`}</span></div>` : `<div><b>${num(d.tungsten)}<small> %</small></b><span>tungsten</span></div>`}
+    ${sale ? `<div><b>${price(d.price, d.currency)}</b><span>${[d.nzd ? `about NZ$${d.nzd}` : 'NZD', d.soldOut ? 'sold out' : d.was ? `was ${price(d.was, d.currency)}` : 'for the set'].join(', ')}</span></div>` : `<div><b>${num(d.tungsten)}<small> %</small></b><span>tungsten</span></div>`}
   </div>
   <div class="wrap">
     <div class="cols">
@@ -104,7 +102,7 @@ export function render(el, id) {
   $$('[data-w]', el).forEach((b) => { b.onclick = () => { view.weights[id] = +b.dataset.w; remember(); const y = scrollY; redraw(); scrollTo(0, y); $(`[data-w="${b.dataset.w}"]`, el)?.focus({ preventScroll: true }); }; });
   $('#edit', el)?.addEventListener('click', () => openEditor(id));
 
-  if (sized) $('#like', el).innerHTML = likeHtml(d, 'Closest in your collection', store.all(), 3) + likeHtml(d, sale ? 'Others like it in the shops' : 'Closest in the shops', store.shop().filter((x) => x.id !== d.sameAs), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
+  if (sized) $('#like', el).innerHTML = likeHtml(d, 'Closest in your collection', store.all(), 3) + likeHtml(d, sale ? 'Others like it in the shops' : 'Closest in the shops', store.shop(), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
   const family = () => { const f = $('#fam', el); if (!f) return;
     f.innerHTML = famHtml(d, f.clientWidth);
   };
@@ -159,7 +157,7 @@ function likeHtml(d, title, all, n) {
   const list = mostSimilar(d, all, n);
   if (!list.length) return '';
   return `<h2>${title}</h2><div class="like">${list.map(({ dart, score }) => `
-    <a href="#dart-${esc(dart.id)}" style="${field(dart)}"><b>${esc(shortName(dart))}</b><b class="pc">${score}%</b><p>${dart.forSale ? `${SHOPS[dart.shelf].label}, ${price(dart.price)}. ` : ''}${esc(cap(describeDifference(d, dart)))}</p></a>`).join('')}</div>`;
+    <a href="#dart-${esc(dart.id)}" style="${field(dart)}"><b>${esc(shortName(dart))}</b><b class="pc">${score}%</b><p>${dart.forSale ? `${SHOPS[dart.shelf].label}, ${cost(dart)}. ` : ''}${esc(cap(describeDifference(d, dart)))}</p></a>`).join('')}</div>`;
 }
 const cap = (s) => s && s[0].toUpperCase() + s.slice(1);
 
