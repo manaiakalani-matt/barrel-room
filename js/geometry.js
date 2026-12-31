@@ -107,6 +107,10 @@ export const FEEL = { length: 5, diameter: 0.6, weight: 2, outline: 0.7 };
 
 /** 0..100. 100 is the same barrel. Null if either dart has no published size. */
 export function similarity(a, b) {
+  const c = closeness(a, b);
+  return c === null ? null : Math.round(c);
+}
+function closeness(a, b) {
   if (!hasSize(a) || !hasSize(b)) return null;
   const terms = [
     (a.length - b.length) / FEEL.length,
@@ -115,17 +119,20 @@ export function similarity(a, b) {
     outlineGap(a, b) / FEEL.outline,
   ];
   const dist = Math.sqrt(terms.reduce((s, t) => s + t * t, 0) / terms.length);
-  return Math.round(100 * Math.exp(-0.7 * dist * dist));
+  return 100 * Math.exp(-0.7 * dist * dist);
 }
 
-export function mostSimilar(d, all, n = 3) {
+/** `anyWeight` tries every weight a shop dart comes in and returns it in the closest one. */
+export function mostSimilar(d, all, n = 3, { anyWeight = false } = {}) {
+  const each = (o) => (anyWeight && o.forSale ? [o, ...(o.variants || []).filter((v) => v.weight !== o.weight && hasSize(v)).map(({ weight, length, diameter }) => ({ ...o, weight, length, diameter }))] : [o]);
   return all
     // A shop's copy of the same dart isn't "like" it. The owner's own one is worth showing.
     .filter((o) => o.id !== d.id && hasSize(o) && !(o.forSale && (o.same || o.id) === (d.same || d.id)))
-    .map((o) => ({ dart: o, score: similarity(d, o) }))
-    .filter((x) => x.score !== null)
-    .sort((x, y) => y.score - x.score)
-    .slice(0, n);
+    .map((o) => each(o).map((dart) => ({ dart, close: closeness(d, dart) })).reduce((x, y) => (y.close > x.close ? y : x)))
+    .filter((x) => x.close !== null)
+    .sort((x, y) => y.close - x.close)
+    .slice(0, n)
+    .map(({ dart, close }) => ({ dart, score: Math.round(close) }));
 }
 
 /** Plain-English difference between two darts, from b's point of view. */

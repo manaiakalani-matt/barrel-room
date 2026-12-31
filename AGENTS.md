@@ -30,6 +30,7 @@ python3 tools/cutout.py --redraw                # redo only the drawings, from p
 | A dart's specs, colour or sources | `data/darts.json` |
 | A Target, Shot or Dart Depot dart | `data/target.json`, `data/shot.json`, `data/depot.json` |
 | A shop's name, intro or quick filters, or a new shop | `js/shops.js` |
+| "Most similar darts" | `js/similar.js`, on the dart page and on Compare with one dart picked |
 | Measuring, balance or similarity | `js/geometry.js` (pure, tested) |
 | A filter or sort | `FACETS`, `RANGES`, `SORTS` in `js/filters.js` (pure, tested) |
 | Life size | `js/scale.js` |
@@ -52,7 +53,7 @@ The Boys Rack (`boys`, tab name "Boys") isn't a shop, so it has `team: true` in 
 
 The app has no prices, stock or sale information, also by the owner's choice (a test checks this). `forSale` in the code only means "on a shop shelf, not owned".
 
-The owner's darts and the shops' are only shown together when `view.withMine` is on, which is the "Compare with my darts" switch (`mineSwitch()` and `bindMine()` in `js/ui.js`). It is off by default because the owner shares the site with friends. Anything new that sets a shop dart beside the owner's, or says "mine", must check it. Don't mention the owner's darts in shop data either.
+The owner's darts and the shops' are only shown together when `view.withMine` is on, which is the "Compare with my darts" switch (`mineSwitch()` and `bindMine()` in `js/ui.js`). It is off by default because the owner shares the site with friends. The exception is a "Mine" button, on the map and in `js/similar.js`: tapping it is asking. Anything new that sets a shop dart beside the owner's, or says "mine", must check it. Don't mention the owner's darts in shop data either.
 
 Keep them apart: counts, "my collection" wording and closest matches all rely on `all()` meaning owned darts only. "I bought these" sets `owned` in the personal record, which moves a shop dart onto the rack at the chosen weight.
 

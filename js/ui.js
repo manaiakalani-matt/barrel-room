@@ -31,7 +31,7 @@ export function drawTray() {
   badge.textContent = n;
   const tray = $('#tray');
   tray.hidden = !n || document.body.dataset.tab === 'compare';
-  tray.innerHTML = `<span><b>${n}</b> picked</span><button class="btn" id="trayClear">Clear</button><a class="btn solid" href="#compare">Compare</a>`;
+  tray.innerHTML = `<span><b>${n}</b> picked</span><button class="btn" id="trayClear">Clear</button><a class="btn solid" href="#compare">${n === 1 ? 'See similar' : 'Compare'}</a>`;
   $('#trayClear').onclick = () => { known.forEach(togglePick); drawTray(); document.dispatchEvent(new Event('picks')); };
 }
 /** The "Compare with my darts" switch. Put mineSwitch() in the page, then call bindMine(page). */

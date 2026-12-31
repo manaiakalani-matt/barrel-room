@@ -2,11 +2,12 @@
 import * as store from '../store.js';
 import { view, remember } from '../session.js';
 import { barrel, outlinePath } from '../barrel.js';
-import { diameterAt, widestAt, balancePoint, slimness, mostSimilar, describeDifference, hasSize, envelope } from '../geometry.js';
+import { diameterAt, widestAt, balancePoint, slimness, hasSize, envelope } from '../geometry.js';
 import { esc, field, num, mm, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
-import { pick, toast, mineSwitch, bindMine } from '../ui.js';
+import { pick, toast } from '../ui.js';
+import { similar } from '../similar.js';
 import { openEditor } from './edit.js';
-import { SHOPS, distinct } from '../shops.js';
+import { SHOPS } from '../shops.js';
 
 const SPAN = 54; // every dart page shows this many mm, so barrels stay comparable between pages
 let zoomed = false;
@@ -29,7 +30,7 @@ export function render(el, id) {
     ${d.summary ? `<p class="lede">${esc(d.summary)}</p>` : ''}
     <div id="stage"></div>
     ${sale ? `<div class="wts" role="group" aria-label="Weight">${d.variants.map((v) => `<button class="chip" data-w="${num(v.weight)}" aria-pressed="${v.weight === d.weight}" ${v.length ? '' : 'disabled'}>${num(v.weight)}g${v.length ? '' : ' <i>size not listed</i>'}</button>`).join('')}</div>` : ''}
-    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${esc(d.shop.name || SHOPS[d.seller].label)}</a>` : ''}${store.alsoAt(d).map((x) => `<a class="btn" href="#dart-${esc(x.id)}">Also ${SHOPS[x.shelf].team ? 'on' : 'at'} ${SHOPS[x.shelf].label}</a>`).join('')}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
+    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${esc(d.shop.name || SHOPS[d.seller].label)}</a>` : ''}${store.alsoAt(d).map((x) => `<a class="btn" href="#dart-${esc(x.id)}">Also ${SHOPS[x.shelf].team ? 'on' : 'at'} ${SHOPS[x.shelf].label}</a>`).join('')}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="near">Similar darts</button><button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
   </div></section>
   <div class="facts">
     <div><b>${num(d.weight)}<small> g</small></b><span>weight</span></div>
@@ -38,12 +39,12 @@ export function render(el, id) {
     <div><b>${num(d.tungsten)}<small> %</small></b><span>tungsten</span></div>
   </div>
   <div class="wrap">
+    ${sized ? '<section class="block" id="like" style="padding-top:32px"></section>' : ''}
     <div class="cols">
       <section><h2>Specs</h2><dl class="spec">${specs(d).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section>
       <div style="display:grid;gap:40px;align-content:start">
         ${d.gripZones?.length ? `<section><h2>The grip, front to back</h2><ul class="zones">${d.gripZones.map((z) => `<li><b>${esc(z.at)}</b>${esc(z.what)}</li>`).join('')}</ul></section>` : ''}
         ${sale ? '<section id="fam"></section>' : ''}
-        ${sized ? '<section id="like"></section>' : ''}
         ${!sale && d.variants?.length > 1 && sized ? '<section id="fam"></section>' : ''}
       </div>
     </div>
@@ -102,16 +103,15 @@ export function render(el, id) {
   $$('[data-w]', el).forEach((b) => { b.onclick = () => { view.weights[id] = +b.dataset.w; remember(); const y = scrollY; redraw(); scrollTo(0, y); $(`[data-w="${b.dataset.w}"]`, el)?.focus({ preventScroll: true }); }; });
   $('#edit', el)?.addEventListener('click', () => openEditor(id));
 
-  // A shop dart is only set beside the owner's when they ask for it.
-  if (sized) $('#like', el).innerHTML = (sale ? `<p style="margin-bottom:18px">${mineSwitch()}</p>` : '') + (!sale || view.withMine ? likeHtml(d, 'Closest in my collection', store.all(), 3) : '') + likeHtml(d, sale ? 'Others like it' : 'Closest on the other tabs', distinct(store.shop()), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
-  bindMine(el);
+  const twins = sized ? similar($('#like', el), d) : null;
+  $('#near', el)?.addEventListener('click', () => $('#like', el).scrollIntoView({ behavior: 'smooth' }));
   const family = () => { const f = $('#fam', el); if (!f) return;
     f.innerHTML = famHtml(d, f.clientWidth);
   };
   stage(); buttons(); family();
   gallery($('#gal', el), d);
   mineForm($('#mine', el), d);
-  return { resize: () => { stage(); family(); }, picks: buttons };
+  return { resize: () => { stage(); family(); twins?.resize(); }, picks: () => { buttons(); twins?.picks(); } };
 }
 
 function specs(d) {
@@ -154,14 +154,6 @@ function chartSvg(d, w, h) {
   const pts = r.map((v, i) => `${((i / (r.length - 1)) * w).toFixed(1)},${y(Math.max(lo, v * d.diameter)).toFixed(1)}`);
   return `<path d="M${pts.join('L')}L${w},${h}L0,${h}Z" fill="currentColor" opacity=".16"/><path d="M${pts.join('L')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`;
 }
-
-function likeHtml(d, title, all, n) {
-  const list = mostSimilar(d, all, n);
-  if (!list.length) return '';
-  return `<h2>${title}</h2><div class="like">${list.map(({ dart, score }) => `
-    <a href="#dart-${esc(dart.id)}" style="${field(dart)}"><b>${esc(shortName(dart))}</b><b class="pc">${score}%</b><p>${dart.forSale ? `${SHOPS[dart.shelf].label}. ` : ''}${esc(cap(describeDifference(d, dart)))}</p></a>`).join('')}</div>`;
-}
-const cap = (s) => s && s[0].toUpperCase() + s.slice(1);
 
 function famHtml(d, W) {
   const s = Math.max(2, (W - 62) / SPAN);

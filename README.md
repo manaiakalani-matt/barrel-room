@@ -14,7 +14,8 @@ This repository and the site are public. Every barrel is drawn, and the photos a
 - **Dart Depot:** all 85 steel tip darts with swappable points from [The Dart Depot](https://www.thedartdepot.co.nz) in New Zealand, from seven brands, with a filter for each point system (Swiss, Switch, Quick, Turbo and Ax). 47 of them are also on the rack, Target or Shot, and link to each other.
 - **The Boys Rack:** darts from any maker or shop, for the owner's darts mates. Each links to where it was found.
 - **Compare with my darts:** one switch, off to start with, so visitors see the shops' darts on their own. Turn it on and each of those shows how close it is to one of mine, the map adds my darts, and Compare offers sets that mix them in. It is remembered on that device.
-- **Dart page:** drag a caliper along the barrel, see its width profile, full specs, every weight it is sold in, its closest matches in the shops (and in my collection, with the switch on), my notes, and where each figure came from.
+- **Dart page:** drag a caliper along the barrel, see its width profile, full specs, every weight it is sold in, the darts most like it, my notes, and where each figure came from.
+- **Most similar darts:** open any dart and it suggests the closest barrels from every rack, or just one, in whichever weight matches best. Each is drawn to scale with the first dart's outline over the top. Pick one dart to compare and the same suggestions appear there.
 - **Compare:** up to five barrels at one scale, lined up by nose, middle, widest point or rear, or overlaid. One caliper reads them all, and a small map plots just those darts by length and width.
 - **Map:** length against diameter, to spot twins and gaps, for one tab, all of them, or my own darts.
 - **Add or correct a dart** in the app, with an optional web lookup when it runs inside Claude.

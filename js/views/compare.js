@@ -6,6 +6,7 @@ import { diameterAt, widestAt, balancePoint, slimness, similarity, mostSimilar, 
 import { esc, field, num, shortName, $, $$, redraw } from '../util.js';
 import { drawTray, mineSwitch, bindMine } from '../ui.js';
 import { SHOPS, distinct } from '../shops.js';
+import { similar } from '../similar.js';
 import { plot } from '../plot.js';
 
 const LINES = ['#e0301e', '#1f6fe5', '#12936a', '#b45ad9', '#e08a00'];
@@ -154,6 +155,7 @@ function table(darts) {
 }
 
 function empty(el, darts) {
+  const one = darts.length && hasSize(darts[0]) ? darts[0] : null; // suggest darts like it
   const all = store.all().filter(hasSize), shops = distinct([...all, ...store.shop()]).filter((d) => d.forSale && hasSize(d) && !SHOPS[d.shelf].team);
   const by = (list, k, dir) => [...list].sort((a, b) => (a[k] - b[k]) * dir)[0];
   const these = (...ids) => ids.map(store.get).filter(Boolean);
@@ -179,11 +181,12 @@ function empty(el, darts) {
     ['World champions', 'Phil Taylor, Raymond van Barneveld and Rob Cross', these('target-phil-taylor-9five-g11', 'target-raymond-van-barneveld-95k', 'target-rob-cross-95k')],
   ].filter((x) => new Set(x[2]).size > 1);
   el.innerHTML = `<div class="wrap" style="padding-block:24px 50px"><h1 style="font-size:clamp(34px,5vw,50px)">${darts.length ? `${esc(shortName(darts[0]))} against what?` : 'Pick two to five darts'}</h1>
-    <p class="soft" style="margin-top:8px">Tap + on any dart to choose your own, or start with one of these.</p>
-    <p style="margin-top:14px">${mineSwitch()}</p>
+    <p class="soft" style="margin-top:8px">${one ? 'Tap + on a suggestion to compare them, or + on any dart in the racks.' : 'Tap + on any dart to choose your own, or start with one of these.'}</p>
+    ${one ? '<section id="like" style="margin-top:24px"></section><h2 style="margin-top:34px">Or start with one of these</h2>' : `<p style="margin-top:14px">${mineSwitch()}</p>`}
     <div class="starts">${starts.map(([n, t, list], i) => `<button data-i="${i}" style="${field(list[0])}"><b>${n}</b>${list.map((d) => barrel(d, 3.6)).join('')}<span>${t}</span></button>`).join('')}</div>
     <p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px">${Object.entries(SHOPS).map(([k, s]) => `<a class="btn" href="#${k}">Choose from ${s.label}</a>`).join('')}<a class="btn" href="#rack">Choose from the rack</a></p></div>`;
   bindMine(el);
   $$('[data-i]', el).forEach((b) => { b.onclick = () => { view.picks = starts[b.dataset.i][2].map((d) => d.id); remember(); drawTray(); redraw(); }; });
-  return { resize() {}, picks() {} };
+  if (!one) return { resize() {}, picks() {} };
+  return { ...similar($('#like', el), one, { picked: redraw }), picks() {} };
 }

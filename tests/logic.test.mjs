@@ -33,6 +33,14 @@ test('similarity: identical is 100, symmetric, and falls with distance', () => {
   assert.ok(similarity(a, near) > similarity(a, far));
   assert.deepEqual(mostSimilar(a, [a, far, near]).map((x) => x.dart.id), ['b', 'c']);
 });
+test('a shop dart is suggested in its closest weight', () => {
+  const a = cyl({ weight: 25 }), size = { length: 50, diameter: 7 };
+  const shop = cyl({ id: 'b', weight: 21, forSale: true, variants: [{ weight: 21, ...size }, { weight: 25, ...size }, { weight: 27, length: null, diameter: null }] });
+  assert.equal(mostSimilar(a, [shop], 1, { anyWeight: true })[0].dart.weight, 25);
+  assert.equal(mostSimilar(a, [shop], 1, { anyWeight: true })[0].score, 100);
+  assert.equal(mostSimilar(a, [shop], 1)[0].dart.weight, 21);
+  assert.equal(mostSimilar(a, [{ ...shop, forSale: false }], 1, { anyWeight: true })[0].dart.weight, 21, 'an owned dart is the weight you have');
+});
 test('differences read as plain English', () => {
   assert.equal(describeDifference(cyl(), cyl({ length: 44, diameter: 7.5, weight: 22 })), '6 mm shorter, 0.5 mm fatter and 1 g lighter');
   assert.equal(describeDifference(cyl(), cyl()), 'the same length, width and weight');
