@@ -10,7 +10,7 @@
 //      lasting one and syncs between devices. See docs/ARCHITECTURE.md.
 import { presetProfile } from './geometry.js';
 import { view } from './session.js';
-import { SHOPS } from './shops.js';
+import { SHOPS, fill } from './shops.js';
 
 const KEY = 'barrel-room:mine';
 const COLLECTION = 'mine';
@@ -43,7 +43,7 @@ function build(base, rec) {
     const v = base.variants.find((x) => x.weight === view.weights[base.id] && x.length);
     if (v) Object.assign(d, { weight: v.weight, length: v.length, diameter: v.diameter });
   }
-  const p = profiles[base.id];
+  const p = profiles[base.id] || profiles[base.same];
   d.traced = !!p;
   d.drawing = p; // for js/barrel.js: a finer outline and the colour bands
   d.profile = p ? p.r : presetProfile(d.shape);
@@ -62,6 +62,8 @@ export function all() {
 export function shop(key) {
   return forSale.filter((b) => (!key || b.seller === key) && !mine[b.id]?.owned).map((b) => build(b, mine[b.id]));
 }
+/** The same dart in other shops. */
+export const alsoAt = (d) => shop().filter((x) => x.id !== d.id && x.shelf !== d.shelf && (x.same || x.id) === (d.same || d.id));
 export const get = (id) => all().find((d) => d.id === id) || shop().find((d) => d.id === id);
 
 /** Move a shop dart onto the owner's rack at the weight being viewed, or put it back. */
@@ -79,11 +81,12 @@ export async function init() {
     return r.json();
   }));
   library = a.darts;
+  const known = new Map([a, ...rest].flatMap((f) => f.darts || []).map((d) => [d.id, d]));
   profiles = { ...b };
   forSale = [];
   keys.forEach((k, i) => {
     shopInfo[k] = rest[i * 2].shop;
-    forSale.push(...rest[i * 2].darts.map((d) => ({ ...d, seller: k })));
+    forSale.push(...rest[i * 2].darts.map((d) => ({ ...fill(d, (id) => known.get(id)), seller: k })));
     Object.assign(profiles, rest[i * 2 + 1]);
   });
   try { mine = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { mine = {}; }

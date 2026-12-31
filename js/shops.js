@@ -1,6 +1,6 @@
-// The makers whose ranges can be browsed in the app. Each has its own tab (#target, #shot), its own data file
+// The shops that can be browsed in the app. Each has its own tab (#target, #shot, #depot), its own data file
 // (data/<key>.json and data/<key>-profiles.json) and its own filters (view[key] in js/session.js).
-// To add another: add an entry here, the two data files, and a tab in index.html.
+// To add another: add an entry here (with its own map marker, see js/plot.js), the two data files, and a tab in index.html.
 export const SHOPS = {
   target: {
     label: 'Target',
@@ -35,4 +35,41 @@ export const SHOPS = {
       ['95% tungsten', { facets: { tungsten: ['95%'] } }],
     ],
   },
+  depot: {
+    label: 'Dart Depot',
+    short: 'Depot', // where there isn't room for the label
+    marker: 'triangles',
+    title: (n) => `Dart Depot: ${n} to try`,
+    intro: 'Every steel tip dart at The Dart Depot with points you can unscrew and swap, whichever system they use. Some are on the Target and Shot tabs too. Every barrel is drawn to the same scale.',
+    order: 'Best sellers first',
+    quick: [
+      ['My shortlist', { fav: true }],
+      ['Swiss Point', { facets: { points: ['Swiss Point'] } }],
+      ['Switch Point', { facets: { points: ['Switch Point'] } }],
+      ['Quick Point', { facets: { points: ['Quick Point'] } }],
+      ['Turbo Point', { facets: { points: ['Turbo Point'] } }],
+      ['Ax Point', { facets: { points: ['Ax Point'] } }],
+      ['Comes in 23g', { facets: { weight: ['23g'] } }],
+      ['Slim, 6.5 mm or less', { ranges: { diameter: [0, 6.5] } }],
+      ['Short, 47 mm or less', { ranges: { length: [0, 47] } }],
+    ],
+  },
+};
+
+/**
+ * A shop can sell a dart that is already in the app. Its entry then has `same`, the id of that dart, and only what
+ * differs: the weights this shop sells, and a summary or notes if the original's wouldn't read right here.
+ * This fills in the rest. `find(id)` returns the original.
+ */
+export function fill(entry, find) {
+  if (!entry.same) return entry;
+  const o = find(entry.same), { weights, ...own } = entry;
+  const variants = o.variants.filter((v) => weights.includes(v.weight));
+  const { length, diameter, sku } = variants.find((v) => v.weight === own.weight);
+  return { ...o, length, diameter, sku, ...own, variants, sources: [...o.sources, ...own.sources] };
+}
+/** Leaves out a dart that is in the list twice because two shops sell it. The original stays. */
+export const distinct = (darts) => {
+  const ids = new Set(darts.map((d) => d.id));
+  return darts.filter((d) => !ids.has(d.same));
 };

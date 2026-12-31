@@ -120,7 +120,8 @@ export function similarity(a, b) {
 
 export function mostSimilar(d, all, n = 3) {
   return all
-    .filter((o) => o.id !== d.id && hasSize(o))
+    // A shop's copy of the same dart isn't "like" it. The owner's own one is worth showing.
+    .filter((o) => o.id !== d.id && hasSize(o) && !(o.forSale && (o.same || o.id) === (d.same || d.id)))
     .map((o) => ({ dart: o, score: similarity(d, o) }))
     .filter((x) => x.score !== null)
     .sort((x, y) => y.score - x.score)

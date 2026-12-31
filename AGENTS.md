@@ -18,7 +18,7 @@ Read this before changing anything. `docs/` has the detail.
 npm start             # serve on :8080
 npm test              # data checks and logic tests
 npm run build:private # private/site/, the files that differ in the owner's private copy
-npm run check-shops   # list darts that have joined or left Shot's Turbo Point range
+npm run check-shops   # list darts that have joined or left Shot's range or The Dart Depot
 python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles (needs Pillow and numpy)
 python3 tools/cutout.py --redraw                # redo only the drawings, from private/barrels/
 ```
@@ -28,7 +28,7 @@ python3 tools/cutout.py --redraw                # redo only the drawings, from p
 | To change | Edit |
 | --- | --- |
 | A dart's specs, colour or sources | `data/darts.json` |
-| A Target or Shot dart | `data/target.json`, `data/shot.json` |
+| A Target, Shot or Dart Depot dart | `data/target.json`, `data/shot.json`, `data/depot.json` |
 | A shop's name, intro or quick filters, or a new shop | `js/shops.js` |
 | Measuring, balance or similarity | `js/geometry.js` (pure, tested) |
 | A filter or sort | `FACETS`, `RANGES`, `SORTS` in `js/filters.js` (pure, tested) |
@@ -38,15 +38,19 @@ python3 tools/cutout.py --redraw                # redo only the drawings, from p
 | Saving and syncing | `js/store.js` |
 | A screen | `js/views/<name>.js` |
 
-Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns routing and decides when to redraw. The site opens on Target (`HOME`), by the owner's choice, and `#rack` is their own darts. The rack and both shop screens are the same view: `render(el, shelf)`, where shelf is `'mine'` or a key in `SHOPS`.
+Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns routing and decides when to redraw. The site opens on Target (`HOME`), by the owner's choice, and `#rack` is their own darts. The rack and the shop screens are the same view: `render(el, shelf)`, where shelf is `'mine'` or a key in `SHOPS`.
 
 ## Shelves
 
 `store.all()` is the owner's darts. `store.shop('shot')` is one shop's shelf, and `store.shop()` is every shop's. `store.get(id)` finds any dart. Each dart has `shelf` (`'mine'` or the shop's key) and `forSale`.
 
-Target's shelf is, by the owner's choice, only tungsten darts with Swiss Points, and leaves out the ones they already own. The app has no prices, stock or sale information, also by the owner's choice (a test checks this). `forSale` in the code only means "on a shop shelf, not owned".
+Target's shelf is, by the owner's choice, only tungsten darts with Swiss Points, and leaves out the ones they already own. Dart Depot's shelf is only darts with points that can be swapped, and doubles are fine there.
 
-The two are only shown together when `view.withMine` is on, which is the "Compare with my darts" switch (`mineSwitch()` and `bindMine()` in `js/ui.js`). It is off by default because the owner shares the site with friends. Anything new that sets a shop dart beside the owner's, or says "mine", must check it. Don't mention the owner's darts in shop data either.
+Where two shops sell the same dart, the second entry has `same` (the first one's id), and `fill()` in `js/shops.js` copies the rest when the app loads. Use `distinct()` for any list that mixes shops, or the dart will show twice. `store.alsoAt(d)` finds its copies, and `mostSimilar()` already leaves them out.
+
+The app has no prices, stock or sale information, also by the owner's choice (a test checks this). `forSale` in the code only means "on a shop shelf, not owned".
+
+The owner's darts and the shops' are only shown together when `view.withMine` is on, which is the "Compare with my darts" switch (`mineSwitch()` and `bindMine()` in `js/ui.js`). It is off by default because the owner shares the site with friends. Anything new that sets a shop dart beside the owner's, or says "mine", must check it. Don't mention the owner's darts in shop data either.
 
 Keep them apart: counts, "my collection" wording and closest matches all rely on `all()` meaning owned darts only. "I bought these" sets `owned` in the personal record, which moves a shop dart onto the rack at the chosen weight.
 

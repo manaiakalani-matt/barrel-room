@@ -1,0 +1,4439 @@
+{
+  "shop": {
+    "name": "The Dart Depot",
+    "url": "https://www.thedartdepot.co.nz",
+    "list": "darts",
+    "path": "/products/",
+    "checked": "2026-12-30"
+  },
+  "darts": [
+    {
+      "id": "depot-luke-littler-g1",
+      "listOrder": 6,
+      "same": "target-luke-littler-g1",
+      "weight": 23,
+      "weights": [
+        22,
+        23,
+        24
+      ],
+      "shop": {
+        "handle": "luke-littler-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/luke-littler-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-littler-loadout",
+      "listOrder": 9,
+      "same": "littler-loadout",
+      "weight": 23,
+      "weights": [
+        22,
+        23,
+        24
+      ],
+      "summary": "Long, straight and slim. The coloured grooves double as markers for finding the same grip every time.",
+      "shop": {
+        "handle": "luke-littler-loadout-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/luke-littler-loadout-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-nathan-aspinall-g2",
+      "listOrder": 11,
+      "same": "target-nathan-aspinall-g2",
+      "weight": 23,
+      "weights": [
+        22,
+        23,
+        24,
+        26
+      ],
+      "shop": {
+        "handle": "nathan-aspinall-g2-sp-95-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/nathan-aspinall-g2-sp-95-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-hydro-03",
+      "listOrder": 12,
+      "same": "hydro-03",
+      "weight": 26,
+      "weights": [
+        22,
+        24,
+        26
+      ],
+      "summary": "Slim for its weight. The extra grams go into length, not width.",
+      "shop": {
+        "handle": "hydro-sp03-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/hydro-sp03-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-hydro-01",
+      "listOrder": 15,
+      "same": "target-hydro-01",
+      "weight": 24,
+      "weights": [
+        22,
+        23,
+        24
+      ],
+      "summary": "The plainest Hydro, with its weight at the front.",
+      "shop": {
+        "handle": "hydro-sp01-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/hydro-sp01-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-josh-rock-g1",
+      "listOrder": 16,
+      "same": "target-josh-rock-g1",
+      "weight": 23,
+      "weights": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "shop": {
+        "handle": "josh-rock-g1-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/josh-rock-g1-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-exo-02",
+      "listOrder": 18,
+      "same": "target-exo-02",
+      "weight": 22,
+      "weights": [
+        22,
+        24
+      ],
+      "shop": {
+        "handle": "exo-sp02-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/exo-sp02-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-hydro-02",
+      "listOrder": 19,
+      "same": "target-hydro-02",
+      "weight": 21,
+      "weights": [
+        21,
+        23,
+        25
+      ],
+      "shop": {
+        "handle": "hydro-sp02-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/hydro-sp02-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-exo-01",
+      "listOrder": 21,
+      "same": "target-exo-01",
+      "weight": 23,
+      "weights": [
+        22,
+        23
+      ],
+      "shop": {
+        "handle": "exo-sp01-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/exo-sp01-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-luke-littler-nuke-fallout",
+      "listOrder": 23,
+      "same": "target-luke-littler-nuke-fallout",
+      "weight": 23,
+      "weights": [
+        22,
+        23,
+        24
+      ],
+      "notes": [],
+      "shop": {
+        "handle": "luke-littler-fallout-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/luke-littler-fallout-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-redux-01",
+      "listOrder": 24,
+      "same": "target-redux-01",
+      "weight": 23,
+      "weights": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "shop": {
+        "handle": "redux-sp01-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/redux-sp01-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-scott-williams-g2",
+      "listOrder": 26,
+      "same": "target-scott-williams-g2",
+      "weight": 23,
+      "weights": [
+        23,
+        25
+      ],
+      "shop": {
+        "handle": "scott-williams-g2-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/scott-williams-g2-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-nathan-aspinall-g1",
+      "listOrder": 28,
+      "same": "target-nathan-aspinall-g1",
+      "weight": 24,
+      "weights": [
+        24,
+        26
+      ],
+      "notes": [],
+      "shop": {
+        "handle": "nathan-aspinall-g1-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/nathan-aspinall-g1-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-bunting-gen5",
+      "listOrder": 29,
+      "same": "bunting-gen5",
+      "weight": 18,
+      "weights": [
+        18
+      ],
+      "summary": "The 18g version, for anyone who wants a light dart. Grippy at the front, smooth at the back.",
+      "notes": [],
+      "shop": {
+        "handle": "stephen-bunting-bullet-gen5-95-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/stephen-bunting-bullet-gen5-95-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-rob-cross-g1",
+      "listOrder": 31,
+      "same": "target-rob-cross-g1",
+      "weight": 21,
+      "weights": [
+        21,
+        23
+      ],
+      "summary": "Smooth, short, slim and plain. One of the gentlest grips here.",
+      "shop": {
+        "handle": "rob-cross-voltage-gen-1-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/rob-cross-voltage-gen-1-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-redux-03",
+      "listOrder": 32,
+      "same": "target-redux-03",
+      "weight": 22,
+      "weights": [
+        22,
+        24,
+        26
+      ],
+      "shop": {
+        "handle": "redux-sp03-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/redux-sp03-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-redux-02",
+      "listOrder": 35,
+      "same": "redux-02",
+      "weight": 23,
+      "weights": [
+        22,
+        23,
+        24
+      ],
+      "summary": "Short, fat and covered in chunky pixel cuts.",
+      "shop": {
+        "handle": "redux-sp02-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/redux-sp02-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-black-marque-pw2",
+      "listOrder": 36,
+      "same": "black-marque-pw2",
+      "weight": 22,
+      "weights": [
+        22,
+        24
+      ],
+      "summary": "Two snakes coil round the nose. Tan Phuay Wei won the CC1K grand final in 2022, and this is their second barrel.",
+      "shop": {
+        "handle": "black-marque-pw-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/black-marque-pw-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-scope-03",
+      "listOrder": 37,
+      "same": "target-scope-03",
+      "weight": 23,
+      "weights": [
+        23,
+        25
+      ],
+      "summary": "The short, fat Scope.",
+      "notes": [
+        "Length: The Dart Depot lists the 25g at 45 mm. Target lists 47 mm, so that is used."
+      ],
+      "shop": {
+        "handle": "scope-sp03-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/scope-sp03-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-price-blue-original",
+      "listOrder": 38,
+      "brand": "Red Dragon",
+      "name": "Gerwyn Price Blue Original",
+      "player": "Gerwyn Price",
+      "aliases": [
+        "The Iceman"
+      ],
+      "range": "Gerwyn Price",
+      "weight": 24,
+      "length": 50.8,
+      "diameter": 6.65,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Centre",
+      "nose": "Elliptical",
+      "gripLevel": 4,
+      "gripType": "Buttress grooves and wave milling",
+      "gripFeatures": [
+        "Buttress",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth rounded nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Pairs of blue grooves, then deep blue chevrons"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth taper with the logo"
+        }
+      ],
+      "finish": "Blue grooves, silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Nitro Flite, short",
+        "length": null,
+        "colour": "Blue"
+      },
+      "flight": {
+        "name": "Nitro Flite Blue",
+        "shape": "Not listed"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50.8,
+          "diameter": 6.45,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 50.8,
+          "diameter": 6.65,
+          "sku": null
+        },
+        {
+          "weight": 26,
+          "length": 50.8,
+          "diameter": 6.9,
+          "sku": null
+        }
+      ],
+      "summary": "The barrel Gerwyn Price won the World Championship with. Big blue chevrons mark the rear grip.",
+      "colour": {
+        "field": "#1a5fe0",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "gerwyn-price-blue-original-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/gerwyn-price-blue-original-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ],
+      "shortName": "Price Blue"
+    },
+    {
+      "id": "depot-bolide-void-03",
+      "listOrder": 39,
+      "same": "target-bolide-void-03",
+      "weight": 22,
+      "weights": [
+        22,
+        24,
+        26
+      ],
+      "shop": {
+        "handle": "bolide-void-sp03-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/bolide-void-sp03-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-bolide-void-01",
+      "listOrder": 40,
+      "same": "target-bolide-void-01",
+      "weight": 23,
+      "weights": [
+        23,
+        24,
+        25
+      ],
+      "shop": {
+        "handle": "bolide-void-sp01-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/bolide-void-sp01-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-buzz-02",
+      "listOrder": 41,
+      "same": "target-buzz-02",
+      "weight": 22,
+      "weights": [
+        22,
+        24,
+        26
+      ],
+      "shop": {
+        "handle": "buzz-sp02-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/buzz-sp02-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-clayton-hiraeth",
+      "listOrder": 44,
+      "brand": "Red Dragon",
+      "name": "Jonny Clayton Hiraeth",
+      "player": "Jonny Clayton",
+      "aliases": [
+        "The Ferret"
+      ],
+      "range": "Jonny Clayton",
+      "weight": 23,
+      "length": 50.8,
+      "diameter": 6.7,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripType": "Dual grooves",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Raw smooth cone with raised ridges"
+        },
+        {
+          "at": "Middle",
+          "what": "Milled band, then three red rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Milled band and a ridged tail"
+        }
+      ],
+      "finish": "Raw shot-blast, dark grey",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Switch Point",
+        "name": "Chain Pro",
+        "length": 37.5,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Nitro Flite, short",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Nitro Flite Kite",
+        "shape": "Kite"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50.8,
+          "diameter": 6.5,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 50.8,
+          "diameter": 6.7,
+          "sku": null
+        }
+      ],
+      "summary": "A raw, dark shot-blast finish with milled bands either side of three red rings.",
+      "colour": {
+        "field": "#5c1418",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "jonny-clayton-hiraeth-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/jonny-clayton-hiraeth-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ],
+      "shortName": "Hiraeth"
+    },
+    {
+      "id": "depot-bolide-envy-01",
+      "listOrder": 45,
+      "same": "target-bolide-envy-01",
+      "weight": 23,
+      "weights": [
+        23,
+        24,
+        25
+      ],
+      "shop": {
+        "handle": "bolide-envy-sp01-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/bolide-envy-sp01-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-buzz-01",
+      "listOrder": 46,
+      "same": "target-buzz-01",
+      "weight": 23,
+      "weights": [
+        23,
+        28
+      ],
+      "shop": {
+        "handle": "buzz-sp01-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/buzz-sp01-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-sable-01",
+      "listOrder": 49,
+      "brand": "Red Dragon",
+      "name": "Sable 01",
+      "shortName": "Sable 01",
+      "player": null,
+      "range": "Sable",
+      "weight": 24,
+      "length": 50.8,
+      "diameter": 6.85,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 4,
+      "gripLevelSource": "Red Dragon",
+      "gripType": "Radial, micro and V-grooves",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Bullet nose, then micro grooves between silver rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Deep V-grooves with silver tops"
+        },
+        {
+          "at": "Rear",
+          "what": "V-grooves, then a smooth tail"
+        }
+      ],
+      "finish": "Black onyx PVD, silver rings",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Nitro Flite",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Nitro Flite Black",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 21,
+          "length": 50.8,
+          "diameter": 6.6,
+          "sku": null
+        },
+        {
+          "weight": 22,
+          "length": 50.8,
+          "diameter": 6.6,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 50.8,
+          "diameter": 6.85,
+          "sku": null
+        }
+      ],
+      "summary": "The straight Sable: the same three grooves, spread evenly from front to back.",
+      "colour": {
+        "field": "#24272c",
+        "ink": "#ffffff",
+        "accent": "#c9ced6"
+      },
+      "shop": {
+        "handle": "sable-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/sable-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-mvg-signature-sp",
+      "listOrder": 50,
+      "brand": "Winmau",
+      "name": "MvG Signature",
+      "player": "Michael van Gerwen",
+      "aliases": [
+        "Mighty Mike"
+      ],
+      "range": "Michael van Gerwen",
+      "weight": 23,
+      "length": 53,
+      "diameter": 6.3,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripType": "Atom grip, shot blast",
+      "gripFeatures": [
+        "Atom",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Plain shot-blast nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Atom dots between silver rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Long plain shot-blast tail"
+        }
+      ],
+      "finish": "Shot-blast grey, silver rings",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth",
+        "length": 28,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Not listed",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "MvG",
+        "shape": "Not listed"
+      },
+      "gripLevelSource": "The Dart Depot",
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 53,
+          "diameter": 6.3,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 53,
+          "diameter": 6.3,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 53,
+          "diameter": 6.4,
+          "sku": null
+        }
+      ],
+      "summary": "The exact spec Michael van Gerwen throws, and as slim as 6.3 mm.",
+      "colour": {
+        "field": "#b4dc14",
+        "ink": "#131a02",
+        "accent": "#131a02"
+      },
+      "shop": {
+        "handle": "mvg-signature-edition-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/mvg-signature-edition-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ],
+      "shortName": "MvG Signature"
+    },
+    {
+      "id": "depot-bolide-void-04",
+      "listOrder": 52,
+      "same": "target-bolide-void-04",
+      "weight": 23,
+      "weights": [
+        23,
+        25
+      ],
+      "notes": [
+        "Size: The Dart Depot lists 53 mm long and up to 7.85 mm wide. Those don't fit the photo, so Target's sizes are used."
+      ],
+      "shop": {
+        "handle": "bolide-sp04-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/bolide-sp04-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-buzz-03",
+      "listOrder": 53,
+      "same": "target-buzz-03",
+      "weight": 23,
+      "weights": [
+        23,
+        25
+      ],
+      "shop": {
+        "handle": "buzz-sp03-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/buzz-sp03-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-zen-scallop",
+      "listOrder": 55,
+      "same": "shot-zen-scallop",
+      "weight": 23,
+      "weights": [
+        23,
+        24,
+        25
+      ],
+      "shop": {
+        "handle": "zen-scallop-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/zen-scallop-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-tata",
+      "listOrder": 56,
+      "same": "shot-tata",
+      "weight": 24,
+      "weights": [
+        24
+      ],
+      "summary": "Weighted at the back, which is rare. Made with Tata, who threw the first nine-darter on the DPNZ Pro Tour.",
+      "shop": {
+        "handle": "jonny-tata-turbo-point-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/jonny-tata-turbo-point-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-adrian-lewis-showdown",
+      "listOrder": 57,
+      "same": "target-adrian-lewis-showdown",
+      "weight": 23,
+      "weights": [
+        23,
+        25
+      ],
+      "shop": {
+        "handle": "adrian-lewis-showdown-sp-95-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/adrian-lewis-showdown-sp-95-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-mizu-01",
+      "listOrder": 58,
+      "same": "target-mizu-01",
+      "weight": 23,
+      "weights": [
+        23,
+        24
+      ],
+      "shop": {
+        "handle": "mizu-series-01-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/mizu-series-01-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-smith-series-2",
+      "listOrder": 60,
+      "same": "shot-smith-series-2",
+      "weight": 23,
+      "weights": [
+        23,
+        24,
+        25
+      ],
+      "shop": {
+        "handle": "michael-smith-series-ii-turbo-point-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/michael-smith-series-ii-turbo-point-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-zen-bomber",
+      "listOrder": 61,
+      "same": "shot-zen-bomber",
+      "weight": 23,
+      "weights": [
+        23,
+        24,
+        26
+      ],
+      "shop": {
+        "handle": "zen-bomber-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/zen-bomber-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-nx90-tapered",
+      "listOrder": 62,
+      "brand": "Harrows",
+      "name": "NX90 Tapered",
+      "shortName": "NX90",
+      "player": null,
+      "range": "NX",
+      "weight": 24,
+      "length": 50,
+      "diameter": 7.2,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Ringed, micro and scalloped cuts",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Plain cone, then rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Groups of micro rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Small scallops between rings, then a smooth tail"
+        }
+      ],
+      "finish": "Natural silver",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Quick Point",
+        "name": "Quick Point",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Supergrip, midi",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "NX90",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50,
+          "diameter": 6.9,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.2,
+          "sku": null
+        },
+        {
+          "weight": 26,
+          "length": 50,
+          "diameter": 7.4,
+          "sku": null
+        }
+      ],
+      "summary": "Plain bare tungsten with three kinds of cut, so there is somewhere to grip wherever you hold it.",
+      "colour": {
+        "field": "#e6d51c",
+        "ink": "#17170a",
+        "accent": "#3b3a05"
+      },
+      "shop": {
+        "handle": "nx90-quick-point-90-tungsten-darts"
+      },
+      "notes": [
+        "Width: The Dart Depot only lists a size for the 24g. The 22g and 26g are from Harrows."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/nx90-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        },
+        {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/nx90-tapered-90-steel-tip-darts-copy",
+          "covers": "The 22g and 26g widths"
+        }
+      ]
+    },
+    {
+      "id": "depot-searle-3",
+      "listOrder": 63,
+      "brand": "Harrows",
+      "name": "Ryan Searle Series 3",
+      "shortName": "Searle 3",
+      "player": "Ryan Searle",
+      "range": "Ryan Searle",
+      "weight": 23,
+      "length": 51,
+      "diameter": 6.8,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Front",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Skull milling, coarse blasting",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "A grid of tiny milled skulls"
+        },
+        {
+          "at": "Middle",
+          "what": "One big skull"
+        },
+        {
+          "at": "Rear",
+          "what": "Rough black with silver and red rings"
+        }
+      ],
+      "finish": "Black titanium nitride, red rings",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Quick Point",
+        "name": "Quick Point",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Carbon ST, midi",
+        "length": null,
+        "colour": "Red"
+      },
+      "flight": {
+        "name": "Heavy Metal Silika",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 51,
+          "diameter": 6.8,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 6.95,
+          "sku": null
+        },
+        {
+          "weight": 30,
+          "length": 51,
+          "diameter": 7.9,
+          "sku": null
+        },
+        {
+          "weight": 32,
+          "length": 51,
+          "diameter": 8.1,
+          "sku": null
+        }
+      ],
+      "summary": "The front grip is made of little skulls. Goes up to 32g, for people who like them heavy.",
+      "colour": {
+        "field": "#8f1218",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "ryan-searle-series-3-quick-point-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/ryan-searle-series-3-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-mizu-02",
+      "listOrder": 64,
+      "same": "target-mizu-02",
+      "weight": 23,
+      "weights": [
+        23,
+        24
+      ],
+      "shop": {
+        "handle": "mizu-series-02-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/mizu-series-02-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-polar",
+      "listOrder": 67,
+      "same": "shot-polar",
+      "weight": 23,
+      "weights": [
+        23,
+        24,
+        25
+      ],
+      "shop": {
+        "handle": "camo-polar-turbo-point-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/camo-polar-turbo-point-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-supergrip-tapered",
+      "listOrder": 68,
+      "brand": "Harrows",
+      "name": "Supergrip Tapered",
+      "shortName": "Supergrip",
+      "player": null,
+      "range": "Supergrip",
+      "weight": 24,
+      "length": 51,
+      "diameter": 7.05,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Deep single and double rings",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth bullet nose and a black band"
+        },
+        {
+          "at": "Middle",
+          "what": "Deep rings, some single and some in pairs"
+        },
+        {
+          "at": "Rear",
+          "what": "Rings all the way back"
+        }
+      ],
+      "finish": "Natural silver, matt black rings",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Quick Point",
+        "name": "Quick Point",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Supergrip, midi",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Supergrip",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 51,
+          "diameter": 6.8,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 7.05,
+          "sku": null
+        },
+        {
+          "weight": 26,
+          "length": 51,
+          "diameter": 7.3,
+          "sku": null
+        }
+      ],
+      "summary": "A Harrows classic with swappable points. Deep rings from one end to the other.",
+      "colour": {
+        "field": "#3a3d42",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "super-grip-4-quick-point-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/super-grip-4-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-van-veen-tour",
+      "listOrder": 69,
+      "brand": "Red Dragon",
+      "name": "Gian van Veen Tour Edition",
+      "shortName": "GvV Tour",
+      "player": "Gian van Veen",
+      "range": "Gian van Veen",
+      "weight": 21,
+      "length": 48.26,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 4,
+      "gripLevelSource": "Red Dragon",
+      "gripType": "Diamond-coated grooves",
+      "gripFeatures": [
+        "Diamond grit",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth silver nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Nine rough diamond-coated bands"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth, then two black rings"
+        }
+      ],
+      "finish": "Natural silver, diamond coating",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Groove Micro",
+        "length": 45,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Nitro Flite, short",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Nitro Flite Black",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 21,
+          "length": 48.26,
+          "diameter": 6.6,
+          "sku": null
+        }
+      ],
+      "summary": "The dart van Veen came through with. Only comes in 21g, with diamond-coated bands to hold on to.",
+      "colour": {
+        "field": "#54585f",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "gian-van-veen-tour-edition-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/gian-van-veen-tour-edition-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-group-o-02",
+      "listOrder": 73,
+      "same": "target-group-o-02",
+      "weight": 23,
+      "weights": [
+        21,
+        23,
+        25
+      ],
+      "shop": {
+        "handle": "group-o-02-sp-50-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/group-o-02-sp-50-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-charlie-manby",
+      "listOrder": 74,
+      "same": "target-charlie-manby",
+      "weight": 23,
+      "weights": [
+        23,
+        25
+      ],
+      "shop": {
+        "handle": "charlie-manby-95-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/charlie-manby-95-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-searle-geo",
+      "listOrder": 79,
+      "brand": "Harrows",
+      "name": "Ryan Searle Geo",
+      "shortName": "Searle Geo",
+      "player": "Ryan Searle",
+      "range": "Geo",
+      "weight": 24,
+      "length": 51,
+      "diameter": 7.05,
+      "tungsten": 90,
+      "shape": "Front-loaded",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Geo cuts, sandblasted",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rough ringed cone, then rows of geo cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "A skull"
+        },
+        {
+          "at": "Rear",
+          "what": "Black and silver geo cuts with red rings"
+        }
+      ],
+      "finish": "Black, silver and red",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Quick Point",
+        "name": "HM Grip",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Solo, midi",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Solo Heavy Metal (one piece)",
+        "shape": "No.2"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 7.05,
+          "sku": null
+        },
+        {
+          "weight": 26,
+          "length": 51,
+          "diameter": 7.3,
+          "sku": null
+        },
+        {
+          "weight": 30,
+          "length": 51,
+          "diameter": 8.0,
+          "sku": null
+        },
+        {
+          "weight": 32,
+          "length": 51,
+          "diameter": 8.2,
+          "sku": null
+        }
+      ],
+      "summary": "Heavy Metal's dart, skull and all. Comes as heavy as 32g.",
+      "colour": {
+        "field": "#7d1016",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "ryan-searle-geo-quick-point-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/ryan-searle-geo-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-van-veen-w-max",
+      "listOrder": 80,
+      "brand": "Winmau",
+      "name": "Gian van Veen W-Max",
+      "shortName": "GvV W-Max",
+      "player": "Gian van Veen",
+      "range": "Gian van Veen",
+      "weight": 23,
+      "length": 48.26,
+      "diameter": 6.75,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Winmau",
+      "gripType": "Diamond Fusion coating, ring grip",
+      "gripFeatures": [
+        "Diamond grit",
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth silver nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Eight blocks coated in diamond and crystal grit"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth, then gold-plated claw cuts"
+        }
+      ],
+      "finish": "Silver, gold-plated rear",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "GvV Custom",
+        "length": 45,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Fusion, short",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Gian van Veen",
+        "shape": "Standard"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 48.26,
+          "diameter": 6.6,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 48.26,
+          "diameter": 6.75,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 48.26,
+          "diameter": 6.9,
+          "sku": null
+        }
+      ],
+      "summary": "Real diamond dust stuck to the barrel, and real gold on the tail. The top van Veen.",
+      "colour": {
+        "field": "#c7a53c",
+        "ink": "#17130a",
+        "accent": "#4a3a08"
+      },
+      "shop": {
+        "handle": "gian-van-veen-w-max-switch-points-90-tungsten-darts"
+      },
+      "notes": [
+        "Width: The Dart Depot sells 22, 23 and 24g, but its table lists the same three widths for 23, 24 and 25g. Double Top Darts and Arrowheadz list them for 22, 23 and 24g, so that is used."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/gian-van-veen-w-max-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        },
+        {
+          "name": "Double Top Darts",
+          "url": "https://www.doubletopdartshop.com/products/winmau-gian-van-veen-w-max-switch-point-90-tungsten-steel-tip-darts",
+          "covers": "Widths"
+        },
+        {
+          "name": "Arrowheadz",
+          "url": "https://arrowheadz.co.uk/products/gvv-wmax",
+          "covers": "Widths"
+        }
+      ]
+    },
+    {
+      "id": "depot-guru",
+      "listOrder": 81,
+      "same": "shot-guru",
+      "weight": 22,
+      "weights": [
+        22
+      ],
+      "shop": {
+        "handle": "raymond-smith-guru-turbo-point-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/raymond-smith-guru-turbo-point-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-chaos-2",
+      "listOrder": 83,
+      "brand": "Target Japan",
+      "name": "Black Marque Chaos 2.0",
+      "shortName": "Chaos 2.0",
+      "player": null,
+      "range": "Black Marque",
+      "weight": 23,
+      "length": 45,
+      "diameter": 7.1,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Woven cuts, crossed lines",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Black cone, then silver lines that cross"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth band between silver rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Blocks of woven silver cuts"
+        }
+      ],
+      "finish": "Black PVD, silver cuts",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Nano",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "K-Flex, intermediate",
+        "length": 26,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "K-Flex (one piece)",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 21,
+          "length": 45,
+          "diameter": 6.8,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 45,
+          "diameter": 7.1,
+          "sku": null
+        }
+      ],
+      "summary": "A big silver X at the front and woven blocks at the back, on a short 45 mm barrel.",
+      "colour": {
+        "field": "#2c2f34",
+        "ink": "#ffffff",
+        "accent": "#cdb56a"
+      },
+      "shop": {
+        "handle": "black-marque-chaos-2-0-sp-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/black-marque-chaos-2-0-sp-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-pyro-g11",
+      "listOrder": 84,
+      "brand": "Target Japan",
+      "name": "Pyro Gen 11",
+      "shortName": "Pyro G11",
+      "player": "Mitsumasa Hoshino",
+      "range": "Pyro",
+      "weight": 22,
+      "length": 47,
+      "diameter": 7.4,
+      "tungsten": 90,
+      "shape": "Front-loaded",
+      "balance": "Front",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Flame scallops, rings",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Black flames over gold, with long scallops"
+        },
+        {
+          "at": "Middle",
+          "what": "Gold ridges to set your fingers against"
+        },
+        {
+          "at": "Rear",
+          "what": "Even black rings and small silver notches"
+        }
+      ],
+      "finish": "Gold flames, black and silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Nano",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "K-Flex",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "K-Flex (one piece)",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 47,
+          "diameter": 7.4,
+          "sku": null
+        }
+      ],
+      "summary": "Painted like a hot rod. The gold and black flames run right down to the point.",
+      "colour": {
+        "field": "#b8963a",
+        "ink": "#17130a",
+        "accent": "#3f2f04"
+      },
+      "shop": {
+        "handle": "pyro-gen-11-sp-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/pyro-gen-11-sp-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-price-rd-ultra",
+      "listOrder": 86,
+      "brand": "Red Dragon",
+      "name": "Gerwyn Price RD-Ultra",
+      "shortName": "Price Ultra",
+      "player": "Gerwyn Price",
+      "range": "Gerwyn Price",
+      "weight": 23,
+      "length": 50.8,
+      "diameter": 6.46,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 4,
+      "gripLevelSource": "Red Dragon",
+      "gripType": "Precision milling",
+      "gripFeatures": [
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long black nose, then ice-cut blocks"
+        },
+        {
+          "at": "Middle",
+          "what": "More ice-cut blocks"
+        },
+        {
+          "at": "Rear",
+          "what": "Two blue chevrons and a smooth tail"
+        }
+      ],
+      "finish": "Black onyx, silver and blue",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth, 30 and 40 mm",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Nitro Tech, intermediate",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Nitro Flite Iceman",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50.8,
+          "diameter": 6.46,
+          "sku": null
+        }
+      ],
+      "summary": "Price's barrel cut again with a pattern like chipped ice, in one weight only.",
+      "colour": {
+        "field": "#1d3fb0",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "gerwyn-price-rd-ultra-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/gerwyn-price-rd-ultra-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-mvg-ts-pro",
+      "listOrder": 88,
+      "brand": "Winmau",
+      "name": "MvG TS-PRO",
+      "shortName": "MvG TS-PRO",
+      "player": "Michael van Gerwen",
+      "range": "Michael van Gerwen",
+      "weight": 23,
+      "length": 53,
+      "diameter": 6.3,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Winmau",
+      "gripType": "Astra grip",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth grey nose, then Astra dots"
+        },
+        {
+          "at": "Middle",
+          "what": "Silver rings and his logo"
+        },
+        {
+          "at": "Rear",
+          "what": "More dots, then a long smooth tail"
+        }
+      ],
+      "finish": "Shot-blast grey, silver detail",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth",
+        "length": 28,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Fusion, short",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Fusion Plain (one piece)",
+        "shape": "No.2"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 53,
+          "diameter": 6.3,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 53,
+          "diameter": 6.4,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 53,
+          "diameter": 6.55,
+          "sku": null
+        }
+      ],
+      "summary": "The closest one here to what van Gerwen throws now, with sharper dots than before.",
+      "colour": {
+        "field": "#4a4d52",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "mvg-ts-pro-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/mvg-ts-pro-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-heta-4",
+      "listOrder": 89,
+      "brand": "Harrows",
+      "name": "Damon Heta Series 4",
+      "shortName": "Heta 4",
+      "player": "Damon Heta",
+      "range": "Damon Heta",
+      "weight": 23,
+      "length": 50,
+      "diameter": 6.8,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Ring cuts, blasted between",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Silver cone with five cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "Even rings, two of them red, then The Heat"
+        },
+        {
+          "at": "Rear",
+          "what": "Rings with rough patches between"
+        }
+      ],
+      "finish": "Blasted silver, red and black",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Quick Point",
+        "name": "Quick Point",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Alamo VS2, short",
+        "length": null,
+        "colour": "Red"
+      },
+      "flight": {
+        "name": "Damon Heta Silika",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 6.8,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7.1,
+          "sku": null
+        }
+      ],
+      "summary": "Heta won two Players Championships soon after switching to these.",
+      "colour": {
+        "field": "#c51f2a",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "damon-heta-series-4-quick-point-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/damon-heta-series-4-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-stephen-bunting-g5-void",
+      "listOrder": 91,
+      "same": "target-stephen-bunting-g5-void",
+      "weight": 23,
+      "weights": [
+        23,
+        25
+      ],
+      "summary": "Stephen Bunting's Gen 5 barrel in black. Grippy at the front, smooth at the back.",
+      "notes": [],
+      "shop": {
+        "handle": "stephen-bunting-g5-void-sp-95-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/stephen-bunting-g5-void-sp-95-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-clayton-rd-adv",
+      "listOrder": 92,
+      "brand": "Red Dragon",
+      "name": "Jonny Clayton RD-ADV",
+      "shortName": "Clayton ADV",
+      "player": "Jonny Clayton",
+      "range": "Jonny Clayton",
+      "weight": 23,
+      "length": 50.8,
+      "diameter": 6.8,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Red Dragon",
+      "gripType": "Dual grooves",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "A taper on top of the taper, to stop darts knocking each other"
+        },
+        {
+          "at": "Middle",
+          "what": "Paired grooves all the way along"
+        },
+        {
+          "at": "Rear",
+          "what": "Four red rings, then a smooth tail"
+        }
+      ],
+      "finish": "Dark grey, red rings",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Switch Point",
+        "name": "Chain Pro",
+        "length": 37.5,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Nitro Tech",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Jonny Clayton",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 21,
+          "length": 50.8,
+          "diameter": 6.5,
+          "sku": null
+        },
+        {
+          "weight": 22,
+          "length": 50.8,
+          "diameter": 6.6,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 50.8,
+          "diameter": 6.8,
+          "sku": null
+        }
+      ],
+      "summary": "The barrel Jonny Clayton won a World Cup and a Premier League with. The extra-thin nose is there to stop deflections.",
+      "colour": {
+        "field": "#8c1a1f",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "jonny-clayton-rd-adv-switch-points-90-tungsten-darts"
+      },
+      "notes": [
+        "Width: The Dart Depot sells 21g but lists no size for it. All widths are from Wasa Dart Shop. The Dart Depot says 6.7 mm for the 23g.",
+        "Points: The Dart Depot's box list says Chain Pro 37.5 mm. Other shops say smooth black 40 mm."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/jonny-clayton-rd-adv-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        },
+        {
+          "name": "Wasa Dart Shop",
+          "url": "https://wasadartshop.com/products/jonny-clayton-rd-adv",
+          "covers": "Widths"
+        }
+      ]
+    },
+    {
+      "id": "depot-mvg-w-max",
+      "listOrder": 93,
+      "brand": "Winmau",
+      "name": "MvG W-Max",
+      "shortName": "MvG W-Max",
+      "player": "Michael van Gerwen",
+      "range": "Michael van Gerwen",
+      "weight": 23,
+      "length": 53,
+      "diameter": 6.35,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Winmau",
+      "gripType": "Astra milling",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long smooth nose, then silver Astra dots"
+        },
+        {
+          "at": "Middle",
+          "what": "His logo in gold, then more dots"
+        },
+        {
+          "at": "Rear",
+          "what": "Pairs of gold rings, dots and a smooth tail"
+        }
+      ],
+      "finish": "Black onyx, silver and gold",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth",
+        "length": 28,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Fusion, short",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "MvG",
+        "shape": "Standard"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 53,
+          "diameter": 6.2,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 53,
+          "diameter": 6.35,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 53,
+          "diameter": 6.5,
+          "sku": null
+        }
+      ],
+      "summary": "Van Gerwen's long, thin shape in black and gold, to match his shirt. Only 6.2 mm wide in 22g.",
+      "colour": {
+        "field": "#1f2226",
+        "ink": "#ffffff",
+        "accent": "#d8b64a"
+      },
+      "shop": {
+        "handle": "mvg-w-max-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/mvg-w-max-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-black-marque-eclipse",
+      "listOrder": 94,
+      "same": "black-marque-eclipse",
+      "weight": 23,
+      "weights": [
+        23,
+        25
+      ],
+      "summary": "Moon-shaped cut-outs up front and arrow cuts behind.",
+      "shop": {
+        "handle": "black-marque-eclipse-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/black-marque-eclipse-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-torrent-parallel",
+      "listOrder": 96,
+      "brand": "Harrows",
+      "name": "Torrent Parallel",
+      "shortName": "Torrent Parallel",
+      "player": null,
+      "range": "Torrent",
+      "weight": 23,
+      "length": 51,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": null,
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Isogrip milling",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Shiny bullet nose, then angled cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "A band with the logo between rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Angled cuts, then wide silver rings"
+        }
+      ],
+      "finish": "Blasted black and raw silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Quick Point",
+        "name": "Quick Point",
+        "length": 26,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Solo, midi",
+        "length": null,
+        "colour": "Jade"
+      },
+      "flight": {
+        "name": "Solo Jade (one piece)",
+        "shape": "No.6"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 51,
+          "diameter": 6.6,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 51,
+          "diameter": 6.9,
+          "sku": null
+        }
+      ],
+      "summary": "The straight Torrent: the same rough and shiny blocks on an even, slim barrel.",
+      "colour": {
+        "field": "#0b7a5c",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "torrent-parallel-quick-point-90-tungsten-darts"
+      },
+      "notes": [
+        "Balance: The Dart Depot's description says the weight is even and its spec list says front-weighted, so it is left blank."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/torrent-parallel-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-clayton-rd-pro",
+      "listOrder": 97,
+      "brand": "Red Dragon",
+      "name": "Jonny Clayton RD-PRO",
+      "shortName": "Clayton Pro",
+      "player": "Jonny Clayton",
+      "range": "Jonny Clayton",
+      "weight": 23,
+      "length": 50.8,
+      "diameter": 6.7,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 4,
+      "gripLevelSource": "Red Dragon",
+      "gripType": "Micro-milled grooves, ring cuts",
+      "gripFeatures": [
+        "Milled",
+        "Micro-rings",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long taper with raised rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Micro cuts, then three red rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Rows of fine cuts and a smooth tail"
+        }
+      ],
+      "finish": "Black and silver, red rings",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Chain Pro",
+        "length": 37.5,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Nitro Flite, short",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Nitro Flite Kite",
+        "shape": "Kite"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50.8,
+          "diameter": 6.6,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 50.8,
+          "diameter": 6.7,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 50.8,
+          "diameter": 6.85,
+          "sku": null
+        }
+      ],
+      "summary": "Slims towards the point, with three grips packed together: micro grooves, rings and square cuts.",
+      "colour": {
+        "field": "#b3202a",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "jonny-clayton-rd-pro-switch-points-90-tungsten-darts"
+      },
+      "notes": [
+        "Shape: The Dart Depot's spec list says parallel. Its description and photo say tapered, so that is used."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/jonny-clayton-rd-pro-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-van-veen-ts-pro",
+      "listOrder": 98,
+      "brand": "Winmau",
+      "name": "Gian van Veen TS-PRO",
+      "shortName": "GvV TS-PRO",
+      "player": "Gian van Veen",
+      "range": "Gian van Veen",
+      "weight": 23,
+      "length": 48.26,
+      "diameter": 6.67,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Winmau",
+      "gripType": "Staggered cuts, micro grip",
+      "gripFeatures": [
+        "Milled",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth black nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Rows of staggered cuts with micro grip on top"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth, then gold-plated detail"
+        }
+      ],
+      "finish": "Black onyx PVD, silver and gold",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "GvV Custom",
+        "length": 45,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Fusion",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Fusion Black (one piece)",
+        "shape": "Standard"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 21,
+          "length": 48.26,
+          "diameter": 6.35,
+          "sku": null
+        },
+        {
+          "weight": 22,
+          "length": 48.26,
+          "diameter": 6.5,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 48.26,
+          "diameter": 6.67,
+          "sku": null
+        }
+      ],
+      "summary": "Two grips at once: big staggered blocks you can count, with fine grooves cut across them.",
+      "colour": {
+        "field": "#23262b",
+        "ink": "#ffffff",
+        "accent": "#d8b64a"
+      },
+      "shop": {
+        "handle": "gian-van-veen-ts-pro-switch-points-90-tungsten-darts"
+      },
+      "notes": [
+        "Width: The Dart Depot sells 21, 22 and 23g, but its table lists 23, 24 and 25g. The widths are from A-Z Darts. The Dart Depot says 6.75 mm for the 23g."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/gian-van-veen-ts-pro-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        },
+        {
+          "name": "A-Z Darts",
+          "url": "https://a-zdarts.com/products/winmau-gian-van-veen-ts-pro-switch-point-steel-tip-darts-22gm",
+          "covers": "Widths"
+        }
+      ]
+    },
+    {
+      "id": "depot-woodhouse-3",
+      "listOrder": 99,
+      "brand": "Harrows",
+      "name": "Luke Woodhouse Series 3",
+      "shortName": "Woodhouse 3",
+      "player": "Luke Woodhouse",
+      "range": "Luke Woodhouse",
+      "weight": 23,
+      "length": 51,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Shark cuts, six per ring",
+      "gripFeatures": [
+        "Shark",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rough grey nose, then shark-cut rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Fine silver rings"
+        },
+        {
+          "at": "Rear",
+          "what": "More shark cuts, then smooth with his logo"
+        }
+      ],
+      "finish": "Blasted silver, bronze grooves",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Quick Point",
+        "name": "Quick Point",
+        "length": 26,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Clear Carbon 360, short",
+        "length": null,
+        "colour": "Clear"
+      },
+      "flight": {
+        "name": "Woody Silika",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 51,
+          "diameter": 6.6,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 51,
+          "diameter": 6.85,
+          "sku": null
+        }
+      ],
+      "summary": "Bronze down in the grooves and rough silver on top, with shark cuts that catch your fingers.",
+      "colour": {
+        "field": "#9a4a1a",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "luke-woodhouse-series-3-quick-point-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/luke-woodhouse-series-3-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-sable-02",
+      "listOrder": 100,
+      "brand": "Red Dragon",
+      "name": "Sable 02",
+      "shortName": "Sable 02",
+      "player": null,
+      "range": "Sable",
+      "weight": 23,
+      "length": 50.8,
+      "diameter": 7.17,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": 4,
+      "gripLevelSource": "Red Dragon",
+      "gripType": "Radial, micro and V-grooves",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Cone, then fine micro grooves between silver rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Its widest point, with deep V-grooves"
+        },
+        {
+          "at": "Rear",
+          "what": "V-grooves and silver rings that get smaller"
+        }
+      ],
+      "finish": "Black onyx PVD, silver rings",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Nitro Flite",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Nitro Flite Black",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50.8,
+          "diameter": 7.17,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 50.8,
+          "diameter": 7.28,
+          "sku": null
+        }
+      ],
+      "summary": "The torpedo Sable, for holding it at the front. Three kinds of groove in one barrel.",
+      "colour": {
+        "field": "#24272c",
+        "ink": "#ffffff",
+        "accent": "#c9ced6"
+      },
+      "shop": {
+        "handle": "sable-02-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/sable-02-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-marvel-spider-man",
+      "listOrder": 101,
+      "same": "target-marvel-spider-man",
+      "weight": 22,
+      "weights": [
+        22
+      ],
+      "shop": {
+        "handle": "marvel-spider-man-sp-95-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/marvel-spider-man-sp-95-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-heta-geo",
+      "listOrder": 102,
+      "brand": "Harrows",
+      "name": "Damon Heta Geo",
+      "shortName": "Heta Geo",
+      "player": "Damon Heta",
+      "range": "Geo",
+      "weight": 23,
+      "length": 50,
+      "diameter": 6.9,
+      "tungsten": 90,
+      "shape": "Front-loaded",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Geo cuts, blasted front",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Ringed cone, then rough geo cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth panel that says The Heat"
+        },
+        {
+          "at": "Rear",
+          "what": "Shiny geo cuts between red rings"
+        }
+      ],
+      "finish": "Blasted silver, red rings",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Quick Point",
+        "name": "Micro Ridge",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Solo, midi",
+        "length": null,
+        "colour": "Red"
+      },
+      "flight": {
+        "name": "Solo Damon Heta (one piece)",
+        "shape": "No.2"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 6.9,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7.2,
+          "sku": null
+        }
+      ],
+      "summary": "Wide at the front, with a smooth panel in the middle of all that grip that says The Heat.",
+      "colour": {
+        "field": "#c0202b",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "damon-heta-geo-quick-point-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/damon-heta-geo-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-mvg-ts",
+      "listOrder": 103,
+      "brand": "Winmau",
+      "name": "MvG TS",
+      "shortName": "MvG TS",
+      "player": "Michael van Gerwen",
+      "range": "Michael van Gerwen",
+      "weight": 23,
+      "length": 53,
+      "diameter": 6.3,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Winmau",
+      "gripType": "Ring grip, radial grooves",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth grey nose, then soft rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth, with his logo"
+        },
+        {
+          "at": "Rear",
+          "what": "Soft rings, then three silver cuts at the tail"
+        }
+      ],
+      "finish": "Shot-blast grey",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth",
+        "length": 28,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Vecta, intermediate",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "MvG",
+        "shape": "Standard"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 21,
+          "length": 53,
+          "diameter": 6.25,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 53,
+          "diameter": 6.3,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 53,
+          "diameter": 6.5,
+          "sku": null
+        }
+      ],
+      "summary": "Van Gerwen's first Winmau dart, remade. The three cuts at the tail are his three world titles.",
+      "colour": {
+        "field": "#5a5d62",
+        "ink": "#ffffff",
+        "accent": "#c6e63a"
+      },
+      "shop": {
+        "handle": "mvg-ts-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/mvg-ts-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-shift",
+      "listOrder": 104,
+      "same": "target-shift",
+      "weight": 23,
+      "weights": [
+        23,
+        25
+      ],
+      "shop": {
+        "handle": "shift-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/shift-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-buntz-3",
+      "listOrder": 105,
+      "same": "shot-buntz-3",
+      "weight": 23,
+      "weights": [
+        23
+      ],
+      "summary": "The longest dart here at 55 mm, and one of the slimmest. Every set comes out of the coating a different colour.",
+      "shop": {
+        "handle": "stowe-buntz-3-0-turbo-point-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/stowe-buntz-3-0-turbo-point-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-the-legend-g10",
+      "listOrder": 106,
+      "same": "target-the-legend-g10",
+      "weight": 23,
+      "weights": [
+        23,
+        25
+      ],
+      "shop": {
+        "handle": "paul-lim-the-legend-g10-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/paul-lim-the-legend-g10-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-chizzy-3",
+      "listOrder": 108,
+      "brand": "Harrows",
+      "name": "Dave Chisnall Series 3",
+      "shortName": "Chizzy 3",
+      "player": "Dave Chisnall",
+      "range": "Dave Chisnall",
+      "weight": 23,
+      "length": 51,
+      "diameter": 6.4,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Rings, then micro cuts",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Two gold rings and wide smooth steps"
+        },
+        {
+          "at": "Middle",
+          "what": "Rings with gold between"
+        },
+        {
+          "at": "Rear",
+          "what": "Micro cuts, his name, and more micro cuts"
+        }
+      ],
+      "finish": "Black titanium nitride, gold rings",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Quick Point",
+        "name": "Quick Point",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Supergrip Carbon, midi",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Chizzy",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 51,
+          "diameter": 6.4,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 51,
+          "diameter": 6.7,
+          "sku": null
+        }
+      ],
+      "summary": "Won four tour titles within three months of coming out. Black, slim and even.",
+      "colour": {
+        "field": "#c99a1c",
+        "ink": "#17130a",
+        "accent": "#3f2f04"
+      },
+      "shop": {
+        "handle": "chizzy-series-3-quick-point-90-tungsten-darts"
+      },
+      "notes": [
+        "Width: The Dart Depot lists no size for the 25g. Premier Darts lists 6.7 mm."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/chizzy-series-3-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        },
+        {
+          "name": "Premier Darts",
+          "url": "https://premierdarts.co.uk/products/harrows-chizzy-series-3-90-tungsten-steel-tip-darts",
+          "covers": "The 25g width"
+        }
+      ]
+    },
+    {
+      "id": "depot-fornax-parallel",
+      "listOrder": 110,
+      "brand": "Winmau",
+      "name": "Fornax Parallel",
+      "shortName": "Fornax",
+      "player": null,
+      "range": "Fornax",
+      "weight": 24,
+      "length": 50.8,
+      "diameter": 6.65,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Winmau",
+      "gripType": "HexTech grip, round grooves",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose into the first black hexagon"
+        },
+        {
+          "at": "Middle",
+          "what": "A chain of black hexagons"
+        },
+        {
+          "at": "Rear",
+          "what": "Pairs of red rings, then a smooth tail"
+        }
+      ],
+      "finish": "Silver, black hexagons, red rings",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Wave and Smooth",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Fusion, short",
+        "length": null,
+        "colour": "Grey"
+      },
+      "flight": {
+        "name": "Fusion (one piece)",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50.8,
+          "diameter": 6.3,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 50.8,
+          "diameter": 6.65,
+          "sku": null
+        }
+      ],
+      "summary": "A chain of black hexagons, meant to look like stars lining up. Comes with two sets of points.",
+      "colour": {
+        "field": "#8e1b22",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "fornax-parallel-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/fornax-parallel-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-anderson-phase-6",
+      "listOrder": 112,
+      "brand": "Unicorn",
+      "name": "Gary Anderson Phase 6",
+      "shortName": "Anderson P6",
+      "player": "Gary Anderson",
+      "range": "Gary Anderson",
+      "weight": 23,
+      "length": 50.7,
+      "diameter": 7.2,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Square-cut rings",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth nose and two blue rings, one for each world title"
+        },
+        {
+          "at": "Middle",
+          "what": "Deep square rings, easing off"
+        },
+        {
+          "at": "Rear",
+          "what": "Faint rings, then a smooth signed tail"
+        }
+      ],
+      "finish": "Natural silver, blue rings",
+      "finishGroup": "Silver",
+      "point": {
+        "system": "Ax Point",
+        "name": "Ax Point",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Gripper 4",
+        "length": null,
+        "colour": "Blue and white"
+      },
+      "flight": {
+        "name": "Ultrafly Phase 6",
+        "shape": "AR2"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50.7,
+          "diameter": 7.2,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 50.7,
+          "diameter": 7.4,
+          "sku": null
+        }
+      ],
+      "summary": "A teardrop for front grippers, with a blue ring for each of Gary Anderson's two world titles.",
+      "colour": {
+        "field": "#1d4fb8",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "gary-anderson-phase-6-ax-point-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/gary-anderson-phase-6-ax-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-torrent-tapered",
+      "listOrder": 113,
+      "brand": "Harrows",
+      "name": "Torrent Tapered",
+      "shortName": "Torrent Tapered",
+      "player": null,
+      "range": "Torrent",
+      "weight": 23,
+      "length": 50,
+      "diameter": 7.3,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": null,
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Isogrip milling",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Slim cone, then blocks of angled cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "A band with the logo between rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Angled cuts, then a blasted tail with silver rings"
+        }
+      ],
+      "finish": "Blasted black and raw silver",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Quick Point",
+        "name": "Quick Point",
+        "length": 26,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Solo, midi",
+        "length": null,
+        "colour": "Jade"
+      },
+      "flight": {
+        "name": "Solo Jade (one piece)",
+        "shape": "No.6"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 7.3,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.4,
+          "sku": null
+        }
+      ],
+      "summary": "The curvy Torrent. It thins right down to the point, with rough and shiny blocks taking turns.",
+      "colour": {
+        "field": "#0b7a5c",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "torrent-tapered-quick-point-90-tungsten-darts"
+      },
+      "notes": [
+        "Size: The Dart Depot lists 51 mm and no width. Harrows lists 50 mm long, 7.3 mm wide at 23g and 7.4 mm at 24g, so that is used.",
+        "Balance: The Dart Depot's description says mid-balanced and its spec list says front-weighted, so it is left blank."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/torrent-tapered-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        },
+        {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/torrent-tapered-90-quick-point-darts",
+          "covers": "Length and widths"
+        }
+      ]
+    },
+    {
+      "id": "depot-marvel-hulk",
+      "listOrder": 114,
+      "same": "target-marvel-hulk",
+      "weight": 23,
+      "weights": [
+        23,
+        24,
+        25
+      ],
+      "shop": {
+        "handle": "marvel-hulk-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/marvel-hulk-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-nx-luxe-tapered",
+      "listOrder": 115,
+      "brand": "Harrows",
+      "name": "NX Luxe Tapered",
+      "shortName": "NX Luxe",
+      "player": null,
+      "range": "NX",
+      "weight": 23,
+      "length": 50,
+      "diameter": 7.2,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": null,
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Fine rings, crossed ribs",
+      "gripFeatures": [
+        "Milled",
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Dark cone with two gold bands"
+        },
+        {
+          "at": "Middle",
+          "what": "Rings with raised ribs that cross over"
+        },
+        {
+          "at": "Rear",
+          "what": "Fine rings and two more gold bands"
+        }
+      ],
+      "finish": "Grey, silver and gold",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Quick Point",
+        "name": "Quick Point",
+        "length": 26,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Solo, midi",
+        "length": null,
+        "colour": "Smoke"
+      },
+      "flight": {
+        "name": "Solo Smoke (one piece)",
+        "shape": "No.2"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50,
+          "diameter": 7.1,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 7.2,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 50,
+          "diameter": 7.35,
+          "sku": null
+        }
+      ],
+      "summary": "The dressed-up NX90, with gold bands and thin ribs that cross in the middle.",
+      "colour": {
+        "field": "#5b4a1e",
+        "ink": "#ffffff",
+        "accent": "#e9c45c"
+      },
+      "shop": {
+        "handle": "nx-luxe-tapered-quick-point-90-tungsten-darts"
+      },
+      "notes": [
+        "Balance: The Dart Depot's description says mid-balanced and its spec list says front-weighted, so it is left blank."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/nx-luxe-tapered-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-magpie",
+      "listOrder": 116,
+      "same": "shot-magpie",
+      "weight": 23,
+      "weights": [
+        23,
+        24
+      ],
+      "summary": "Willie O'Connor's slim, straight barrel in black and silver.",
+      "shop": {
+        "handle": "willie-oconnor-magpie-turbo-point-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/willie-oconnor-magpie-turbo-point-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-van-veen-ts",
+      "listOrder": 117,
+      "brand": "Winmau",
+      "name": "Gian van Veen TS",
+      "shortName": "GvV TS",
+      "player": "Gian van Veen",
+      "range": "Gian van Veen",
+      "weight": 23,
+      "length": 48.26,
+      "diameter": 6.75,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 3,
+      "gripLevelSource": "Winmau",
+      "gripType": "Re-machined micro grip",
+      "gripFeatures": [
+        "Micro-rings",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth black nose"
+        },
+        {
+          "at": "Middle",
+          "what": "Ten silver bands of micro grip"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth, then two gold-plated rings"
+        }
+      ],
+      "finish": "Black onyx PVD, silver and gold",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Smooth",
+        "length": 40,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Vecta, intermediate",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Gian van Veen",
+        "shape": "Standard"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 48.26,
+          "diameter": 6.75,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 48.26,
+          "diameter": 6.9,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 48.26,
+          "diameter": 6.92,
+          "sku": null
+        }
+      ],
+      "summary": "The simplest of the three van Veens: ten even bands of fine micro grip.",
+      "colour": {
+        "field": "#2b2e33",
+        "ink": "#ffffff",
+        "accent": "#d8b64a"
+      },
+      "shop": {
+        "handle": "gian-van-veen-ts-switch-points-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/gian-van-veen-ts-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-dragon-gen2",
+      "listOrder": 118,
+      "brand": "Target Japan",
+      "name": "Black Marque Dragon Gen 2",
+      "shortName": "Dragon G2",
+      "player": null,
+      "range": "Black Marque",
+      "weight": 23,
+      "length": 45,
+      "diameter": 7.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Scale cuts, twisted grooves",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Short cone, then big scale-shaped cut-outs"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth, with a gold dragon"
+        },
+        {
+          "at": "Rear",
+          "what": "Twisted grooves, like a rope"
+        }
+      ],
+      "finish": "Matt black PVD",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Nano",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "K-Flex, intermediate",
+        "length": 26,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "K-Flex (one piece)",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 45,
+          "diameter": 7.6,
+          "sku": null
+        }
+      ],
+      "summary": "Dragon scales cut into the front and a twisted tail behind. Short, wide and very black.",
+      "colour": {
+        "field": "#1c1e21",
+        "ink": "#ffffff",
+        "accent": "#cdb56a"
+      },
+      "shop": {
+        "handle": "black-marque-dragon-gen2-sp-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/black-marque-dragon-gen2-sp-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-pyro-g12",
+      "listOrder": 119,
+      "same": "target-pyro-g12",
+      "weight": 23,
+      "weights": [
+        23
+      ],
+      "shop": {
+        "handle": "pyro-g12-sp-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/pyro-g12-sp-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-wulfaz",
+      "listOrder": 121,
+      "same": "shot-wulfaz",
+      "weight": 23,
+      "weights": [
+        23,
+        24,
+        25
+      ],
+      "notes": [],
+      "shop": {
+        "handle": "goths-wulfaz-90-tungsten-darts"
+      },
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/goths-wulfaz-90-tungsten-darts",
+          "covers": "The weights this shop sells"
+        }
+      ]
+    },
+    {
+      "id": "depot-chizzy-4",
+      "listOrder": 122,
+      "brand": "Harrows",
+      "name": "Dave Chisnall Series 4",
+      "shortName": "Chizzy 4",
+      "player": "Dave Chisnall",
+      "range": "Dave Chisnall",
+      "weight": 24,
+      "length": 51,
+      "diameter": 6.75,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Sandblasted rings, geo cuts",
+      "gripFeatures": [
+        "Rings",
+        "Milled"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Very rough grey nose with even rings"
+        },
+        {
+          "at": "Middle",
+          "what": "Geo cuts, silver on black"
+        },
+        {
+          "at": "Rear",
+          "what": "Smooth logo band, geo cuts and a black tail"
+        }
+      ],
+      "finish": "Blasted grey front, black rear",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Quick Point",
+        "name": "Quick Point",
+        "length": 26,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Supergrip Carbon, midi",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Chizzy Silika",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 51,
+          "diameter": 6.4,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 6.75,
+          "sku": null
+        }
+      ],
+      "summary": "Half grey, half black. It is sandblasted from end to end, with geo cuts to push against at the back.",
+      "colour": {
+        "field": "#c9c21f",
+        "ink": "#17170a",
+        "accent": "#3b3a05"
+      },
+      "shop": {
+        "handle": "chizzy-series-4-quick-point-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/chizzy-series-4-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-armoured-3",
+      "listOrder": 123,
+      "brand": "Unicorn",
+      "name": "Armoured Style 3",
+      "shortName": "Armoured 3",
+      "player": null,
+      "range": "Armoured",
+      "weight": 23,
+      "length": 50.8,
+      "diameter": 6.4,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Rear",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Milled armour plates with sharkfin cuts",
+      "gripFeatures": [
+        "Milled",
+        "Shark"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Bare steel-coloured nose, then armour plates"
+        },
+        {
+          "at": "Middle",
+          "what": "A band of sharp sharkfin rings, then more plates"
+        },
+        {
+          "at": "Rear",
+          "what": "Plates all the way back, with the logo"
+        }
+      ],
+      "finish": "Rosso red PVD, black infill",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Ax Point",
+        "name": "Ax Point",
+        "length": 30,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Gripper",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Ultrafly Metallic",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50.8,
+          "diameter": 6.4,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 48.2,
+          "diameter": 6.9,
+          "sku": null
+        }
+      ],
+      "summary": "Plated like an armadillo, in copper red. One of the few here with its weight at the back.",
+      "colour": {
+        "field": "#a5522d",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "armoured-style-3-ax-point-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/armoured-style-3-ax-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-mizu-05",
+      "listOrder": 124,
+      "brand": "Target Japan",
+      "name": "Mizu Series 05",
+      "shortName": "Mizu 05",
+      "player": null,
+      "range": "Mizu",
+      "weight": 23,
+      "length": 46,
+      "diameter": 7.85,
+      "tungsten": 90,
+      "shape": "Scallop",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Beaded panels, rings",
+      "gripFeatures": [
+        "Rings",
+        "Dimples"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Short cone, then ring cuts with blue between"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth swell to its widest point"
+        },
+        {
+          "at": "Rear",
+          "what": "A long dip with beaded blue panels"
+        }
+      ],
+      "finish": "Metallic blue and silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Smooth",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "K-Flex, intermediate",
+        "length": null,
+        "colour": "Blue"
+      },
+      "flight": {
+        "name": "K-Flex Mizu (one piece)",
+        "shape": "Standard"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 46,
+          "diameter": 7.65,
+          "sku": null
+        },
+        {
+          "weight": 23,
+          "length": 46,
+          "diameter": 7.85,
+          "sku": null
+        }
+      ],
+      "summary": "The curviest Mizu. A long dip at the back shows your fingers where to sit.",
+      "colour": {
+        "field": "#1f66b5",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "mizu-series-05-sp-90-tungsten-darts"
+      },
+      "notes": [
+        "Size: The Dart Depot lists 52 mm and no width. Target lists 46 mm, and 7.65 or 7.85 mm wide. The photo matches Target, so that is used."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/mizu-series-05-sp-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        },
+        {
+          "name": "Target Darts",
+          "url": "https://www.targetdarts.com/eu/mizu-series-05-sp",
+          "covers": "Length and widths"
+        }
+      ]
+    },
+    {
+      "id": "depot-raptor-g7",
+      "listOrder": 125,
+      "brand": "Target Japan",
+      "name": "Raptor Gen 7",
+      "shortName": "Raptor G7",
+      "player": null,
+      "range": "Raptor",
+      "weight": 23,
+      "length": 44,
+      "diameter": 7.2,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": null,
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Fine rings and claw cuts",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings",
+        "Pixel"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Silver cone, then a ring of pixel grip"
+        },
+        {
+          "at": "Middle",
+          "what": "Four curved sections of fine rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Four sections of long claw-shaped cuts"
+        }
+      ],
+      "finish": "Rose gold and silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Nano",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "K-Flex",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "K-Flex (one piece)",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 44,
+          "diameter": 7.2,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 45,
+          "diameter": 7.4,
+          "sku": null
+        }
+      ],
+      "summary": "Short and wide, with claw marks at the back and fine rings at the front.",
+      "colour": {
+        "field": "#c98a5a",
+        "ink": "#1a0f06",
+        "accent": "#3a1f08"
+      },
+      "shop": {
+        "handle": "raptor-g7-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/raptor-g7-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-clayton-rd-ultra",
+      "listOrder": 126,
+      "brand": "Red Dragon",
+      "name": "Jonny Clayton RD-Ultra",
+      "shortName": "Clayton Ultra",
+      "player": "Jonny Clayton",
+      "range": "Jonny Clayton",
+      "weight": 22,
+      "length": 50.8,
+      "diameter": 6.55,
+      "tungsten": 90,
+      "shape": "Tapered",
+      "balance": "Centre",
+      "nose": "Rounded",
+      "gripLevel": 4,
+      "gripLevelSource": "Red Dragon",
+      "gripType": "Scalloped front, micro-milled rear",
+      "gripFeatures": [
+        "Milled",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Long curved nose with scalloped grooves"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth band with a dragon, between red rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Milled micro grip and silver rings"
+        }
+      ],
+      "finish": "Dark grey, black and red",
+      "finishGroup": "Black and silver",
+      "point": {
+        "system": "Switch Point",
+        "name": "Chain Pro",
+        "length": 37.5,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Nitro Flite, short",
+        "length": null,
+        "colour": ""
+      },
+      "flight": {
+        "name": "Nitro Flite Kite",
+        "shape": "Kite"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 22,
+          "length": 50.8,
+          "diameter": 6.55,
+          "sku": null
+        }
+      ],
+      "summary": "Clayton's two favourite grips on one barrel, with a dragon in the middle. 22g only.",
+      "colour": {
+        "field": "#9c1b22",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "jonny-clayton-rd-ultra-switch-points-90-tungsten-darts"
+      },
+      "notes": [
+        "Shape: The Dart Depot's spec list says parallel. The photo narrows a long way at the front, so it is filed under tapered here."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/jonny-clayton-rd-ultra-switch-points-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    },
+    {
+      "id": "depot-woodhouse-geo",
+      "listOrder": 127,
+      "brand": "Harrows",
+      "name": "Luke Woodhouse Geo",
+      "shortName": "Woodhouse Geo",
+      "player": "Luke Woodhouse",
+      "range": "Geo",
+      "weight": 23,
+      "length": 51,
+      "diameter": 6.6,
+      "tungsten": 90,
+      "shape": "Straight",
+      "balance": "Front",
+      "nose": "Rounded",
+      "gripLevel": null,
+      "gripType": "Geo cuts, blasted front",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Rough grey nose with rows of geo cuts"
+        },
+        {
+          "at": "Middle",
+          "what": "A smooth patch with his logo, outlined in copper"
+        },
+        {
+          "at": "Rear",
+          "what": "Shiny geo cuts between copper rings"
+        }
+      ],
+      "finish": "Blasted grey, silver and copper",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Quick Point",
+        "name": "Micro Ridge",
+        "length": 26,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "Solo, midi",
+        "length": null,
+        "colour": "Clear"
+      },
+      "flight": {
+        "name": "Solo Woodhouse (one piece)",
+        "shape": "No.2"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 51,
+          "diameter": 6.6,
+          "sku": null
+        },
+        {
+          "weight": 24,
+          "length": 51,
+          "diameter": 6.7,
+          "sku": null
+        }
+      ],
+      "summary": "Two darts in one: rough and grey where you hold it, bright silver and copper behind.",
+      "colour": {
+        "field": "#a4551c",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "shop": {
+        "handle": "luke-woodhouse-geo-quick-point-90-tungsten-darts"
+      },
+      "notes": [
+        "Width: The Dart Depot doesn't list one. Double Top Darts lists 6.6 mm at 23g and 6.7 mm at 24g."
+      ],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/luke-woodhouse-geo-quick-point-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        },
+        {
+          "name": "Double Top Darts",
+          "url": "https://www.doubletopdartshop.com/products/harrows-luke-woodhouse-geo-quick-point-90-tungsten-darts",
+          "covers": "Widths"
+        }
+      ]
+    },
+    {
+      "id": "depot-scream-g3",
+      "listOrder": 128,
+      "brand": "Target Japan",
+      "name": "Scream Gen 3",
+      "shortName": "Scream G3",
+      "player": null,
+      "range": "Scream",
+      "weight": 23,
+      "length": 50,
+      "diameter": 7.0,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": null,
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripType": "Interlocking blocks, rings",
+      "gripFeatures": [
+        "Milled",
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Gold studs on a long taper, like a watch strap"
+        },
+        {
+          "at": "Middle",
+          "what": "Smooth band between two navy rings"
+        },
+        {
+          "at": "Rear",
+          "what": "Gold rings with a raised ring to find by touch"
+        }
+      ],
+      "finish": "Gold and silver",
+      "finishGroup": "Colour",
+      "point": {
+        "system": "Swiss Point",
+        "name": "Nano",
+        "length": 30,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "K-Flex",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "K-Flex (one piece)",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": null,
+      "variants": [
+        {
+          "weight": 23,
+          "length": 50,
+          "diameter": 7.0,
+          "sku": null
+        },
+        {
+          "weight": 25,
+          "length": 50,
+          "diameter": 7.25,
+          "sku": null
+        }
+      ],
+      "summary": "Cut to look like the strap of a good watch, with one raised ring so your fingers can find their place.",
+      "colour": {
+        "field": "#c9ae4f",
+        "ink": "#17130a",
+        "accent": "#4a3a08"
+      },
+      "shop": {
+        "handle": "scream-g3-90-tungsten-darts"
+      },
+      "notes": [],
+      "sources": [
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/scream-g3-90-tungsten-darts",
+          "covers": "Sizes and description. Grip zones are described from its photos"
+        }
+      ]
+    }
+  ]
+}

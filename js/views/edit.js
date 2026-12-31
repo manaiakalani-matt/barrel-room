@@ -10,7 +10,7 @@ const COLOURS = [['#2357c5', '#ffffff'], ['#c4161f', '#ffffff'], ['#f5e100', '#1
 const FIELDS = {
   brand: ['Brand', 'text'], name: ['Name', 'text'], weight: ['Weight (g)', 'number', 10, 50], length: ['Barrel length (mm)', 'number', 20, 80], diameter: ['Widest point (mm)', 'number', 4, 14],
   tungsten: ['Tungsten (%)', 'number', 0, 100], shape: ['Shape', ['', ...SHAPES]], balance: ['Balance', ['', 'Front', 'Centre', 'Rear']], gripType: ['Grip', 'text'],
-  finish: ['Finish', 'text'], finishGroup: ['Finish colour', ['', 'Silver', 'Black', 'Black and silver', 'Colour']], pointSystem: ['Point system', ['', 'Fixed', 'Swiss Point', 'Switch Point', 'Other']], url: ['Product link', 'url'],
+  finish: ['Finish', 'text'], finishGroup: ['Finish colour', ['', 'Silver', 'Black', 'Black and silver', 'Colour']], pointSystem: ['Point system', ['', 'Fixed', 'Swiss Point', 'Quick Point', 'Switch Point', 'Turbo Point', 'Ax Point', 'Other']], url: ['Product link', 'url'],
 };
 let draft = null;
 window.claude?.hot?.snapshot?.(() => ({ draft: $('#dlg')?.open ? draft : null }));

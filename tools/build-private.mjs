@@ -14,12 +14,13 @@ async function shelf(file, folder, extra = () => {}) {
   await mkdir(new URL(`assets/${folder}/`, out), { recursive: true });
   const db = await read(`data/${file}.json`);
   for (const d of db.darts) {
+    if (d.same) continue; // it uses the original's picture
     await copyFile(new URL(`private/barrels/${d.id}.webp`, root), new URL(`assets/${folder}/${d.id}.webp`, out));
     d.image = `assets/${folder}/${d.id}.webp`;
     extra(d);
   }
   await writeFile(new URL(`data/${file}.json`, out), JSON.stringify(db, null, 2));
-  console.log(`${db.darts.length} cut-outs in assets/${folder}`);
+  console.log(`${db.darts.filter((d) => d.image).length} cut-outs in assets/${folder}`);
 }
 const photos = await read('private/photos.json');
 await shelf('darts', 'barrels', (d) => { if (photos[d.id]) d.photos = photos[d.id]; });

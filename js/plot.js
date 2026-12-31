@@ -2,6 +2,14 @@
 import { SHOPS } from './shops.js';
 import { esc, hex, num, shortName } from './util.js';
 
+const square = (x, y, r, paint, turn = '') => `<rect ${paint} x="${x - r * 0.9}" y="${y - r * 0.9}" width="${r * 1.8}" height="${r * 1.8}" rx="2"${turn}/>`;
+const MARKERS = {
+  circles: (x, y, r, paint) => `<circle ${paint} cx="${x}" cy="${y}" r="${r}"/>`,
+  squares: square,
+  diamonds: (x, y, r, paint) => square(x, y, r, paint, ` transform="rotate(45 ${x} ${y})"`),
+  triangles: (x, y, r, paint) => `<path ${paint} stroke-linejoin="round" d="M${x} ${y - r * 1.25}L${x + r * 1.15} ${y + r * 0.8}H${x - r * 1.15}Z"/>`,
+};
+
 /**
  * Darts by length (across) and width (up). Every dart needs a size. Each marker is a button with data-id.
  * `span` is the least the axes may cover in mm, so that near-identical darts don't look far apart.
@@ -34,7 +42,7 @@ export function plot(darts, { W, H, ghosts = false, chosen = null, span = [0, 0]
     const named = on || darts.length < 18 || clash < 12; // on a crowded map, drop the names that won't fit
     if (named) boxes.push(best);
     const r = on ? 13 : 9, paint = `class="dot" fill="${hex(d.colour?.field, '#5b6470')}" stroke="var(--ink)" stroke-width="${on ? 3 : 1.5}"`;
-    return `<g role="button" tabindex="0" data-id="${esc(d.id)}" aria-label="${esc(d.name)}: ${num(d.length)} by ${num(d.diameter)} mm"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/>${d.forSale ? `<rect ${paint} x="${x - r * 0.9}" y="${y - r * 0.9}" width="${r * 1.8}" height="${r * 1.8}" rx="2"${SHOPS[d.shelf].marker === 'diamonds' ? ` transform="rotate(45 ${x} ${y})"` : ''}/>` : `<circle ${paint} cx="${x}" cy="${y}" r="${r}"/>`}${named ? `<text x="${best[0] + 2}" y="${best[1] + 12}">${esc(n)}</text>` : ''}</g>`;
+    return `<g role="button" tabindex="0" data-id="${esc(d.id)}" aria-label="${esc(d.name)}: ${num(d.length)} by ${num(d.diameter)} mm"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/>${MARKERS[d.forSale ? SHOPS[d.shelf].marker : 'circles'](x, y, r, paint)}${named ? `<text x="${best[0] + 2}" y="${best[1] + 12}">${esc(n)}</text>` : ''}</g>`;
   }).join('');
   return `<svg width="${W}" height="${H}">${g}${dots}</svg>`;
 }

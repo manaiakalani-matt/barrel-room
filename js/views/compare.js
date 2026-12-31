@@ -5,7 +5,7 @@ import { barrel, outlinePath } from '../barrel.js';
 import { diameterAt, widestAt, balancePoint, slimness, similarity, mostSimilar, describeDifference, hasSize } from '../geometry.js';
 import { esc, field, num, shortName, $, $$, redraw } from '../util.js';
 import { drawTray, mineSwitch, bindMine } from '../ui.js';
-import { SHOPS } from '../shops.js';
+import { SHOPS, distinct } from '../shops.js';
 import { plot } from '../plot.js';
 
 const LINES = ['#e0301e', '#1f6fe5', '#12936a', '#b45ad9', '#e08a00'];
@@ -154,14 +154,14 @@ function table(darts) {
 }
 
 function empty(el, darts) {
-  const all = store.all().filter(hasSize), shops = store.shop().filter(hasSize);
+  const all = store.all().filter(hasSize), shops = distinct([...all, ...store.shop()]).filter((d) => d.forSale && hasSize(d));
   const by = (list, k, dir) => [...list].sort((a, b) => (a[k] - b[k]) * dir)[0];
   const these = (...ids) => ids.map(store.get).filter(Boolean);
   const near = !view.withMine ? [] : shops.map((d) => ({ d, m: mostSimilar(d, all, 1)[0] })).filter((x) => x.m).sort((a, b) => b.m.score - a.m.score);
   const starts = [
     ...(near.length > 1 ? [
-      ['Nearly the same', 'The Target or Shot dart closest to one of mine', [near[0].d, near[0].m.dart]],
-      ['Something different', 'The Target or Shot dart least like mine, beside my nearest', [near.at(-1).d, near.at(-1).m.dart]],
+      ['Nearly the same', 'The shop dart closest to one of mine', [near[0].d, near[0].m.dart]],
+      ['Something different', 'The shop dart least like mine, beside my nearest', [near.at(-1).d, near.at(-1).m.dart]],
     ] : []),
     ...(view.withMine ? [
       ['One shape, three colours', 'My Bolide 05 with Target’s Void and Envy versions', these('bolide-05', 'target-bolide-void-05', 'target-bolide-envy-05')],
@@ -173,8 +173,9 @@ function empty(el, darts) {
     ['Five shapes, one range', 'Straight, torpedo, missile, scallop and bomb, all from Shot’s Zen range', these('shot-zen-straight', 'shot-zen-torpedo', 'shot-zen-missile', 'shot-zen-scallop', 'shot-zen-bomber')],
     ['The Bolide family', 'Five shapes from Target’s Bolide Void range', these(...[1, 2, 3, 4, 5].map((n) => `target-bolide-void-0${n}`))],
     ['Luke Littler’s darts', 'The first Target dart beside the Nuke Fallout and the Edge', these('target-luke-littler-g1', 'target-luke-littler-nuke-fallout', 'target-luke-littler-edge')],
-    ['Longest and shortest', 'The two extremes from Target and Shot', [by(shops, 'length', -1), by(shops, 'length', 1)]],
-    ['Slimmest and fattest', 'The two extremes from Target and Shot', [by(shops, 'diameter', 1), by(shops, 'diameter', -1)]],
+    ['Three ways to swap a point', 'A Switch Point, a Quick Point and an Ax Point dart from Dart Depot', these('depot-sable-01', 'depot-torrent-parallel', 'depot-armoured-3')],
+    ['Longest and shortest', 'The two extremes from all three shops', [by(shops, 'length', -1), by(shops, 'length', 1)]],
+    ['Slimmest and fattest', 'The two extremes from all three shops', [by(shops, 'diameter', 1), by(shops, 'diameter', -1)]],
     ['World champions', 'Phil Taylor, Raymond van Barneveld and Rob Cross', these('target-phil-taylor-9five-g11', 'target-raymond-van-barneveld-95k', 'target-rob-cross-95k')],
   ].filter((x) => new Set(x[2]).size > 1);
   el.innerHTML = `<div class="wrap" style="padding-block:24px 50px"><h1 style="font-size:clamp(34px,5vw,50px)">${darts.length ? `${esc(shortName(darts[0]))} against what?` : 'Pick two to five darts'}</h1>

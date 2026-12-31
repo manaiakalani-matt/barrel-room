@@ -9,12 +9,13 @@ This repository and the site are public. They have no photos: every barrel is dr
 ## What it does
 
 - **Rack:** every barrel against one millimetre ruler. Search, filter by brand, weight, shape, balance, grip, finish, points, tungsten, length and diameter, and sort ten ways.
-- **Target:** the page the site opens on. 120 tungsten darts with Swiss Points from [Target Darts](https://www.targetdarts.com), at the same scale. Pick a weight to redraw the barrel at that size, shortlist it, or mark it as bought to move it to the rack. Each links to its page at Target. There are no prices or stock, by choice, and this project is not connected to either maker.
+- **Target:** the page the site opens on. 120 tungsten darts with Swiss Points from [Target Darts](https://www.targetdarts.com), at the same scale. Pick a weight to redraw the barrel at that size, shortlist it, or mark it as bought to move it to the rack. Each links to its page at Target. There are no prices or stock, by choice, and this project is not connected to any shop or maker.
 - **Shot:** the whole Turbo Point range from [Shot Darts](https://shotdarts.co.nz), 45 darts, plus the Zen Juji, with the same features and a filter for grip level.
-- **Compare with my darts:** one switch, off to start with, so visitors see Target's and Shot's darts on their own. Turn it on and each of those shows how close it is to one of mine, the map adds my darts, and Compare offers sets that mix them in. It is remembered on that device.
+- **Dart Depot:** all 85 steel tip darts with swappable points from [The Dart Depot](https://www.thedartdepot.co.nz) in New Zealand, from seven brands, with a filter for each point system (Swiss, Switch, Quick, Turbo and Ax). 47 of them are also on the rack, Target or Shot, and link to each other.
+- **Compare with my darts:** one switch, off to start with, so visitors see the shops' darts on their own. Turn it on and each of those shows how close it is to one of mine, the map adds my darts, and Compare offers sets that mix them in. It is remembered on that device.
 - **Dart page:** drag a caliper along the barrel, see its width profile, full specs, every weight it is sold in, its closest matches in the shops (and in my collection, with the switch on), my notes, and where each figure came from.
 - **Compare:** up to five barrels at one scale, lined up by nose, middle, widest point or rear, or overlaid. One caliper reads them all, and a small map plots just those darts by length and width.
-- **Map:** length against diameter, to spot twins and gaps, for either shop, both, or my own darts.
+- **Map:** length against diameter, to spot twins and gaps, for one shop, all three, or my own darts.
 - **Add or correct a dart** in the app, with an optional web lookup when it runs inside Claude.
 
 ## Run it
@@ -26,7 +27,7 @@ npm start        # http://localhost:8080 (any static server works)
 npm test         # Node 20 or newer
 ```
 
-`npm run check-shops` lists darts that have joined or left Shot's Turbo Point range. It can't do Target, whose shop has no public product list: see [Refreshing Target](docs/DATA.md#refreshing-target).
+`npm run check-shops` lists darts that have joined or left Shot's Turbo Point range or The Dart Depot's darts with swappable points. It can't do Target, whose shop has no public product list: see [Refreshing Target](docs/DATA.md#refreshing-target).
 
 It must be served over HTTP. Opening `index.html` as a file will not work, because it loads JavaScript modules and JSON.
 
@@ -38,8 +39,9 @@ It must be served over HTTP. Opening `index.html` as a file will not work, becau
 | `data/profiles.json` | Barrel outlines traced from photos (generated) |
 | `data/target.json`, `data/target-profiles.json` | The Target shelf, and its outlines and colours (generated) |
 | `data/shot.json`, `data/shot-profiles.json` | The same for the Shot shelf |
+| `data/depot.json`, `data/depot-profiles.json` | The same for the Dart Depot shelf. Darts that are already in the app only list what differs |
 | `js/` | The app, as plain JavaScript modules |
-| `tools/` | Photo tracing, a check for new Shot darts, and the build for the private copy |
+| `tools/` | Photo tracing, a check for new darts at Shot and Dart Depot, and the build for the private copy |
 | `AGENTS.md` | Working notes for developers and AI coding tools |
 | `docs/` | [Architecture](docs/ARCHITECTURE.md), [data](docs/DATA.md), [adding a dart](docs/ADDING-A-DART.md) |
 

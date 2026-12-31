@@ -6,7 +6,7 @@ import { diameterAt, widestAt, balancePoint, slimness, mostSimilar, describeDiff
 import { esc, field, num, mm, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
 import { pick, toast, mineSwitch, bindMine } from '../ui.js';
 import { openEditor } from './edit.js';
-import { SHOPS } from '../shops.js';
+import { SHOPS, distinct } from '../shops.js';
 
 const SPAN = 54; // every dart page shows this many mm, so barrels stay comparable between pages
 let zoomed = false;
@@ -29,7 +29,7 @@ export function render(el, id) {
     ${d.summary ? `<p class="lede">${esc(d.summary)}</p>` : ''}
     <div id="stage"></div>
     ${sale ? `<div class="wts" role="group" aria-label="Weight">${d.variants.map((v) => `<button class="chip" data-w="${num(v.weight)}" aria-pressed="${v.weight === d.weight}" ${v.length ? '' : 'disabled'}>${num(v.weight)}g${v.length ? '' : ' <i>size not listed</i>'}</button>`).join('')}</div>` : ''}
-    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${SHOPS[d.seller].label}</a>` : ''}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
+    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${SHOPS[d.seller].label}</a>` : ''}${store.alsoAt(d).map((x) => `<a class="btn" href="#dart-${esc(x.id)}">Also at ${SHOPS[x.shelf].label}</a>`).join('')}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
   </div></section>
   <div class="facts">
     <div><b>${num(d.weight)}<small> g</small></b><span>weight</span></div>
@@ -103,7 +103,7 @@ export function render(el, id) {
   $('#edit', el)?.addEventListener('click', () => openEditor(id));
 
   // A shop dart is only set beside the owner's when they ask for it.
-  if (sized) $('#like', el).innerHTML = (sale ? `<p style="margin-bottom:18px">${mineSwitch()}</p>` : '') + (!sale || view.withMine ? likeHtml(d, 'Closest in my collection', store.all(), 3) : '') + likeHtml(d, sale ? 'Others like it' : 'Closest from Target and Shot', store.shop(), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
+  if (sized) $('#like', el).innerHTML = (sale ? `<p style="margin-bottom:18px">${mineSwitch()}</p>` : '') + (!sale || view.withMine ? likeHtml(d, 'Closest in my collection', store.all(), 3) : '') + likeHtml(d, sale ? 'Others like it' : 'Closest in the shops', distinct(store.shop()), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
   bindMine(el);
   const family = () => { const f = $('#fam', el); if (!f) return;
     f.innerHTML = famHtml(d, f.clientWidth);

@@ -3,11 +3,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { SHAPES, SAMPLES, volume, presetProfile } from '../js/geometry.js';
-import { SHOPS } from '../js/shops.js';
+import { SHOPS, fill, distinct } from '../js/shops.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const { darts } = read('data/darts.json');
-const shops = Object.keys(SHOPS).map((k) => read(`data/${k}.json`));
+const files = Object.keys(SHOPS).map((k) => read(`data/${k}.json`));
+const known = new Map([...darts, ...files.flatMap((s) => s.darts)].map((d) => [d.id, d]));
+const shops = files.map((s) => ({ ...s, darts: s.darts.map((d) => fill(d, (id) => known.get(id))) }));
 const profiles = Object.assign({}, ...['', ...Object.keys(SHOPS).map((k) => `${k}-`)].map((k) => read(`data/${k}profiles.json`)));
 const everyDart = [...darts, ...shops.flatMap((s) => s.darts)];
 
@@ -43,7 +45,7 @@ for (const d of everyDart) {
     }
     // Photos stay out of this public repo. Every barrel is drawn from its outline and colours.
     assert.ok(!d.image && !d.photos, 'no photos in the public data');
-    const { r, e, at, c } = profiles[d.id];
+    const { r, e, at, c } = profiles[d.same || d.id];
     assert.ok(c.length > 1 && c.every((x) => /^#[0-9a-f]{6}$/.test(x)));
     assert.ok(at.length === c.length && at[0] === 0 && at.every((x, i) => !i || x > at[i - 1]) && at.at(-1) < 1000, 'bands run from nose to rear');
     assert.ok(e.length === 361 && Math.max(...e) === 1);
@@ -55,7 +57,7 @@ for (const d of everyDart) {
   if (d.tungsten) test(`${d.name}: outline, size and tungsten agree with the weight`, () => {
     // Solid barrel at roughly the alloy's density. Real ones are drilled, so they weigh a bit less than this.
     const density = { 50: 0.0125, 80: 0.0150, 85: 0.0160, 90: 0.0171, 95: 0.0180, 97.5: 0.0185 }[d.tungsten];
-    const solid = volume({ ...d, profile: profiles[d.id].r }) * density;
+    const solid = volume({ ...d, profile: profiles[d.same || d.id].r }) * density;
     assert.ok(solid / d.weight > 0.95 && solid / d.weight < 1.28, `solid weight ${solid.toFixed(1)} g against ${d.weight} g`);
   });
 }
@@ -75,10 +77,29 @@ test('the Target shelf is only tungsten darts with Swiss Points', () => {
   });
 });
 
-test('no shop sells a dart that is already on the rack', () => {
+test('no maker\'s shelf has a dart that is already on the rack', () => {
   const owned = new Set(darts.map((d) => d.id));
-  shops.flatMap((s) => s.darts).forEach((d) => assert.ok(!owned.has(d.id.replace(/^(target|shot)-/, '')), d.id));
+  ['target', 'shot'].flatMap((k) => read(`data/${k}.json`).darts).forEach((d) => assert.ok(!owned.has(d.id.replace(/^(target|shot)-/, '')), d.id));
 });
+
+test('the Dart Depot shelf is only darts whose points can be swapped', () => {
+  const depot = shops[Object.keys(SHOPS).indexOf('depot')].darts;
+  assert.ok(depot.length > 50);
+  depot.forEach((d) => {
+    assert.ok(['Swiss Point', 'Switch Point', 'Quick Point', 'Turbo Point', 'Ax Point'].includes(d.point.system), d.id);
+    assert.ok(d.tungsten >= 50, d.id);
+  });
+});
+
+test('a dart sold in two shops points at a full entry and sells weights it has', () => files.flatMap((s) => s.darts).filter((d) => d.same).forEach((d) => {
+  const o = known.get(d.same);
+  assert.ok(o && !o.same, `${d.id}: ${d.same} must be a full entry`);
+  assert.ok(!profiles[d.id], 'it uses the outline of the original');
+  assert.ok(d.weights.includes(d.weight) && d.weights.every((w) => o.variants.some((v) => v.weight === w && v.length)), d.id);
+  // Written for the owner's rack, so it would mention their other darts.
+  if (darts.includes(o)) assert.ok(d.summary, `${d.id} needs its own summary`);
+  assert.ok(!distinct([d, o]).includes(d));
+}));
 
 test('preset shapes are valid profiles', () => SHAPES.forEach((s) => {
   const p = presetProfile(s);

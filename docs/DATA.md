@@ -40,13 +40,13 @@ How far to trust them:
 
 ## The shop shelves
 
-`data/target.json` (Target Darts) and `data/shot.json` (Shot Darts) each hold `shop` (name, url, `path` before a product's address, `list` to look in for new darts, date `checked`) and `darts`. There are no prices or stock, because the owner doesn't want them in the app. A dart there has the same fields as in `darts.json`, with these differences:
+`data/target.json` (Target Darts), `data/shot.json` (Shot Darts) and `data/depot.json` (The Dart Depot) each hold `shop` (name, url, `path` before a product's address, `list` to look in for new darts, date `checked`) and `darts`. There are no prices or stock, because the owner doesn't want them in the app. A dart there has the same fields as in `darts.json`, with these differences:
 
 | Field | Meaning |
 | --- | --- |
 | `shop.handle` | The product's address at the shop: `<shop.url><shop.path><handle>` |
 | `variants[].length`, `diameter` | `null` if the shop sells that weight but lists no size for it. The app then won't draw it |
-| `listOrder` | The shop's own order when the darts were added |
+| `listOrder` | The shop's own order when the darts were added. Best sellers first for Dart Depot |
 
 Their outlines are in `data/<shop>-profiles.json`.
 
@@ -55,6 +55,29 @@ Sizes, tungsten and balance are the shop's. `shape` follows the shop's descripti
 Shot publishes a size table and spec list for every dart, so its shape, balance, grip level, points, stems and flights are all its own figures. Its size table and its weight options disagree for Goths Visara, and its product codes are muddled for Goths Wulfaz. Both are explained in `notes`.
 
 The Shot shelf is the Turbo Point range plus the Zen Juji, which the owner asked for. It has `Fixed` points.
+
+### What is on the Dart Depot shelf
+
+Every steel tip dart there on 30 December 2026 with points you can swap: 85 darts. They use Swiss Point (Target), Switch Point (Winmau and Red Dragon), Quick Point (Harrows), Turbo Point (Shot) and Ax Point (Unicorn). Darts that only mention one of those systems but have fixed points are left out.
+
+Sizes, balance and grip level are the shop's own tables, except:
+
+- It lists no size for six darts or some of their weights, and wrong ones for a few more. Those figures come from the maker or another shop, and `notes` on each dart says which.
+- `shape` follows the photo where the shop's spec list disagrees with its own description.
+
+Grip names, zones, finishes and summaries were written for this app from the photos and text.
+
+### Sold in two places
+
+47 of those 85 are already on the rack, Target or Shot. Their entries hold only what differs, and the app fills in the rest from the original, including its outline:
+
+| Field | Meaning |
+| --- | --- |
+| `same` | The id of the original, which must be a full entry |
+| `weights` | The weights this shop sells. The sizes come from the original |
+| `weight` | The one shown first |
+| `summary`, `notes` | Only if the original's would be wrong or odd here. Darts from the rack always need a new `summary` |
+| `sources` | Added to the original's |
 
 ### What is on the Target shelf
 
