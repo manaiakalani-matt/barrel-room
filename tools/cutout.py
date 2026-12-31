@@ -73,7 +73,8 @@ def cut(cfg, folder):
         im = straighten(im, cfg["angle"])
     else:
         w, h = im.size
-        im = im.crop((int(cfg["crop"][0] * w), 0, int(cfg["crop"][1] * w), h))
+        top, end = cfg.get("rows", [0, 1])  # to leave out words above or below the dart
+        im = im.crop((int(cfg["crop"][0] * w), int(top * h), int(cfg["crop"][1] * w), int(end * h)))
         im = im.rotate(cfg["rotate"], expand=True)
     if cfg.get("enlarge"):  # small photo: enlarge first so the edge is traced smoothly
         im = im.resize((im.width * cfg["enlarge"], im.height * cfg["enlarge"]), Image.LANCZOS)
@@ -176,7 +177,12 @@ def main():
             row = {"photoRatio": round(ratio, 3), "r": prof}
             img.save(CUTOUTS / f"{i}.webp", quality=90, method=6)
             print(f"{i:24s} {img.size}  length/diameter in photo = {ratio:.2f}")
-        files[path][i] = {"photoRatio": row["photoRatio"], "r": row["r"], **drawing(img)}
+        art = drawing(img)
+        if "logo" in config[i]:  # white lettering would become a silver band: carry on the colour before it
+            lo, hi = config[i]["logo"]
+            keep = [k for k, at in enumerate(art["at"]) if not lo <= at < hi]
+            art["at"], art["c"] = [art["at"][k] for k in keep], [art["c"][k] for k in keep]
+        files[path][i] = {"photoRatio": row["photoRatio"], "r": row["r"], **art}
     for path, data in files.items():
         write(path, data)
 

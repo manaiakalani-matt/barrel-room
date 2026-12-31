@@ -48,6 +48,8 @@ Target's shelf is, by the owner's choice, only tungsten darts with Swiss Points,
 
 Where two shops sell the same dart, the second entry has `same` (the first one's id), and `fill()` in `js/shops.js` copies the rest when the app loads. Use `distinct()` for any list that mixes shops, or the dart will show twice. `store.alsoAt(d)` finds its copies, and `mostSimilar()` already leaves them out.
 
+The Boys Rack (`boys`, tab name "Boys") isn't a shop, so it has `team: true` in `SHOPS`. The owner chooses what goes on it, one link at a time. Each dart's `shop` is `{ name, url }`, the page the owner sent, in place of a `handle`. Its ids start `boys-`, and `same` works there too.
+
 The app has no prices, stock or sale information, also by the owner's choice (a test checks this). `forSale` in the code only means "on a shop shelf, not owned".
 
 The owner's darts and the shops' are only shown together when `view.withMine` is on, which is the "Compare with my darts" switch (`mineSwitch()` and `bindMine()` in `js/ui.js`). It is off by default because the owner shares the site with friends. Anything new that sets a shop dart beside the owner's, or says "mine", must check it. Don't mention the owner's darts in shop data either.

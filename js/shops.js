@@ -1,5 +1,6 @@
-// The shops that can be browsed in the app. Each has its own tab (#target, #shot, #depot), its own data file
+// The shelves that can be browsed in the app. Each has its own tab (#target, #shot, #depot, #boys), its own data file
 // (data/<key>.json and data/<key>-profiles.json) and its own filters (view[key] in js/session.js).
+// `team` marks The Boys Rack, which isn't a shop: its darts come from anywhere, and each says where in its own `shop`.
 // To add another: add an entry here (with its own map marker, see js/plot.js), the two data files, and a tab in index.html.
 export const SHOPS = {
   target: {
@@ -53,6 +54,17 @@ export const SHOPS = {
       ['Slim, 6.5 mm or less', { ranges: { diameter: [0, 6.5] } }],
       ['Short, 47 mm or less', { ranges: { length: [0, 47] } }],
     ],
+  },
+  boys: {
+    label: 'The Boys Rack',
+    short: 'Boys',
+    team: true,
+    whose: 'the boys’',
+    marker: 'stars',
+    title: (n) => `The Boys Rack: ${n} ${n === 1 ? 'dart' : 'darts'}`,
+    intro: 'The boys’ darts, from any maker or shop. Every barrel is drawn to the same scale.',
+    order: 'Order added',
+    quick: [],
   },
 };
 

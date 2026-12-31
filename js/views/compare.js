@@ -154,7 +154,7 @@ function table(darts) {
 }
 
 function empty(el, darts) {
-  const all = store.all().filter(hasSize), shops = distinct([...all, ...store.shop()]).filter((d) => d.forSale && hasSize(d));
+  const all = store.all().filter(hasSize), shops = distinct([...all, ...store.shop()]).filter((d) => d.forSale && hasSize(d) && !SHOPS[d.shelf].team);
   const by = (list, k, dir) => [...list].sort((a, b) => (a[k] - b[k]) * dir)[0];
   const these = (...ids) => ids.map(store.get).filter(Boolean);
   const near = !view.withMine ? [] : shops.map((d) => ({ d, m: mostSimilar(d, all, 1)[0] })).filter((x) => x.m).sort((a, b) => b.m.score - a.m.score);

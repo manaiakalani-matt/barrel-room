@@ -17,19 +17,19 @@ export function render(el, id) {
   const sized = hasSize(d);
   const sale = d.forSale;
   const all = sale ? store.shop(d.shelf) : store.all();
-  const buy = sale && safeUrl(`${store.shopInfo[d.seller].url}${store.shopInfo[d.seller].path}${d.shop.handle}`);
+  const buy = sale && safeUrl(d.shop.url || `${store.shopInfo[d.seller].url}${store.shopInfo[d.seller].path}${d.shop.handle}`);
   const i = all.findIndex((x) => x.id === id);
   const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
 
   el.innerHTML = `
   <section class="hero" style="${field(d)}"><div class="wrap">
-    <div class="crumb"><a href="${sale ? `#${d.shelf}">← ${SHOPS[d.shelf].label}` : '#rack">← Rack'}</a><span><a href="#dart-${esc(prev.id)}" aria-label="Previous: ${esc(prev.name)}" style="display:inline-flex">‹</a><a href="#dart-${esc(next.id)}" aria-label="Next: ${esc(next.name)}" style="display:inline-flex">›</a></span></div>
+    <div class="crumb"><a href="${sale ? `#${d.shelf}">← ${SHOPS[d.shelf].label}` : '#rack">← Rack'}</a><span ${all.length > 1 ? '' : 'hidden'}><a href="#dart-${esc(prev.id)}" aria-label="Previous: ${esc(prev.name)}" style="display:inline-flex">‹</a><a href="#dart-${esc(next.id)}" aria-label="Next: ${esc(next.name)}" style="display:inline-flex">›</a></span></div>
     <p style="font-weight:650">${esc(d.brand)}${d.range && !shortName(d).includes(d.range) ? `, ${esc(d.range)}` : ''}</p>
     <h1>${esc(shortName(d))}</h1>
     ${d.summary ? `<p class="lede">${esc(d.summary)}</p>` : ''}
     <div id="stage"></div>
     ${sale ? `<div class="wts" role="group" aria-label="Weight">${d.variants.map((v) => `<button class="chip" data-w="${num(v.weight)}" aria-pressed="${v.weight === d.weight}" ${v.length ? '' : 'disabled'}>${num(v.weight)}g${v.length ? '' : ' <i>size not listed</i>'}</button>`).join('')}</div>` : ''}
-    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${SHOPS[d.seller].label}</a>` : ''}${store.alsoAt(d).map((x) => `<a class="btn" href="#dart-${esc(x.id)}">Also at ${SHOPS[x.shelf].label}</a>`).join('')}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
+    <div class="bar" style="margin-top:14px">${buy ? `<a class="btn solid" href="${esc(buy)}" target="_blank" rel="noopener">See it at ${esc(d.shop.name || SHOPS[d.seller].label)}</a>` : ''}${store.alsoAt(d).map((x) => `<a class="btn" href="#dart-${esc(x.id)}">Also ${SHOPS[x.shelf].team ? 'on' : 'at'} ${SHOPS[x.shelf].label}</a>`).join('')}<button class="btn ${sale ? '' : 'solid'}" id="cmp"></button><button class="btn" id="fav"></button>${sized ? '<button class="btn" id="zoom"></button>' : ''}${sale ? '' : `<button class="btn" id="edit">${sized ? 'Edit specs' : 'Add specs'}</button>`}</div>
   </div></section>
   <div class="facts">
     <div><b>${num(d.weight)}<small> g</small></b><span>weight</span></div>
@@ -103,7 +103,7 @@ export function render(el, id) {
   $('#edit', el)?.addEventListener('click', () => openEditor(id));
 
   // A shop dart is only set beside the owner's when they ask for it.
-  if (sized) $('#like', el).innerHTML = (sale ? `<p style="margin-bottom:18px">${mineSwitch()}</p>` : '') + (!sale || view.withMine ? likeHtml(d, 'Closest in my collection', store.all(), 3) : '') + likeHtml(d, sale ? 'Others like it' : 'Closest in the shops', distinct(store.shop()), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
+  if (sized) $('#like', el).innerHTML = (sale ? `<p style="margin-bottom:18px">${mineSwitch()}</p>` : '') + (!sale || view.withMine ? likeHtml(d, 'Closest in my collection', store.all(), 3) : '') + likeHtml(d, sale ? 'Others like it' : 'Closest on the other tabs', distinct(store.shop()), 3) + (d.profile ? '<p class="soft small" style="margin-top:8px">Based on length, width, weight and outline. Grip isn’t counted.</p>' : '');
   bindMine(el);
   const family = () => { const f = $('#fam', el); if (!f) return;
     f.innerHTML = famHtml(d, f.clientWidth);
@@ -205,7 +205,7 @@ function mineForm(el, d) {
     <div class="two">${[['points', 'My points'], ['stems', 'My stems'], ['flights', 'My flights']].map(([k, l]) => `<label>${l}<input type="text" id="set-${k}" value="${esc(set[k] || '')}" autocomplete="off"></label>`).join('')}</div>
     <label>Notes<textarea id="notes" placeholder="Grip, release, what you’d change…">${esc(m.notes || '')}</textarea></label>
     <p class="soft small" id="sync"></p>${owned || ''}`;
-  $('#own', el)?.addEventListener('click', () => { store.setOwned(d.id, !m.owned); toast(m.owned ? `Back on the ${shop} shelf` : 'Added to your rack'); });
+  $('#own', el)?.addEventListener('click', () => { store.setOwned(d.id, !m.owned); toast(m.owned ? `Moved back to ${shop}` : 'Added to your rack'); });
   const sync = () => {
     $('#sync', el).textContent = { account: 'Saved to this page, on all your devices.', offline: 'Saved on this device. It will sync when the connection is back.', device: 'Saved on this device.' }[store.state.sync];
   };

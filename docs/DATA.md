@@ -69,6 +69,12 @@ Balance and grip level are the shop's. `shape` follows the photo where the shop'
 
 Grip names, zones, finishes and summaries were written for this app from the photos and text.
 
+### What is on The Boys Rack
+
+`data/boys.json` holds darts the owner asks for by link, from any shop. It isn't a shop itself, so its `shop` has only `name` and `checked`, and each dart has `shop: { name, url }` instead of a handle. The maker's size still wins. Ids start `boys-`, and `listOrder` counts up from 2001.
+
+The One80 Night Hunter Silence uses One80's own size table, which gives 46 × 7.6 mm for both weights.
+
 ### Sold in two places
 
 47 of those 85 are already on the rack, Target or Shot. Their entries hold only what differs, and the app fills in the rest from the original, including its outline:

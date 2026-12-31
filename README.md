@@ -12,10 +12,11 @@ This repository and the site are public. Every barrel is drawn, and the photos a
 - **Target:** the page the site opens on. 120 tungsten darts with Swiss Points from [Target Darts](https://www.targetdarts.com), at the same scale. Pick a weight to redraw the barrel at that size, shortlist it, or mark it as bought to move it to the rack. Each links to its page at Target. There are no prices or stock, by choice, and this project is not connected to any shop or maker.
 - **Shot:** the whole Turbo Point range from [Shot Darts](https://shotdarts.co.nz), 45 darts, plus the Zen Juji, with the same features and a filter for grip level.
 - **Dart Depot:** all 85 steel tip darts with swappable points from [The Dart Depot](https://www.thedartdepot.co.nz) in New Zealand, from seven brands, with a filter for each point system (Swiss, Switch, Quick, Turbo and Ax). 47 of them are also on the rack, Target or Shot, and link to each other.
+- **The Boys Rack:** darts from any maker or shop, for the owner's darts mates. Each links to where it was found.
 - **Compare with my darts:** one switch, off to start with, so visitors see the shops' darts on their own. Turn it on and each of those shows how close it is to one of mine, the map adds my darts, and Compare offers sets that mix them in. It is remembered on that device.
 - **Dart page:** drag a caliper along the barrel, see its width profile, full specs, every weight it is sold in, its closest matches in the shops (and in my collection, with the switch on), my notes, and where each figure came from.
 - **Compare:** up to five barrels at one scale, lined up by nose, middle, widest point or rear, or overlaid. One caliper reads them all, and a small map plots just those darts by length and width.
-- **Map:** length against diameter, to spot twins and gaps, for one shop, all three, or my own darts.
+- **Map:** length against diameter, to spot twins and gaps, for one tab, all of them, or my own darts.
 - **Add or correct a dart** in the app, with an optional web lookup when it runs inside Claude.
 
 ## Run it
@@ -41,6 +42,7 @@ It must be served over HTTP. Opening `index.html` as a file will not work, becau
 | `data/shot.json`, `data/shot-profiles.json` | The same for the Shot shelf |
 | `data/depot.json`, `data/depot-profiles.json` | The same for the Dart Depot shelf. Darts that are already in the app only list what differs |
 | `js/` | The app, as plain JavaScript modules |
+| `data/boys.json`, `data/boys-profiles.json` | The same for The Boys Rack, which isn't a shop |
 | `locked/` | The makers' photos, encrypted (generated) |
 | `tools/` | Photo tracing, locking photos, a check for new darts at Shot and Dart Depot, and the build for the private copy |
 | `AGENTS.md` | Working notes for developers and AI coding tools |

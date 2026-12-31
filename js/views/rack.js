@@ -81,10 +81,10 @@ export function render(el, shelf = 'mine') {
         </a>
         <div class="sp"><div class="long"><b>${num(d.length)}</b><span>mm long</span></div><div class="wide"><b>${num(d.diameter)}</b><span>mm wide</span></div><div class="wt"><b>${num(d.weight)}</b><span>g</span></div>
         ${narrow ? '' : pickBtn(d)}</div>${narrow ? pickBtn(d) : ''}
-      </article>`).join('') || `<div class="empty"><p>No darts match those filters.</p><button class="btn" id="clear">Clear filters</button></div>`;
+      </article>`).join('') || (darts.length ? '<div class="empty"><p>No darts match those filters.</p><button class="btn" id="clear">Clear filters</button></div>' : '<div class="empty"><p>No darts here at the moment.</p></div>');
     $('#clear', rows)?.addEventListener('click', () => { Object.assign(f, emptyFilters()); remember(); redraw(); });
     const off = list.length < darts.length ? `Showing ${list.length} of ${darts.length}.` : '';
-    if (shop) $('#count', el).innerHTML = `${off} Sizes and specs are from <a href="${esc(safeUrl(info.url) || '#')}" target="_blank" rel="noopener">${esc(info.name)}</a>, checked ${esc(day(info.checked))}. This page isn’t run by them.`;
+    if (shop && !shop.team) $('#count', el).innerHTML = `${off} Sizes and specs are from <a href="${esc(safeUrl(info.url) || '#')}" target="_blank" rel="noopener">${esc(info.name)}</a>, checked ${esc(day(info.checked))}. This page isn’t run by them.`;
     else $('#count', el).textContent = `${off} Sizes are the makers’ published figures, or retailers’ where the maker doesn’t list them.`.trim();
   }
   const pickBtn = (d) => { const on = view.picks.includes(d.id); return `<button class="pick" data-pick="${esc(d.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Add to'} comparison: ${esc(d.name)}">${on ? '✓' : '+'}</button>`; };
@@ -136,7 +136,7 @@ function openFilters(shelf, done) {
 
   function draw() {
     $('#fbody', dlg).innerHTML = `
-      ${Object.entries(RANGES).filter(([k]) => darts.some((d) => d[k])).map(([k, r]) => dual(k, r)).join('')}
+      ${Object.entries(RANGES).filter(([k]) => new Set(darts.map((d) => d[k]).filter(Boolean)).size > 1).map(([k, r]) => dual(k, r)).join('')}
       ${facets.map(([k, x]) => `<div class="facet"><h3>${x.label}</h3><div class="chips">${facetCounts(darts, f, k).map((o) =>
         `<button class="chip" data-f="${k}" data-v="${esc(o.value)}" aria-pressed="${o.on}" ${!o.count && !o.on ? 'disabled' : ''}>${esc(o.value)} <i>${o.count}</i></button>`).join('')}</div></div>`).join('')}
       <div class="facet"><h3>Mine</h3><button class="chip" id="ffav" aria-pressed="${f.fav}">${shelf !== 'mine' ? 'My shortlist only' : 'Favourites only'}</button></div>`;
