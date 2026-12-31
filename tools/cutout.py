@@ -2,10 +2,11 @@
 """Cut barrels out of product-style photos and trace their profiles.
 
     python3 tools/cutout.py <folder-with-source-images> [dart-id ...]
+    python3 tools/cutout.py --redraw [dart-id ...]     redo only the drawings, from the cut-outs in private/
 
 Reads  tools/cutouts.json   crop / rotation / nose / rear settings per dart
-Writes assets/barrels/<id>.webp   transparent barrel, nose left, trimmed to the barrel
-       data/profiles.json         121 radius samples, nose to rear, 1.0 = widest point
+Writes private/barrels/<id>.webp  transparent barrel, nose left. private/ is ignored by git
+       data/*profiles.json        the outline (r) and what the drawing needs (see drawing() below)
 
 The source photo needs a plain, even background. The app stretches the result to the
 PUBLISHED length and maximum diameter, so only the barrel's shape comes from the photo.
@@ -17,7 +18,10 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
+CUTOUTS = ROOT / "private/barrels"
 SAMPLES = 121
+EDGE = 361          # samples in the finer outline used for drawing
+COLUMNS, MOST_BANDS, BAND_GAP = 900, 110, 30
 THRESHOLD = 22      # how different from the background a pixel must be to count as barrel
 
 
@@ -100,61 +104,85 @@ def cut(cfg, folder):
     idx = np.linspace(0, W - 1, SAMPLES)
     prof = np.interp(idx, np.arange(W), r)
     prof = prof / prof.max()  # the samples can step over the sharpest ridge, which would draw it too thin
-    return out, [round(float(min(1, v)), 4) for v in prof], W / (2 * rmax), bands(px, top, bot)
+    return out, [round(float(min(1, v)), 4) for v in prof], W / (2 * rmax)
 
 
-def bands(px, top, bot, n=240):
-    """The barrel's colour at n points along its length, so it can be drawn without the photo."""
-    W, found = px.shape[1], []
+def drawing(cutout):
+    """What the app needs to draw the barrel without the photo: a finer outline, and bands of flat colour.
+
+    e   361 radius samples, nose to rear, 1.0 = widest point
+    at  where each band starts, in thousandths of the length
+    c   the colour of each band
+    """
+    px = np.asarray(cutout.convert("RGBA")).astype(float)
+    solid = px[..., 3] > 127
+    H, W = solid.shape
+    top, bot = solid.argmax(0), H - 1 - solid[::-1].argmax(0)
+    r = (bot - top + 1) / 2
+    r = np.array([np.median(r[max(0, i - 1):i + 2]) for i in range(W)])
+    edge = np.interp(np.linspace(0, W - 1, EDGE), np.arange(W), r)
+    edge = edge / edge.max()
+
+    n = min(COLUMNS, W)
+    colour = np.zeros((n, 3))
     for k in range(n):
-        a, b = int(k * W / n), max(int((k + 1) * W / n), int(k * W / n) + 1)
-        c = (a + b) // 2
-        lo, hi = top[c], bot[c]
+        a = k * W // n
+        b = max((k + 1) * W // n, a + 1)
+        lo, hi = top[(a + b) // 2 if (a + b) // 2 < W else W - 1], bot[min((a + b) // 2, W - 1)]
         # the middle two thirds: away from the dark edges, which the app shades itself
-        strip = px[int(lo + (hi - lo) * 0.17):int(hi - (hi - lo) * 0.17) + 1, a:b]
-        flat = strip.reshape(-1, 3)
-        # mean of the lighter pixels, leaving out the brightest glints
+        flat = px[int(lo + (hi - lo) * 0.17):int(hi - (hi - lo) * 0.17) + 1, a:b, :3].reshape(-1, 3)
+        # mean of the mid to light pixels, leaving out the brightest glints
         order = np.argsort(flat.sum(axis=1))
-        first = int(len(order) * 0.45)
-        some = flat[order[first:max(int(len(order) * 0.85), first + 1)]]
-        r, g, bl = np.clip(some.mean(axis=0), 0, 255).astype(int)
-        found.append(f"#{r:02x}{g:02x}{bl:02x}")
-    return found
+        first = int(len(order) * 0.38)
+        colour[k] = flat[order[first:max(int(len(order) * 0.85), first + 1)]].mean(axis=0)
+
+    # Join the two most alike neighbours, over and over, until what is left are clearly different bands.
+    start, size = list(range(n)), np.ones(n)
+    while len(size) > 2:
+        gap = ((colour[1:] - colour[:-1]) ** 2).sum(1) * size[1:] * size[:-1] / (size[1:] + size[:-1])
+        i = int(gap.argmin())
+        if gap[i] > BAND_GAP ** 2 and len(size) <= MOST_BANDS:
+            break
+        colour[i] = (colour[i] * size[i] + colour[i + 1] * size[i + 1]) / (size[i] + size[i + 1])
+        size[i] += size[i + 1]
+        colour, size = np.delete(colour, i + 1, 0), np.delete(size, i + 1)
+        start.pop(i + 1)
+    return {"e": [round(float(v), 3) for v in edge], "at": [round(s * 1000 / n) for s in start],
+            "c": ["#%02x%02x%02x" % tuple(np.clip(m, 0, 255).astype(int)) for m in colour]}
+
+
+def profile_file(cfg):
+    """Shop darts have "shelf": "target" or "shot" in cutouts.json. The owner's darts have none."""
+    return ROOT / f"data/{cfg['shelf']}-profiles.json" if cfg.get("shelf") else ROOT / "data/profiles.json"
 
 
 def main():
-    folder = Path(sys.argv[1])
     config = json.loads((ROOT / "tools/cutouts.json").read_text())
+    redraw = sys.argv[1] == "--redraw"
+    folder = Path(sys.argv[1])
     ids = sys.argv[2:] or [k for k in config if not k.startswith("_")]
-    pfile = ROOT / "data/profiles.json"
-    profiles = json.loads(pfile.read_text()) if pfile.exists() else {}
-    shops = {}
+    CUTOUTS.mkdir(parents=True, exist_ok=True)
+    files = {}
     for i in ids:
-        img, prof, ratio, colours = cut(config[i], folder)
-        if config[i].get("width"):  # large original: no need to ship more pixels than a phone shows
-            img = img.resize((config[i]["width"], round(img.height * config[i]["width"] / img.width)), Image.LANCZOS)
-        shelf = config[i].get("shelf")  # "target" or "shot" for a dart in a shop, nothing for the owner's
-        if shelf:
-            # Shop darts: only the outline and colours are public. The cut-out photo goes in private/,
-            # which git ignores.
-            out = ROOT / "private/barrels"
-            out.mkdir(parents=True, exist_ok=True)
-            sfile = ROOT / f"data/{shelf}-profiles.json"
-            if shelf not in shops:
-                shops[shelf] = (sfile, json.loads(sfile.read_text()) if sfile.exists() else {})
-            shops[shelf][1][i] = {"photoRatio": round(ratio, 3), "r": prof, "c": colours}
+        path = profile_file(config[i])
+        if path not in files:
+            files[path] = json.loads(path.read_text()) if path.exists() else {}
+        if redraw:
+            img, row = Image.open(CUTOUTS / f"{i}.webp"), files[path][i]
         else:
-            out = ROOT / "assets/barrels"
-            profiles[i] = {"photoRatio": round(ratio, 3), "r": prof}
-        img.save(out / f"{i}.webp", quality=90, method=6)
-        print(f"{i:24s} {img.size}  length/diameter in photo = {ratio:.2f}")
-    write(pfile, profiles)
-    for path, data in shops.values():
+            img, prof, ratio = cut(config[i], folder)
+            if config[i].get("width"):  # large original: no need to keep more pixels than a phone shows
+                img = img.resize((config[i]["width"], round(img.height * config[i]["width"] / img.width)), Image.LANCZOS)
+            row = {"photoRatio": round(ratio, 3), "r": prof}
+            img.save(CUTOUTS / f"{i}.webp", quality=90, method=6)
+            print(f"{i:24s} {img.size}  length/diameter in photo = {ratio:.2f}")
+        files[path][i] = {"photoRatio": row["photoRatio"], "r": row["r"], **drawing(img)}
+    for path, data in files.items():
         write(path, data)
 
 
 def write(path, data):
-    path.write_text("{\n" + ",\n".join(f'  "{k}": {json.dumps(v)}' for k, v in sorted(data.items())) + "\n}\n")
+    path.write_text("{\n" + ",\n".join(f'  "{k}": {json.dumps(v, separators=(",", ":"))}' for k, v in sorted(data.items())) + "\n}\n")
 
 
 if __name__ == "__main__":

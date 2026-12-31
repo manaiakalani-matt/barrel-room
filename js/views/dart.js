@@ -53,7 +53,7 @@ export function render(el, id) {
       <section><h2>Where this came from</h2>
         ${d.notes?.length ? `<div class="flag">${d.notes.map((n) => `<p>${esc(n)}</p>`).join('')}</div>` : ''}
         <ul class="src" style="margin-top:12px">${(d.sources || []).map((s) => `<li>${safeUrl(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}<br><span class="soft small">${esc(s.covers || '')}</span></li>`).join('') || '<li class="soft">No published source.</li>'}</ul>
-        <p class="soft small" style="margin-top:12px">${d.traced ? 'The outline is traced from the maker’s product photo, then stretched to the published size. Widths between the ends are close estimates, not caliper readings.' : 'There is no photo to trace, so this outline is a generic shape at the size given.'}</p>
+        <p class="soft small" style="margin-top:12px">${d.traced ? 'The outline and colours are traced from the maker’s product photo, then stretched to the published size. Widths between the ends are close estimates, not caliper readings.' : 'There is no photo to trace, so this outline is a generic shape at the size given.'}</p>
       </section>
     </div>
   </div>`;

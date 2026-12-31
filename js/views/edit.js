@@ -41,7 +41,7 @@ export function openEditor(id, values) {
     const [bg, on] = COLOURS.find((c) => c[0] === v.field) || [v.field, '#ffffff'];
     const p = $('#prev', dlg);
     p.style.background = bg; p.style.color = on;
-    p.innerHTML = barrel(x, Math.min(9, (p.clientWidth - 28) / Math.max(54, x.length || 0)));
+    p.innerHTML = barrel(x, Math.max(2, Math.min(9, (p.clientWidth - 28) / Math.max(54, x.length || 0))));
   };
   $$('input,select', dlg).forEach((i) => { i.oninput = paint; });
   $$('[data-c]', dlg).forEach((b) => { b.onclick = () => { v.field = b.dataset.c; $$('[data-c]', dlg).forEach((x) => x.setAttribute('aria-pressed', x === b)); paint(); }; });

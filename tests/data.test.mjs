@@ -1,7 +1,7 @@
 // Guards data/darts.json. If you add a dart and something is missing or implausible, this says so.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { SHAPES, SAMPLES, volume, presetProfile } from '../js/geometry.js';
 import { SHOPS } from '../js/shops.js';
 
@@ -10,7 +10,8 @@ const { darts } = read('data/darts.json');
 const shops = Object.keys(SHOPS).map((k) => read(`data/${k}.json`));
 const profiles = Object.assign({}, ...['', ...Object.keys(SHOPS).map((k) => `${k}-`)].map((k) => read(`data/${k}profiles.json`)));
 const everyDart = [...darts, ...shops.flatMap((s) => s.darts)];
-const here = (p) => existsSync(new URL(`../${p}`, import.meta.url));
+
+test('no photos in the public folder', () => assert.deepEqual(readdirSync(new URL('../assets', import.meta.url)), ['fonts']));
 
 test('ids are unique and safe in a link', () => {
   assert.equal(new Set(everyDart.map((d) => d.id)).size, everyDart.length);
@@ -35,18 +36,18 @@ for (const d of everyDart) {
     const heavier = d.variants.filter((v) => v.length).sort((a, b) => a.weight - b.weight);
     heavier.slice(1).forEach((v, i) => assert.ok(v.length * v.diameter ** 2 >= heavier[i].length * heavier[i].diameter ** 2, 'heavier versions should be bigger'));
     if (d.shop) {
-      // Shop photos stay out of this public repo. These barrels are drawn from the outline and colours.
-      assert.ok(!d.image && !d.photos, 'no shop photos in the public data');
-      assert.ok(profiles[d.id].c.every((c) => /^#[0-9a-f]{6}$/.test(c)));
       assert.match(d.shop.handle, /^[a-z0-9-]+$/);
       // The owner doesn't want prices or stock in the app.
       assert.deepEqual(Object.keys(d.shop), ['handle']);
       assert.ok(d.variants.every((v) => !('stock' in v)), 'no stock');
-    } else {
-      assert.ok(here(d.image), d.image);
-      d.photos.forEach((p) => assert.ok(here(p.src), p.src));
     }
-    const r = profiles[d.id].r;
+    // Photos stay out of this public repo. Every barrel is drawn from its outline and colours.
+    assert.ok(!d.image && !d.photos, 'no photos in the public data');
+    const { r, e, at, c } = profiles[d.id];
+    assert.ok(c.length > 1 && c.every((x) => /^#[0-9a-f]{6}$/.test(x)));
+    assert.ok(at.length === c.length && at[0] === 0 && at.every((x, i) => !i || x > at[i - 1]) && at.at(-1) < 1000, 'bands run from nose to rear');
+    assert.ok(e.length === 361 && Math.max(...e) === 1);
+    r.forEach((v, i) => assert.ok(Math.abs(v - e[i * 3]) < 0.06, 'the drawing has the same shape as the outline used for measuring'));
     assert.equal(r.length, SAMPLES);
     assert.ok(Math.max(...r) <= 1.001 && Math.max(...r) > 0.98 && Math.min(...r) > 0.2);
   });

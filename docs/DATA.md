@@ -22,6 +22,16 @@
 
 `profiles.json` has 121 radius samples per barrel, nose to rear, where 1.0 is the widest point. `tools/cutout.py` traces them from the photo. The app stretches each one to the published length and diameter.
 
+Those samples (`r`) are used for measuring and comparing. The drawing uses three more fields, traced from the same cut-out:
+
+| Field | Meaning |
+| --- | --- |
+| `e` | A finer outline, 361 samples, so grooves look square |
+| `at` | Where each band of colour starts, in thousandths of the length from the nose |
+| `c` | The colour of each band, up to 110 of them |
+
+`js/barrel.js` paints the bands, darkens the grooves by their depth, and adds highlights that follow the shape. `python3 tools/cutout.py --redraw` makes `e`, `at` and `c` again without touching `r`.
+
 How far to trust them:
 
 - Overall length and maximum diameter are the published figures.
@@ -38,7 +48,7 @@ How far to trust them:
 | `variants[].length`, `diameter` | `null` if the shop sells that weight but lists no size for it. The app then won't draw it |
 | `listOrder` | The shop's own order when the darts were added |
 
-There is no `image` or `photos`. In `data/<shop>-profiles.json`, `r` is the outline and `c` is 240 colours from nose to rear, which `drawn()` in `js/barrel.js` shades to look round.
+Their outlines are in `data/<shop>-profiles.json`.
 
 Sizes, tungsten and balance are the shop's. `shape` follows the shop's description where it gives one and otherwise the outline. `gripZones` were written by looking at the pictures. The shop's picture may show a different weight from the one listed, so its proportions can be a few percent out. The listed size always wins, and gaps over 6% are explained in `notes`.
 

@@ -45,7 +45,7 @@ function build(base, rec) {
   }
   const p = profiles[base.id];
   d.traced = !!p;
-  d.bands = p?.c;
+  d.drawing = p; // for js/barrel.js: a finer outline and the colour bands
   d.profile = p ? p.r : presetProfile(d.shape);
   return d;
 }

@@ -46,7 +46,7 @@ export function render(el) {
   function peek() {
     const p = $('#peek', el), d = chosen && store.get(chosen);
     if (!d) { p.innerHTML = '<p class="soft" style="margin-top:12px">Tap a marker to see the barrel.</p>'; return; }
-    const s = Math.min(12, (el.clientWidth - 90) / 54), on = view.picks.includes(d.id);
+    const s = Math.max(2, Math.min(12, (el.clientWidth - 90) / 54)), on = view.picks.includes(d.id);
     // Some darts share a size, so their markers hide each other. Offer the ones underneath.
     const under = darts.filter((x) => x.id !== d.id && Math.abs(x.length - d.length) < 0.6 && Math.abs(x.diameter - d.diameter) < 0.06);
     p.innerHTML = `<div class="peek" style="${field(d)}"><b>${esc(shortName(d))}</b>${barrel(d, s)}<p style="font-weight:600">${num(d.length)} × ${num(d.diameter)} mm, ${num(d.weight)}g, ${esc((d.shape || '').toLowerCase())}${d.forSale ? `, ${SHOPS[d.shelf].label}` : ''}</p><div class="bar"><a class="btn" href="#dart-${esc(d.id)}">Open</a><button class="btn" id="pk">${on ? '✓ In comparison' : '+ Compare'}</button></div></div>${under.length ? `<div class="tools"><span class="soft">In the same spot:</span>${under.map((x) => `<button class="chip" data-under="${esc(x.id)}">${esc(shortName(x))}</button>`).join('')}</div>` : ''}`;

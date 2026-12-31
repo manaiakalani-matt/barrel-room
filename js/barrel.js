@@ -1,5 +1,5 @@
-// Draws one barrel, nose left, at a given scale. Uses the photo cut-out when there is one and
-// falls back to a shaded drawing made from the profile, so the app still works without photos.
+// Draws one barrel, nose left, at a given scale. The public site has no photos, so every barrel there is a
+// drawing. The owner's private copy adds photo cut-outs, as `image`, and those are used instead.
 import { presetProfile, hasSize, envelope } from './geometry.js';
 import { esc, hex } from './util.js';
 
@@ -14,30 +14,48 @@ export function outlinePath(d, s, { x = 0, cy = 0, smoothGrooves = false } = {})
   return `M${top.join('L')}L${bot.join('L')}Z`;
 }
 
+const PLAIN = { Black: '#34363a', 'Black and silver': '#6c7075' };
+const drawings = new WeakMap(); // the drawing doesn't depend on the scale, so each barrel's is made once
+
+/** Flat bands of colour, grooves shaded by depth, and highlights that follow the shape. In a 1000 by 200 box. */
+function artwork({ e, at, c }) {
+  const W = 1000, mid = 100, last = e.length - 1;
+  const x = (i) => +((i / last) * W).toFixed(1), y = (v) => +(mid + v * mid).toFixed(1);
+  const both = (idx, top, bottom) => `M${idx.map((i) => `${x(i)},${y(top(i))}`).join('L')}L${[...idx].reverse().map((i) => `${x(i)},${y(bottom(i))}`).join('L')}Z`;
+  const outline = both(e.map((_, i) => i), (i) => -e[i], (i) => e[i]);
+
+  const ends = c.map((_, i) => (at[i + 1] ?? 1000) - at[i]);
+  const stops = c.map((v, i) => `<stop offset="${at[i] / 1000}" stop-color="${hex(v, '#888888')}"/><stop offset="${(at[i] + ends[i]) / 1000}" stop-color="${hex(v, '#888888')}"/>`).join('');
+  const light = c.reduce((t, v, i) => t + ends[i] * (parseInt(v.slice(1, 3), 16) * 0.3 + parseInt(v.slice(3, 5), 16) * 0.6 + parseInt(v.slice(5), 16) * 0.1), 0) / 1000;
+  const gloss = light < 95 ? 0.5 : 1; // black coatings shine less
+
+  // Grooves: wherever the outline dips below its ridges. Three depths.
+  const reach = Math.max(2, Math.round(last / 40));
+  const ridge = envelope(e, reach), step = +(W / last).toFixed(2);
+  const cuts = ['', '', ''];
+  e.forEach((r, i) => {
+    const dip = ridge[i] - r;
+    if (dip > 0.018) cuts[dip > 0.09 ? 2 : dip > 0.045 ? 1 : 0] += `M${(x(i) - step / 2).toFixed(1)},0h${step}v200h-${step}z`;
+  });
+
+  // Light and shade as strips, each a share of the barrel's own width there, so they bend with the shape.
+  const some = Array.from({ length: 37 }, (_, i) => Math.round((i / 36) * last));
+  const soft = some.map((i) => { const near = ridge.slice(Math.max(0, i - reach), i + reach + 1); return near.reduce((a, b) => a + b, 0) / near.length; });
+  const strip = (a, b, fill, opacity) => `<path d="${both(some, (i) => a * soft[some.indexOf(i)], (i) => b * soft[some.indexOf(i)])}" fill="${fill}" opacity="${+opacity.toFixed(2)}"/>`;
+  return `<defs><linearGradient id="ID-c">${stops}</linearGradient>
+    <linearGradient id="ID-s" x2="0" y2="1"><stop offset="0" stop-opacity=".38"/><stop offset=".22" stop-opacity="0"/><stop offset=".5" stop-opacity=".02"/><stop offset="1" stop-opacity=".45"/></linearGradient>
+    <clipPath id="ID-o"><path d="${outline}"/></clipPath></defs>
+    <g clip-path="url(#ID-o)"><path d="M0,0H1000V200H0z" fill="url(#ID-c)"/>${cuts.map((p, i) => (p ? `<path d="${p}" opacity="${[0.1, 0.2, 0.32][i]}"/>` : '')).join('')}
+    ${strip(-1.1, 1.1, 'url(#ID-s)', 1)}${strip(-1.2, -0.86, '#000', 0.22)}${strip(-0.64, -0.3, '#fff', 0.42 * gloss)}${strip(-0.55, -0.42, '#fff', 0.45 * gloss)}
+    ${strip(0.42, 1.2, '#000', 0.1)}${strip(0.7, 1.2, '#000', 0.17)}${strip(0.88, 1.2, '#000', 0.2)}${strip(0.76, 0.83, '#fff', 0.16 * gloss)}</g>`;
+}
+
 function drawn(d, s) {
-  const w = d.length * s, h = d.diameter * s, id = `g${++uid}`;
-  const dark = d.finishGroup === 'Black';
-  const tone = dark
-    ? ['#0c0d0f', '#5d6167', '#1b1d20', '#33363b', '#08090a']
-    : ['#54575b', '#f4f5f6', '#8a8d91', '#dcdee0', '#3f4245'];
-  // Darken wherever the outline dips, which reads as grooves.
-  const env = envelope(d.profile, 3);
-  const step = w / (d.profile.length - 1);
-  const grooves = d.profile.map((r, i) => {
-    const dip = env[i] - r;
-    const deep = d.bands ? Math.min(0.28, dip * 2.5) : Math.min(0.6, dip * 6);
-    return dip > 0.02 ? `<rect x="${(i * step - step / 2).toFixed(2)}" y="0" width="${step.toFixed(2)}" height="${h}" opacity="${deep.toFixed(2)}"/>` : '';
-  }).join('');
-  const path = outlinePath(d, s, { cy: h / 2 });
-  // With colours traced from the photo: those run along the barrel, and light and shade go over the top.
-  const n = d.bands?.length;
-  const stops = d.bands?.map((c, i) => `<stop offset="${((i + 0.5) / n).toFixed(4)}" stop-color="${hex(c, '#888888')}"/>`).join('');
-  const light = [['#000', 0.55], ['#fff', 0.42], ['#000', 0.04], ['#fff', 0.2], ['#000', 0.62]];
-  const shade = [0, 0.24, 0.52, 0.72, 1];
-  return `<svg class="barrel" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(d.name)} barrel, drawn to scale">
-    <defs>${n ? `<linearGradient id="${id}b">${stops}</linearGradient>` : ''}<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${n ? light.map(([c, o], i) => `<stop offset="${shade[i]}" stop-color="${c}" stop-opacity="${o}"/>`).join('') : tone.map((c, i) => `<stop offset="${[0, 0.22, 0.5, 0.72, 1][i]}" stop-color="${c}"/>`).join('')}</linearGradient>
-    <clipPath id="${id}c"><path d="${path}"/></clipPath></defs>
-    <g clip-path="url(#${id}c)">${n ? `<rect width="${w}" height="${h}" fill="url(#${id}b)"/>` : ''}<rect width="${w}" height="${h}" fill="url(#${id})"/>${grooves}</g></svg>`;
+  const w = d.length * s, h = d.diameter * s;
+  // A dart without a traced photo gets the outline for its shape, in one colour.
+  const from = d.drawing || { e: d.profile, at: [0], c: [PLAIN[d.finishGroup] || '#b4b7bb'] };
+  if (!drawings.has(from)) drawings.set(from, artwork(from));
+  return `<svg class="barrel" width="${w}" height="${h}" viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="${esc(d.name)} barrel, drawn to scale">${drawings.get(from).replaceAll('ID-', `b${++uid}-`)}</svg>`;
 }
 
 /** Outline-only placeholder for a dart whose size isn't known yet. */

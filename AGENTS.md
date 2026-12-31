@@ -7,8 +7,8 @@ Read this before changing anything. `docs/` has the detail.
 1. **True scale is the point of the app.** A barrel is always drawn `length × s` by `diameter × s` pixels, where `s` is one pixels-per-mm value shared by everything on that screen. Never size a barrel to fit its container, and never let CSS `max-width` or `object-fit` touch `.barrel`.
 2. **Never invent a spec.** Every figure in `data/darts.json` needs a source. Unknown is `null`, and the interface says "Not published". If sources disagree, choose one and explain it in `notes`.
 3. **Use the size for the owner's weight.** Other weights of the same dart have different diameters. The headline `length` and `diameter` must equal the matching row in `variants` (a test checks this).
-4. **This repository is public, and `main` is live.** GitHub Pages serves it at https://manaiakalani-matt.github.io/barrel-room/, so anything pushed to `main` is published. Never commit personal details, private notes or secrets. The owner knows the manufacturer photos are public without permission and has chosen to keep them. See Photos in `README.md` for how to remove them if asked.
-5. **No shop photos in this repo.** Barrels on the shop shelves are drawn from a traced outline and colours (`data/<shop>-profiles.json`). The cut-out photos go in `private/`, which git ignores, and are only used in the owner's private copy. A test fails if a shop's data gains an `image`.
+4. **This repository is public, and `main` is live.** GitHub Pages serves it at https://manaiakalani-matt.github.io/barrel-room/, so anything pushed to `main` is published. Never commit personal details, private notes or secrets.
+5. **No photos in this repo.** Every barrel is drawn by `js/barrel.js` from the outline and colours in `data/*profiles.json`, so they all match. Cut-outs and photos go in `private/`, which git ignores, and are only used in the owner's private copy. A test fails if a dart gains an `image` or `photos`.
 6. **Escape everything from data.** Views build HTML strings, so every value goes through `esc()`, colours through `hex()`, and links through `safeUrl()`.
 7. **No build step or dependencies.** Plain ES modules, one CSS file.
 
@@ -17,10 +17,10 @@ Read this before changing anything. `docs/` has the detail.
 ```sh
 npm start             # serve on :8080
 npm test              # data checks and logic tests
-npm run build:public  # dist-public/, a copy with no photos
 npm run build:private # private/site/, the files that differ in the owner's private copy
 npm run check-shops   # list darts that have joined or left Shot's Turbo Point range
 python3 tools/cutout.py <folder of originals>   # rebuild cut-outs and profiles (needs Pillow and numpy)
+python3 tools/cutout.py --redraw                # redo only the drawings, from private/barrels/
 ```
 
 ## Where to change things

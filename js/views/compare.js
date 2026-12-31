@@ -84,7 +84,7 @@ export function render(el) {
       n.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
     });
     const d = sized.find((x) => x.id === chosen);
-    $('#peek', el).innerHTML = d ? `<div class="peek" style="${field(d)}"><b>${esc(shortName(d))}</b>${barrel(d, Math.min(12, (W - 40) / 54))}<p style="font-weight:600">${num(d.length)} × ${num(d.diameter)} mm, ${num(d.weight)}g${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}</p><p><a class="btn" href="#dart-${esc(d.id)}">Full details</a></p></div>` : '<p class="soft small" style="margin-top:12px">Tap a marker to see the barrel.</p>';
+    $('#peek', el).innerHTML = d ? `<div class="peek" style="${field(d)}"><b>${esc(shortName(d))}</b>${barrel(d, Math.max(2, Math.min(12, (W - 40) / 54)))}<p style="font-weight:600">${num(d.length)} × ${num(d.diameter)} mm, ${num(d.weight)}g${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}</p><p><a class="btn" href="#dart-${esc(d.id)}">Full details</a></p></div>` : '<p class="soft small" style="margin-top:12px">Tap a marker to see the barrel.</p>';
   }
   let handle = { resize: () => { stage(); grid(); }, picks: () => {} };
   const swap = () => document.dispatchEvent(new Event('rerender'));
