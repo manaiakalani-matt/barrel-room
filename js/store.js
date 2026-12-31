@@ -11,6 +11,7 @@
 import { presetProfile } from './geometry.js';
 import { view } from './session.js';
 import { SHOPS, fill } from './shops.js';
+import { photosOf } from './locked.js';
 
 const KEY = 'barrel-room:mine';
 const COLLECTION = 'mine';
@@ -34,7 +35,7 @@ function saveLocal() {
 
 /** Library entry + corrections + personal record = the dart object every view uses. */
 function build(base, rec) {
-  const d = { ...base, ...(rec?.specs || {}) };
+  const d = { ...base, ...photosOf(base.same || base.id), ...(rec?.specs || {}) };
   d.mine = rec || {};
   d.forSale = !!base.shop && !rec?.owned;
   d.shelf = d.forSale ? base.seller : 'mine';

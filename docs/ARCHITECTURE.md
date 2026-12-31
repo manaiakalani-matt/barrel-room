@@ -42,10 +42,29 @@ View state (filters, picks, toggles) is in `localStorage` under `barrel-room:vie
 | --- | --- | --- |
 | Who can open it | Anyone | The owner only |
 | Notes and ratings | Stay in that browser | Sync between devices |
+| Makers' photos | With the team password | Always |
 | Adding photos, "Look it up" | Hidden | Available |
 | Updating | Push to `main` | Publish the changed files again |
 
 The two are updated separately and do not share personal records.
+
+## Locked photos
+
+The photos belong to the makers, so on the public site only the owner's darts team can see them. `js/locked.js` does the work and `js/views/unlock.js` is the button and password box.
+
+- `locked/<name>.bin` is one picture, encrypted with AES-256-GCM. The first 12 bytes are its random starting value, and its name is authenticated, so files can't be swapped.
+- `locked/index.json` holds the salt, the iteration count and the encrypted list of pictures.
+- The key is made from the password with PBKDF2 (SHA-256, a million rounds). Capitals, spaces and hyphens are ignored.
+- The browser remembers the key, not the password, in IndexedDB (`barrel-room`), in a form scripts can't read out.
+- Barrels are drawn first. When one is about to scroll into view its photo is fetched, unlocked and swapped in at the same size. If anything fails, the drawing stays.
+
+Anyone can download the encrypted files and guess at leisure, so the password must be long and random: five or more words from a big list. There are no accounts, so one person can't be removed.
+
+**After adding a dart or changing a photo:** put the password in `private/photo-password.txt` and run `npm run lock-photos`. The owner has the password. Only changed pictures are encrypted again.
+
+**To change the password:** put the new one in that file and run the same command. Everyone has to type it again. The old files stay in the git history and still open with the old password.
+
+The button stays hidden if `locked/index.json` is missing, or if the darts already have plain photos, as in the private copy.
 
 ## Hosting as a Claude artifact
 

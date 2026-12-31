@@ -8,6 +8,7 @@
     "start": "python3 -m http.server 8080",
     "test": "node --test tests/*.test.mjs",
     "build:private": "node tools/build-private.mjs",
+    "lock-photos": "node tools/build-private.mjs && node tools/lock-photos.mjs",
     "check-shops": "node tools/check-shops.mjs"
   },
   "license": "UNLICENSED"

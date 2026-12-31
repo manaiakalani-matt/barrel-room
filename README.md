@@ -4,7 +4,7 @@ A visual library of my dart barrels. Every barrel is drawn to one true scale fro
 
 **Live site:** https://manaiakalani-matt.github.io/barrel-room/
 
-This repository and the site are public. They have no photos: every barrel is drawn. See [Photos](#photos).
+This repository and the site are public. Every barrel is drawn, and the photos are locked with a password. See [Photos](#photos).
 
 ## What it does
 
@@ -41,13 +41,16 @@ It must be served over HTTP. Opening `index.html` as a file will not work, becau
 | `data/shot.json`, `data/shot-profiles.json` | The same for the Shot shelf |
 | `data/depot.json`, `data/depot-profiles.json` | The same for the Dart Depot shelf. Darts that are already in the app only list what differs |
 | `js/` | The app, as plain JavaScript modules |
-| `tools/` | Photo tracing, a check for new darts at Shot and Dart Depot, and the build for the private copy |
+| `locked/` | The makers' photos, encrypted (generated) |
+| `tools/` | Photo tracing, locking photos, a check for new darts at Shot and Dart Depot, and the build for the private copy |
 | `AGENTS.md` | Working notes for developers and AI coding tools |
 | `docs/` | [Architecture](docs/ARCHITECTURE.md), [data](docs/DATA.md), [adding a dart](docs/ADDING-A-DART.md) |
 
 ## Photos
 
-There are no photos on the site. Every barrel is a drawing, made from the outline and colours traced from the maker's product picture, so logos, lettering and fine texture are missing. Names and designs belong to their makers. The owner has a private copy that shows photos.
+Every barrel is a drawing, made from the outline and colours traced from the maker's product picture, so logos, lettering and fine texture are missing. Names and designs belong to their makers.
+
+The owner's darts team can tap **Unlock photos** and type a password to see the makers' photos instead. Those are in `locked/`, encrypted, and the password isn't in this repository. See [Locked photos](docs/ARCHITECTURE.md#locked-photos). The owner also has a private copy that shows photos.
 
 Photos of the owner's 15 darts were here until 31 December 2026 and are still in the git history. The manufacturers did not give permission to publish them, so please do not reuse them.
 

@@ -7,6 +7,7 @@ import * as dart from './views/dart.js';
 import * as compare from './views/compare.js';
 import * as map from './views/map.js';
 import { restoreDraft } from './views/edit.js';
+import { setUpPhotos } from './views/unlock.js';
 import { SHOPS } from './shops.js';
 
 const HOME = 'target'; // where a link without a # lands. The owner's rack is a tab away, so visitors see a shop first.
@@ -65,5 +66,6 @@ const start = async (saved) => {
   addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; live.resize?.(); } });
   show();
   restoreDraft(saved?.draft);
+  if (!store.all().some((d) => d.image)) setUpPhotos(refresh); // the private copy shows photos already
 };
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);

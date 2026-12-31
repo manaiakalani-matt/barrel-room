@@ -181,7 +181,7 @@ function gallery(el, d) {
   if (!own.length && !shots.length && !can) { el.remove(); return; }
   el.innerHTML = `<div class="bar" style="justify-content:space-between;margin-bottom:12px"><h2>Photos</h2>${can ? '<label class="btn">Add my photo<input id="file" type="file" accept="image/*" hidden></label>' : ''}</div>
     <div class="gal">${own.map((p) => `<figure><img src="/_blob/${encodeURIComponent(p.asset)}" alt="My photo of ${esc(d.name)}" loading="lazy"><figcaption>My photo<button class="btn quiet" data-del="${esc(p.asset)}">Remove</button></figcaption></figure>`).join('')}
-    ${shots.map((p) => `<figure><img src="${esc(p.src)}" width="${+p.w}" height="${+p.h}" alt="${esc(d.name)} product photo" loading="lazy"><figcaption>Product photo: ${esc(p.credit)}</figcaption></figure>`).join('')}</div>`;
+    ${shots.map((p) => `<figure><img ${p.name ? `data-photo="${esc(p.name)}"` : `src="${esc(p.src)}"`} width="${+p.w}" height="${+p.h}" alt="${esc(d.name)} product photo" loading="lazy"><figcaption>Product photo: ${esc(p.credit)}</figcaption></figure>`).join('')}</div>`;
   $('#file', el)?.addEventListener('change', async (e) => {
     const f = e.target.files[0];
     if (!f) return;

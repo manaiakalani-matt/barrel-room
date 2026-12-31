@@ -1,7 +1,8 @@
-// Draws one barrel, nose left, at a given scale. The public site has no photos, so every barrel there is a
-// drawing. The owner's private copy adds photo cut-outs, as `image`, and those are used instead.
+// Draws one barrel, nose left, at a given scale. The site shows drawings unless the team's photos are unlocked:
+// then `photo` names the cut-out, and js/locked.js swaps it in. The owner's private copy has plain cut-outs, as `image`.
 import { presetProfile, hasSize, envelope } from './geometry.js';
 import { esc, hex } from './util.js';
+import { readyPhoto } from './locked.js';
 
 let uid = 0;
 
@@ -55,7 +56,8 @@ function drawn(d, s) {
   // A dart without a traced photo gets the outline for its shape, in one colour.
   const from = d.drawing || { e: d.profile, at: [0], c: [PLAIN[d.finishGroup] || '#b4b7bb'] };
   if (!drawings.has(from)) drawings.set(from, artwork(from));
-  return `<svg class="barrel" width="${w}" height="${h}" viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="${esc(d.name)} barrel, drawn to scale">${drawings.get(from).replaceAll('ID-', `b${++uid}-`)}</svg>`;
+  const photo = d.photo ? `data-photo="${esc(d.photo)}" data-alt="${esc(d.name)} barrel, to scale" ` : '';
+  return `<svg class="barrel" ${photo}width="${w}" height="${h}" viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="${esc(d.name)} barrel, drawn to scale">${drawings.get(from).replaceAll('ID-', `b${++uid}-`)}</svg>`;
 }
 
 /** Outline-only placeholder for a dart whose size isn't known yet. */
@@ -70,7 +72,8 @@ function unknown(d, s) {
 /** HTML for a barrel at `s` CSS pixels per mm. */
 export function barrel(d, s, { lazy = false } = {}) {
   if (!hasSize(d)) return unknown(d, s);
-  if (!d.image) return drawn(d, s);
+  const src = d.image || readyPhoto(d.photo);
+  if (!src) return drawn(d, s);
   const w = (d.length * s).toFixed(2), h = (d.diameter * s).toFixed(2);
-  return `<img class="barrel" src="${esc(d.image)}" alt="${esc(d.name)} barrel, to scale" style="width:${w}px;height:${h}px" ${lazy ? 'loading="lazy"' : ''} draggable="false">`;
+  return `<img class="barrel" src="${esc(src)}" alt="${esc(d.name)} barrel, to scale" style="width:${w}px;height:${h}px" ${lazy ? 'loading="lazy"' : ''} draggable="false">`;
 }
