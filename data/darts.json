@@ -149,8 +149,8 @@
         "accent": "#8fb2ff"
       },
       "notes": [
-        "Diameter: Red Dragon does not list one. Retailers give 7.16, 7.2 and 7.3 mm for the 22g Switch Point version, so this uses the middle figure.",
-        "The older fixed-point TX1 in 22g is listed at 7.05 mm. That is a different barrel."
+        "Diameter: Red Dragon does not list one for the Switch Point version. Retailers give 7.16, 7.2 and 7.3 mm for the 22g, so this uses the middle figure.",
+        "Red Dragon lists the older fixed-point TX1 at 7.05 mm in 22g. The photo and the retailers both say this one is wider."
       ],
       "sources": [
         {
@@ -262,13 +262,18 @@
         "accent": "#c5e86c"
       },
       "notes": [
-        "Shot does not print dimensions on its product page. These come from two retailers, and they agree."
+        "Size: Shot's New Zealand shop has the size table. Its main site leaves it blank. Two retailers list the same."
       ],
       "sources": [
         {
           "name": "Shot Darts",
           "url": "https://www.shotdarts.com/products/birds-of-prey-kestrel-80-tungsten-steel-tip-dart-set",
           "covers": "Shape, balance, grip rating, points"
+        },
+        {
+          "name": "Shot Darts New Zealand",
+          "url": "https://shotdarts.co.nz/products/birds-of-prey-kestrel-80-tungsten-steel-tip-dart-set",
+          "covers": "Dimensions for every weight"
         },
         {
           "name": "Avid Darts",
@@ -363,9 +368,14 @@
         "accent": "#6e3f00"
       },
       "notes": [
-        "Shot no longer has a product page for the steel-tip Tanto, so these figures are from retailers."
+        "Size: from Shot's New Zealand shop. Two retailers list the same."
       ],
       "sources": [
+        {
+          "name": "Shot Darts New Zealand",
+          "url": "https://shotdarts.co.nz/products/zen-tanto-steel-tip-dart-set",
+          "covers": "Dimensions for every weight, balance"
+        },
         {
           "name": "Premier Darts",
           "url": "https://premierdarts.co.uk/products/shot-zen-series-tanto-90-tungsten-steel-tip-darts",

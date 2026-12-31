@@ -91,6 +91,12 @@ test('the Dart Depot shelf is only darts whose points can be swapped', () => {
   });
 });
 
+test('Dart Depot sizes are the maker\'s, or say why not', () => shops[Object.keys(SHOPS).indexOf('depot')].darts.filter((d) => !d.same).forEach((d) => {
+  const maker = d.brand.startsWith('Target') ? 'Target Darts' : d.brand;
+  const [first] = d.sources;
+  assert.ok((first.name === maker && first.covers.startsWith('Sizes')) || d.notes.some((n) => /^(Size|Width):/.test(n)), d.id);
+}));
+
 test('a dart sold in two shops points at a full entry and sells weights it has', () => files.flatMap((s) => s.darts).filter((d) => d.same).forEach((d) => {
   const o = known.get(d.same);
   assert.ok(o && !o.same, `${d.id}: ${d.same} must be a full entry`);

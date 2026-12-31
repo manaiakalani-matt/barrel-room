@@ -426,7 +426,7 @@
       "range": "Gerwyn Price",
       "weight": 24,
       "length": 50.8,
-      "diameter": 6.65,
+      "diameter": 6.7,
       "tungsten": 90,
       "shape": "Tapered",
       "balance": "Centre",
@@ -475,19 +475,19 @@
         {
           "weight": 23,
           "length": 50.8,
-          "diameter": 6.45,
+          "diameter": 6.4,
           "sku": null
         },
         {
           "weight": 24,
           "length": 50.8,
-          "diameter": 6.65,
+          "diameter": 6.7,
           "sku": null
         },
         {
           "weight": 26,
           "length": 50.8,
-          "diameter": 6.9,
+          "diameter": 6.8,
           "sku": null
         }
       ],
@@ -500,12 +500,19 @@
       "shop": {
         "handle": "gerwyn-price-blue-original-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: Red Dragon's, from its listing of this dart with standard points. The Dart Depot says 6.45, 6.65 and 6.9 mm for the Switch Point set."
+      ],
       "sources": [
+        {
+          "name": "Red Dragon",
+          "url": "https://www.reddragondarts.com/products/gerwyn-price-blue-originals-darts",
+          "covers": "Sizes"
+        },
         {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/gerwyn-price-blue-original-switch-points-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ],
       "shortName": "Price Blue"
@@ -653,12 +660,19 @@
       "shop": {
         "handle": "jonny-clayton-hiraeth-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: Red Dragon's, from its listing of this dart with standard points. The Dart Depot lists the same for the Switch Point set."
+      ],
       "sources": [
+        {
+          "name": "Red Dragon",
+          "url": "https://www.reddragondarts.com/products/jonny-clayton-hiraeth-90",
+          "covers": "Sizes"
+        },
         {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/jonny-clayton-hiraeth-switch-points-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ],
       "shortName": "Hiraeth"
@@ -789,7 +803,9 @@
       "shop": {
         "handle": "sable-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: The Dart Depot's. Red Dragon doesn't list one."
+      ],
       "sources": [
         {
           "name": "The Dart Depot",
@@ -884,7 +900,9 @@
       "shop": {
         "handle": "mvg-signature-edition-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: The Dart Depot's. Winmau doesn't list one."
+      ],
       "sources": [
         {
           "name": "The Dart Depot",
@@ -1144,19 +1162,17 @@
       "shop": {
         "handle": "nx90-quick-point-90-tungsten-darts"
       },
-      "notes": [
-        "Width: The Dart Depot only lists a size for the 24g. The 22g and 26g are from Harrows."
-      ],
+      "notes": [],
       "sources": [
-        {
-          "name": "The Dart Depot",
-          "url": "https://www.thedartdepot.co.nz/products/nx90-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
-        },
         {
           "name": "Harrows",
           "url": "https://www.harrowsdarts.com/products/nx90-tapered-90-steel-tip-darts-copy",
-          "covers": "The 22g and 26g widths"
+          "covers": "Sizes"
+        },
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/nx90-quick-point-90-tungsten-darts",
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -1252,9 +1268,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/ryan-searle-90-series-3-quick-point-darts",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/ryan-searle-series-3-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -1384,9 +1405,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/supergrip-qp-90-quick-point-darts",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/super-grip-4-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -1462,7 +1488,9 @@
       "shop": {
         "handle": "gian-van-veen-tour-edition-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: The Dart Depot's. Red Dragon gives no size for this 21g set. Its 22g Tour Edition with standard points is 6.5 mm wide and 48.26 mm long."
+      ],
       "sources": [
         {
           "name": "The Dart Depot",
@@ -1604,9 +1632,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/ryan-searle-geo-90-tungsten-quick-point-darts",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/ryan-searle-geo-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -1696,7 +1729,7 @@
         "handle": "gian-van-veen-w-max-switch-points-90-tungsten-darts"
       },
       "notes": [
-        "Width: The Dart Depot sells 22, 23 and 24g, but its table lists the same three widths for 23, 24 and 25g. Double Top Darts and Arrowheadz list them for 22, 23 and 24g, so that is used."
+        "Width: Winmau doesn't list one. The Dart Depot sells 22, 23 and 24g, but its table lists the same three widths for 23, 24 and 25g. Double Top Darts and Arrowheadz list them for 22, 23 and 24g, so that is used."
       ],
       "sources": [
         {
@@ -1815,9 +1848,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Target Darts",
+          "url": "https://www.targetdarts.com/black-marque-chaos-2-sp",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/black-marque-chaos-2-0-sp-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -1895,9 +1933,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Target Darts",
+          "url": "https://www.targetdarts.com/pyro-g11-sp",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/pyro-gen-11-sp-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -1972,7 +2015,9 @@
       "shop": {
         "handle": "gerwyn-price-rd-ultra-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: The Dart Depot's. Red Dragon doesn't list one."
+      ],
       "sources": [
         {
           "name": "The Dart Depot",
@@ -2065,7 +2110,9 @@
       "shop": {
         "handle": "mvg-ts-pro-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: The Dart Depot's. Winmau doesn't list one."
+      ],
       "sources": [
         {
           "name": "The Dart Depot",
@@ -2153,9 +2200,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/damon-heta-90-series-4-quick-point-darts",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/damon-heta-series-4-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -2266,7 +2318,7 @@
         "handle": "jonny-clayton-rd-adv-switch-points-90-tungsten-darts"
       },
       "notes": [
-        "Width: The Dart Depot sells 21g but lists no size for it. All widths are from Wasa Dart Shop. The Dart Depot says 6.7 mm for the 23g.",
+        "Width: Red Dragon doesn't list one. The Dart Depot sells 21g but lists no size for it. All widths are from Wasa Dart Shop. The Dart Depot says 6.7 mm for the 23g.",
         "Points: The Dart Depot's box list says Chain Pro 37.5 mm. Other shops say smooth black 40 mm."
       ],
       "sources": [
@@ -2366,7 +2418,9 @@
       "shop": {
         "handle": "mvg-w-max-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: The Dart Depot's. Winmau doesn't list one."
+      ],
       "sources": [
         {
           "name": "The Dart Depot",
@@ -2478,9 +2532,14 @@
       ],
       "sources": [
         {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/torrent-90-quick-point-darts",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/torrent-parallel-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -2570,6 +2629,7 @@
         "handle": "jonny-clayton-rd-pro-switch-points-90-tungsten-darts"
       },
       "notes": [
+        "Size: The Dart Depot's. Red Dragon doesn't list one.",
         "Shape: The Dart Depot's spec list says parallel. Its description and photo say tapered, so that is used."
       ],
       "sources": [
@@ -2665,7 +2725,7 @@
         "handle": "gian-van-veen-ts-pro-switch-points-90-tungsten-darts"
       },
       "notes": [
-        "Width: The Dart Depot sells 21, 22 and 23g, but its table lists 23, 24 and 25g. The widths are from A-Z Darts. The Dart Depot says 6.75 mm for the 23g."
+        "Width: Winmau doesn't list one. The Dart Depot sells 21, 22 and 23g, but its table lists 23, 24 and 25g. The widths are from A-Z Darts. The Dart Depot says 6.75 mm for the 23g."
       ],
       "sources": [
         {
@@ -2760,9 +2820,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/luke-woodhouse-90-series-3-quick-point-darts",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/luke-woodhouse-series-3-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -2845,7 +2910,9 @@
       "shop": {
         "handle": "sable-02-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: The Dart Depot's. Red Dragon doesn't list one."
+      ],
       "sources": [
         {
           "name": "The Dart Depot",
@@ -2953,9 +3020,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/damon-heta-geo-90-tungsten-quick-point-darts",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/damon-heta-geo-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -2969,7 +3041,7 @@
       "range": "Michael van Gerwen",
       "weight": 23,
       "length": 53,
-      "diameter": 6.3,
+      "diameter": 6.25,
       "tungsten": 90,
       "shape": "Straight",
       "balance": "Centre",
@@ -3023,13 +3095,13 @@
         {
           "weight": 23,
           "length": 53,
-          "diameter": 6.3,
+          "diameter": 6.25,
           "sku": null
         },
         {
           "weight": 25,
           "length": 53,
-          "diameter": 6.5,
+          "diameter": 6.6,
           "sku": null
         }
       ],
@@ -3042,12 +3114,24 @@
       "shop": {
         "handle": "mvg-ts-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: Winmau says this keeps the length and width of the MvG Exact, so the 23g and 25g use the Exact's sizes. The Exact isn't made in 21g, so that one is The Dart Depot's. The Dart Depot says 6.3 mm for the 23g and 6.5 mm for the 25g."
+      ],
       "sources": [
+        {
+          "name": "Winmau",
+          "url": "https://winmau.com/products/winmau-mvg-exact-darts",
+          "covers": "Sizes, from the MvG Exact"
+        },
+        {
+          "name": "Winmau",
+          "url": "https://winmau.com/blogs/news/michael-van-gerwen-s-darts-collection-levels-up",
+          "covers": "That it keeps the Exact's length and width"
+        },
         {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/mvg-ts-switch-points-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -3188,19 +3272,17 @@
       "shop": {
         "handle": "chizzy-series-3-quick-point-90-tungsten-darts"
       },
-      "notes": [
-        "Width: The Dart Depot lists no size for the 25g. Premier Darts lists 6.7 mm."
-      ],
+      "notes": [],
       "sources": [
+        {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/chizzy-90-series-3-quick-point-darts",
+          "covers": "Sizes"
+        },
         {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/chizzy-series-3-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
-        },
-        {
-          "name": "Premier Darts",
-          "url": "https://premierdarts.co.uk/products/harrows-chizzy-series-3-90-tungsten-steel-tip-darts",
-          "covers": "The 25g width"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -3282,7 +3364,9 @@
       "shop": {
         "handle": "fornax-parallel-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: The Dart Depot's. Winmau doesn't list one."
+      ],
       "sources": [
         {
           "name": "The Dart Depot",
@@ -3354,7 +3438,7 @@
         {
           "weight": 25,
           "length": 50.7,
-          "diameter": 7.4,
+          "diameter": 7.5,
           "sku": null
         }
       ],
@@ -3367,12 +3451,19 @@
       "shop": {
         "handle": "gary-anderson-phase-6-ax-point-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: Unicorn's, from its Phase 6 with Volute points. The Dart Depot says 7.4 mm for the 25g Ax Point set."
+      ],
       "sources": [
+        {
+          "name": "Unicorn",
+          "url": "https://unicorn.playwiththebest.com/world-champion-gary-anderson-phase-6-steel-tip-21g-29030x.html",
+          "covers": "Sizes"
+        },
         {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/gary-anderson-phase-6-ax-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -3454,19 +3545,19 @@
         "handle": "torrent-tapered-quick-point-90-tungsten-darts"
       },
       "notes": [
-        "Size: The Dart Depot lists 51 mm and no width. Harrows lists 50 mm long, 7.3 mm wide at 23g and 7.4 mm at 24g, so that is used.",
+        "Size: The Dart Depot lists 51 mm and no width. Harrows' size table says 50 mm long, though its description says 51 mm. The table is used.",
         "Balance: The Dart Depot's description says mid-balanced and its spec list says front-weighted, so it is left blank."
       ],
       "sources": [
         {
-          "name": "The Dart Depot",
-          "url": "https://www.thedartdepot.co.nz/products/torrent-tapered-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
-        },
-        {
           "name": "Harrows",
           "url": "https://www.harrowsdarts.com/products/torrent-tapered-90-quick-point-darts",
-          "covers": "Length and widths"
+          "covers": "Sizes"
+        },
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/torrent-tapered-quick-point-90-tungsten-darts",
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -3580,9 +3671,14 @@
       ],
       "sources": [
         {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/nx-luxe-90-tapered-quick-point-darts",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/nx-luxe-tapered-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -3691,7 +3787,9 @@
       "shop": {
         "handle": "gian-van-veen-ts-switch-points-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: The Dart Depot's. Winmau doesn't list one."
+      ],
       "sources": [
         {
           "name": "The Dart Depot",
@@ -3774,9 +3872,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Target Darts",
+          "url": "https://www.targetdarts.com/black-marque-dragon-g2-sp",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/black-marque-dragon-gen2-sp-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -3901,9 +4004,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/chizzy-90-series-4-quick-point-darts",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/chizzy-series-4-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -3984,7 +4092,9 @@
       "shop": {
         "handle": "armoured-style-3-ax-point-90-tungsten-darts"
       },
-      "notes": [],
+      "notes": [
+        "Size: The Dart Depot's. No size was found on Unicorn's site."
+      ],
       "sources": [
         {
           "name": "The Dart Depot",
@@ -4071,18 +4181,18 @@
         "handle": "mizu-series-05-sp-90-tungsten-darts"
       },
       "notes": [
-        "Size: The Dart Depot lists 52 mm and no width. Target lists 46 mm, and 7.65 or 7.85 mm wide. The photo matches Target, so that is used."
+        "Size: The Dart Depot lists 52 mm and no width. Target's sizes are used, and the photo matches them."
       ],
       "sources": [
         {
-          "name": "The Dart Depot",
-          "url": "https://www.thedartdepot.co.nz/products/mizu-series-05-sp-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
-        },
-        {
           "name": "Target Darts",
           "url": "https://www.targetdarts.com/eu/mizu-series-05-sp",
-          "covers": "Length and widths"
+          "covers": "Sizes"
+        },
+        {
+          "name": "The Dart Depot",
+          "url": "https://www.thedartdepot.co.nz/products/mizu-series-05-sp-90-tungsten-darts",
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -4167,9 +4277,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Target Darts",
+          "url": "https://www.targetdarts.com/us/prime-series-raptor-g7-sp",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/raptor-g7-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -4246,6 +4361,7 @@
         "handle": "jonny-clayton-rd-ultra-switch-points-90-tungsten-darts"
       },
       "notes": [
+        "Size: The Dart Depot's. Red Dragon doesn't list one.",
         "Shape: The Dart Depot's spec list says parallel. The photo narrows a long way at the front, so it is filed under tapered here."
       ],
       "sources": [
@@ -4333,19 +4449,17 @@
       "shop": {
         "handle": "luke-woodhouse-geo-quick-point-90-tungsten-darts"
       },
-      "notes": [
-        "Width: The Dart Depot doesn't list one. Double Top Darts lists 6.6 mm at 23g and 6.7 mm at 24g."
-      ],
+      "notes": [],
       "sources": [
+        {
+          "name": "Harrows",
+          "url": "https://www.harrowsdarts.com/products/luke-woodhouse-geo-90-tungsten-quick-point-darts",
+          "covers": "Sizes"
+        },
         {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/luke-woodhouse-geo-quick-point-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
-        },
-        {
-          "name": "Double Top Darts",
-          "url": "https://www.doubletopdartshop.com/products/harrows-luke-woodhouse-geo-quick-point-90-tungsten-darts",
-          "covers": "Widths"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     },
@@ -4429,9 +4543,14 @@
       "notes": [],
       "sources": [
         {
+          "name": "Target Darts",
+          "url": "https://www.targetdarts.com/us/prime-series-scream-g3-sp",
+          "covers": "Sizes"
+        },
+        {
           "name": "The Dart Depot",
           "url": "https://www.thedartdepot.co.nz/products/scream-g3-90-tungsten-darts",
-          "covers": "Sizes and description. Grip zones are described from its photos"
+          "covers": "Weights and description. Grip zones are described from its photos"
         }
       ]
     }

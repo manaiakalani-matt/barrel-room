@@ -6,7 +6,7 @@ Read this before changing anything. `docs/` has the detail.
 
 1. **True scale is the point of the app.** A barrel is always drawn `length × s` by `diameter × s` pixels, where `s` is one pixels-per-mm value shared by everything on that screen. Never size a barrel to fit its container, and never let CSS `max-width` or `object-fit` touch `.barrel`.
 2. **Never invent a spec.** Every figure in `data/darts.json` needs a source. Unknown is `null`, and the interface says "Not published". If sources disagree, choose one and explain it in `notes`.
-3. **Use the size for the owner's weight.** Other weights of the same dart have different diameters. The headline `length` and `diameter` must equal the matching row in `variants` (a test checks this).
+3. **The maker's specs always win.** This is the owner's rule. Use a shop's size only when the maker lists none, and say so in `notes`. **Use the size for the owner's weight.** Other weights of the same dart have different diameters. The headline `length` and `diameter` must equal the matching row in `variants` (a test checks this).
 4. **This repository is public, and `main` is live.** GitHub Pages serves it at https://manaiakalani-matt.github.io/barrel-room/, so anything pushed to `main` is published. Never commit personal details, private notes or secrets.
 5. **No photos in this repo.** Every barrel is drawn by `js/barrel.js` from the outline and colours in `data/*profiles.json`, so they all match. Cut-outs and photos go in `private/`, which git ignores, and are only used in the owner's private copy. A test fails if a dart gains an `image` or `photos`.
 6. **Escape everything from data.** Views build HTML strings, so every value goes through `esc()`, colours through `hex()`, and links through `safeUrl()`.

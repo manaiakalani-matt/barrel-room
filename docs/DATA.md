@@ -60,10 +60,12 @@ The Shot shelf is the Turbo Point range plus the Zen Juji, which the owner asked
 
 Every steel tip dart there on 30 December 2026 with points you can swap: 85 darts. They use Swiss Point (Target), Switch Point (Winmau and Red Dragon), Quick Point (Harrows), Turbo Point (Shot) and Ax Point (Unicorn). Darts that only mention one of those systems but have fixed points are left out.
 
-Sizes, balance and grip level are the shop's own tables, except:
+The owner's rule is that **the maker's size always wins**. A dart that uses the maker's size has the maker's page first in `sources`. Every other one needs a note starting `Size:` or `Width:`. A test checks all 38 full entries:
 
-- It lists no size for six darts or some of their weights, and wrong ones for a few more. Those figures come from the maker or another shop, and `notes` on each dart says which.
-- `shape` follows the photo where the shop's spec list disagrees with its own description.
+- 23 use the maker's sizes: all the Target Japan and Harrows darts, plus the MvG TS, Gary Anderson Phase 6, Clayton Hiraeth and Price Blue Original. Those last four come from the maker's listing of the same dart with other points, or of the dart it copies.
+- 15 use a shop's, because Winmau, Red Dragon and Unicorn gave no size we could find for them. `notes` on each one says so. If the maker adds one, switch to it.
+
+Balance and grip level are the shop's. `shape` follows the photo where the shop's spec list disagrees with its own description.
 
 Grip names, zones, finishes and summaries were written for this app from the photos and text.
 
@@ -103,7 +105,10 @@ Its shop has no public product list, so `check-shops` skips it. Look through its
 
 | Dart | What differs | Used |
 | --- | --- | --- |
-| Humphries TX1 SP | Diameter 7.16, 7.2 or 7.3 mm. Red Dragon lists none | 7.2 |
+| Humphries TX1 SP | Diameter 7.16, 7.2 or 7.3 mm at retailers. Red Dragon only lists the fixed-point version, at 7.05 | 7.2 |
+| Price Blue Original | 23g is 6.4 mm (Red Dragon) or 6.45 mm (The Dart Depot). Other weights differ too | 6.4 |
+| MvG TS | 25g is 6.6 mm (Winmau, as the MvG Exact) or 6.5 mm (The Dart Depot) | 6.6 |
+| Anderson Phase 6 | 25g is 7.5 mm (Unicorn) or 7.4 mm (The Dart Depot) | 7.5 |
 | Hydro 03, 26g | Length 52.5 mm (Target) or 52.2 mm (retailers) | 52.5 |
 | Bunting Gen5 | Balance front (Target) or even (Darts Corner) | Front |
 | Bolide 05 | Balance centre (Darts Corner) or front (Arrowheadz) | Centre |
