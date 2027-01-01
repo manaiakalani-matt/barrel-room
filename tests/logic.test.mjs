@@ -82,11 +82,17 @@ test('a shop dart matches every weight it comes in, an owned one only its own', 
   assert.ok(!matches(shop, f('26g')));
   assert.ok(!matches({ ...shop, forSale: false }, f('24g')));
 });
-test('a finger stays the same distance from the balance point on every barrel', () => {
+test('a finger stays the same distance from the front of every barrel', () => {
   const long = cyl(), short = cyl({ length: 40, diameter: 8 });
   const thumb = fingerAt(long, 28, 1.75, -1);
   assert.deepEqual(gripOn(long, { thumb }), [{ key: 'thumb', at: 28, y: 1.75, from: -1 }]);
-  assert.deepEqual(gripOn(short, { thumb }), [{ key: 'thumb', at: 23, y: 2, from: -1 }], '3 mm behind the middle, and as far up the fatter barrel');
+  assert.deepEqual(gripOn(short, { thumb }), [{ key: 'thumb', at: 28, y: 2, from: -1 }], 'and as far up the fatter barrel');
+  const ats = (f, d, len) => gripOn(d, Object.fromEntries(f.map((at, i) => [i, { at, v: 0, from: 1 }])), len).map((x) => x.at);
+  assert.deepEqual(ats([10, 20, 41], short, 50), [6, 16, 37], 'the hand moves forward to keep the last finger on, up to 6 mm from the nose');
+  assert.deepEqual(ats([14, 24, 41], short, 50), [7, 17, 34], 'far enough to sit half a fingertip in');
+  assert.deepEqual(ats([3, 20, 45], short, 50), [3, 20, 45], 'the front finger never gets pushed off the nose');
+  assert.deepEqual(ats([-4, 20, 30], short, 50), [-4, 20, 30], 'a finger on the point stays there');
+  assert.deepEqual(ats([-4], short, 50), [-4]);
 });
 test('a finger swaps sides only once it is clear of the barrel', () => {
   assert.equal(fingerAt(cyl(), 20, 3, -1).from, -1);

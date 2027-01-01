@@ -1,6 +1,6 @@
 // "My grip": where this person's fingers sit, drawn on any barrel. One per device, only in localStorage: it is never
 // sent or synced, so everyone who uses the site has their own. js/views/grip.js is the screen that sets it up.
-import { gripOn, hasSize } from './geometry.js';
+import { balancePoint, gripOn, hasSize } from './geometry.js';
 
 const KEY = 'barrel-room:grip';
 /** `w` is how wide a fingertip is drawn, in mm. `from` is the side it comes from until it's moved: 1 above, -1 below. */
@@ -12,14 +12,22 @@ export const FINGERS = {
   little: { label: 'Little', w: 10, from: 1 },
 };
 
-/** { dart, on, fingers: { thumb: { off, v, from } } }, or null. See gripOn() in js/geometry.js for what the numbers mean. */
+/** { dart, len, on, fingers: { thumb: { at, v, from } } }, or null. See gripOn() in js/geometry.js for what the numbers mean. */
 let saved = load();
 function load() {
   try {
     const g = JSON.parse(localStorage.getItem(KEY));
-    const fingers = Object.fromEntries(Object.entries(g.fingers).filter(([k, f]) => Object.hasOwn(FINGERS, k) && [f.off, f.v, f.from].every(Number.isFinite)));
-    return Object.keys(fingers).length ? { dart: String(g.dart), on: g.on === true, fingers } : null;
+    const fingers = Object.fromEntries(Object.entries(g.fingers).filter(([k, f]) => Object.hasOwn(FINGERS, k) && [f.at ?? f.off, f.v, f.from].every(Number.isFinite)));
+    return Object.keys(fingers).length ? { dart: String(g.dart), len: +g.len || null, on: g.on === true, fingers } : null;
   } catch { return null; }
+}
+/** The first version kept `off`, mm behind the balance point of the dart it was marked on. Turns that into `at`. */
+export function updateGrip(get) {
+  if (!saved || saved.len) return;
+  const d = get(saved.dart);
+  if (!d || !hasSize(d)) { saved = null; return; }
+  const b = balancePoint(d);
+  saveGrip({ ...saved, len: d.length, fingers: Object.fromEntries(Object.entries(saved.fingers).map(([k, f]) => [k, { at: f.at ?? b + f.off, v: f.v, from: f.from }])) });
 }
 export const savedGrip = () => saved;
 export const showGrip = () => !!saved?.on;
@@ -40,20 +48,21 @@ function tip(x, y, w, from, far) {
     <rect x="${(x - nail.w / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${nail.w.toFixed(1)}" height="${nail.h.toFixed(1)}" rx="${(nail.w * 0.42).toFixed(1)}" fill="#fff" fill-opacity=".32"/>`;
 }
 
+const place = (d, fingers) => (fingers ? gripOn(d, fingers) : gripOn(d, saved.fingers, saved.len));
 const SIDE = 16; // mm of room past each end of the barrel
 /**
  * The fingers on `d`, at `s` pixels per mm, to put in a .held box around its barrel. `reach` is how many pixels to show
- * above and below the middle of the barrel. They fade out there.
+ * above and below the middle of the barrel. They fade out there. `fingers` is for ones marked on `d` and not saved yet.
  */
-export function fingersOn(d, s, reach, fingers = saved?.fingers) {
-  if (!fingers || !hasSize(d)) return '';
-  const art = gripOn(d, fingers).map((f) => tip((f.at + SIDE) * s, reach - f.y * s, FINGERS[f.key].w * s, f.from, f.from > 0 ? 0 : 2 * reach)).join('');
+export function fingersOn(d, s, reach, fingers) {
+  if (!(fingers || saved) || !hasSize(d)) return '';
+  const art = place(d, fingers).map((f) => tip((f.at + SIDE) * s, reach - f.y * s, FINGERS[f.key].w * s, f.from, f.from > 0 ? 0 : 2 * reach)).join('');
   return `<svg class="grip" aria-hidden="true" width="${((d.length + SIDE * 2) * s).toFixed(1)}" height="${(2 * reach).toFixed(1)}" style="left:${(-SIDE * s).toFixed(1)}px;margin-top:${(-reach).toFixed(1)}px">${art}</svg>`;
 }
 /** How many mm the fingers stick out in front of the nose, and how far behind it they end, over all of `darts`. */
-export function gripEnds(darts, fingers = saved?.fingers, shift = () => 0) {
+export function gripEnds(darts, fingers, shift = () => 0) {
   let front = 0, back = 0;
-  if (fingers) darts.forEach((d, i) => gripOn(d, fingers).forEach((f) => {
+  darts.forEach((d, i) => place(d, fingers).forEach((f) => {
     const w = FINGERS[f.key].w / 2 + 0.5, at = f.at + shift(d, i);
     front = Math.max(front, w - at); back = Math.max(back, at + w);
   }));
@@ -66,7 +75,7 @@ export function gripEnds(darts, fingers = saved?.fingers, shift = () => 0) {
  */
 export function makeRoom(darts, { s, room, free, span, shift, fixed }) {
   if (!showGrip()) return { s, lead: 0 };
-  const { front, back } = gripEnds(darts, saved.fingers, shift);
+  const { front, back } = gripEnds(darts, null, shift);
   if (!fixed) s = Math.min(s, (room + free) / (Math.max(span, back) + front));
   return { s, lead: Math.max(0, front * s - free) };
 }

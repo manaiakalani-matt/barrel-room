@@ -85,18 +85,24 @@ export function balancePoint(d) {
 }
 
 /**
- * My grip. A finger is kept as `off`, its distance in mm behind the balance point (that is where people pick a dart up, so
- * it carries over to a longer or shorter barrel), `v`, how far up or down the barrel its tip is (1 is the top edge, -1 the
- * bottom), and `from`, the side it comes from (1 above, -1 below). `at` is mm from the nose and `y` is mm above the middle.
+ * My grip. A finger is kept as `at`, mm from the nose of the dart it was marked on, `v`, how far up or down the barrel its
+ * tip is (1 is the top edge, -1 the bottom), and `from`, the side it comes from (1 above, -1 below).
  */
 export function fingerAt(d, at, y, from) {
   const r = d.diameter / 2;
-  return { off: clamp(at, -6, d.length + 6) - balancePoint(d), v: clamp(y / r, -1, 1), from: y > r * 1.3 ? 1 : y < -r * 1.3 ? -1 : from };
+  return { at: clamp(at, -6, d.length + 6), v: clamp(y / r, -1, 1), from: y > r * 1.3 ? 1 : y < -r * 1.3 ? -1 : from };
 }
-/** Where saved fingers land on `d`: [{ key, at, y, from }]. They can be off the end of a short barrel. */
-export function gripOn(d, fingers) {
-  const b = balancePoint(d);
-  return Object.entries(fingers).map(([key, f]) => ({ key, at: b + f.off, y: (f.v * d.diameter) / 2, from: f.from }));
+/**
+ * Where those fingers go on `d`: [{ key, at, y, from }], with `y` in mm above the middle. `len` is the length of the barrel
+ * they were marked on. They keep their distance from the front of the barrel. If that leaves one of them off the back of a
+ * shorter barrel, the whole hand moves forward to keep it on, but never so far that the front finger comes off the nose.
+ */
+export function gripOn(d, fingers, len = d.length) {
+  const all = Object.entries(fingers), on = all.map(([, f]) => f.at).filter((at) => at >= 0 && at <= len);
+  const edge = Math.min(6, len - Math.max(...on)); // as near the back as it was, or half a fingertip in
+  const over = on.length ? Math.max(0, Math.max(...on) + edge - d.length) : 0;
+  const move = Math.min(over, on.length ? Math.max(0, Math.min(...on) - 6) : 0);
+  return all.map(([key, f]) => ({ key, at: f.at - move, y: (f.v * d.diameter) / 2, from: f.from }));
 }
 
 /** Length divided by diameter. Higher means slimmer. */

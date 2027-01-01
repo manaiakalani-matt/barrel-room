@@ -27,7 +27,10 @@ function openGrip(about) {
   const was = savedGrip();
   const sized = (id) => { const d = id && store.get(id); return d && hasSize(d) ? d : null; };
   let d = sized(about) || sized(was?.dart);
-  let fingers = structuredClone(was?.fingers || {});
+  // The saved fingers, or the ones marked so far, moved onto another dart to carry on from there.
+  const onto = (x, from, len) => Object.fromEntries(gripOn(x, from, len).map((f) => [f.key, { ...from[f.key], at: f.at }]));
+  let fingers = !was ? {} : d ? onto(d, was.fingers, was.len) : structuredClone(was.fingers);
+  let len = d?.length || was?.len; // of the dart they're measured on
   let asking = was ? null : FIRST[0]; // the finger that the next tap places
   let photo = null; // a canvas, kept only while this is open
   let ends = [];    // where the barrel's front and back are in the photo, in its own pixels
@@ -179,10 +182,15 @@ function openGrip(about) {
     show();
   }
 
-  $('#gDart', dlg).onchange = (e) => { d = sized(e.target.value); draw(); };
+  $('#gDart', dlg).onchange = (e) => {
+    const next = sized(e.target.value);
+    if (next) { if (len) fingers = onto(next, fingers, len); len = next.length; }
+    d = next;
+    draw();
+  };
   $('#gSave', dlg).onclick = () => {
     const on = $('#gOn', dlg).checked;
-    const kept = saveGrip({ dart: d.id, on, fingers });
+    const kept = saveGrip({ dart: d.id, len: d.length, on, fingers });
     dlg.close();
     stay($('#view'), '#myGrip');
     toast(!kept ? 'This browser won’t keep it after you leave' : on ? 'Grip saved' : 'Grip saved. Tap My grip to see it');

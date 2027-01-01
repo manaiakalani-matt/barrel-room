@@ -2,6 +2,7 @@
 import * as store from './store.js';
 import { $, $$ } from './util.js';
 import { drawTray } from './ui.js';
+import { updateGrip } from './grip.js';
 import * as rack from './views/rack.js';
 import * as dart from './views/dart.js';
 import * as compare from './views/compare.js';
@@ -57,6 +58,7 @@ const start = async (saved) => {
     console.error(e);
     return;
   }
+  updateGrip(store.get);
   store.onChange(refresh);
   document.addEventListener('focusout', () => setTimeout(() => { if (stale && !busy()) show(); }, 0));
   $('#dlg').addEventListener('close', () => setTimeout(() => { if (stale && !busy()) show(); }, 0));
