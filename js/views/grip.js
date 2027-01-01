@@ -1,7 +1,7 @@
 // "My grip": the switch that shows it, and the dialog that sets it up by tapping a drawing or a photo.
 import * as store from '../store.js';
 import { SHOPS } from '../shops.js';
-import { FINGERS, fingersOn, savedGrip, saveGrip, showGrip } from '../grip.js';
+import { FINGERS, fingersOn, gripEnds, savedGrip, saveGrip, showGrip } from '../grip.js';
 import { balancePoint, fingerAt, gripOn, hasSize } from '../geometry.js';
 import { barrel, outlinePath } from '../barrel.js';
 import { esc, field, num, picture, shortName, $, $$ } from '../util.js';
@@ -21,7 +21,7 @@ export function bindGrip(el, about) {
 
 const FIRST = ['thumb', 'index', 'middle']; // asked for in turn. The others are there to add.
 const NAMES = { thumb: 'thumb', index: 'index finger', middle: 'middle finger', ring: 'ring finger', little: 'little finger' };
-const SPAN = 64; // mm across the picture: the longest barrel, with room for a finger off each end
+const SPAN = 64, EDGE = 7; // mm across the picture, and at least this much past each end of the barrel, to hold a finger there
 
 function openGrip(about) {
   const was = savedGrip();
@@ -114,7 +114,8 @@ function openGrip(about) {
   /** The barrel level and to scale, nose left: the drawing, or the photo turned and sized to match it. */
   function markFingers() {
     const stage = $('#gStage', body), W = stage.clientWidth;
-    const s = W / SPAN, left = ((SPAN - d.length) / 2) * s, H = Math.round((photo ? 46 : 32) * s), mid = H / 2;
+    const { front, back } = gripEnds([d], fingers), side = Math.max(EDGE, (SPAN - d.length) / 2); // fingers set on another dart can be further out
+    const fore = Math.max(side, front), s = W / (fore + Math.max(d.length + side, back)), left = fore * s, H = Math.round((photo ? 46 : 32) * s), mid = H / 2;
     stage.style.height = `${H}px`;
     stage.innerHTML = photo ? `<canvas></canvas><svg class="marks" aria-hidden="true"><path d="${outlinePath(d, s, { x: left, cy: mid, smoothGrooves: true })}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><path d="${outlinePath(d, s, { x: left, cy: mid, smoothGrooves: true })}" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="5 4"/></svg><div class="held" id="gHeld"></div>`
       : `<div class="held" id="gHeld">${barrel(d, s)}<div id="gTips"></div></div>`;

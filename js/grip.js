@@ -50,5 +50,25 @@ export function fingersOn(d, s, reach, fingers = saved?.fingers) {
   const art = gripOn(d, fingers).map((f) => tip((f.at + SIDE) * s, reach - f.y * s, FINGERS[f.key].w * s, f.from, f.from > 0 ? 0 : 2 * reach)).join('');
   return `<svg class="grip" aria-hidden="true" width="${((d.length + SIDE * 2) * s).toFixed(1)}" height="${(2 * reach).toFixed(1)}" style="left:${(-SIDE * s).toFixed(1)}px;margin-top:${(-reach).toFixed(1)}px">${art}</svg>`;
 }
+/** How many mm the fingers stick out in front of the nose, and how far behind it they end, over all of `darts`. */
+export function gripEnds(darts, fingers = saved?.fingers, shift = () => 0) {
+  let front = 0, back = 0;
+  if (fingers) darts.forEach((d, i) => gripOn(d, fingers).forEach((f) => {
+    const w = FINGERS[f.key].w / 2 + 0.5, at = f.at + shift(d, i);
+    front = Math.max(front, w - at); back = Math.max(back, at + w);
+  }));
+  return { front, back };
+}
+/**
+ * A finger can land on the point, ahead of a short barrel. This makes room for it: given the scale and the pixels there
+ * are for `span` mm, it returns { s, lead }, the scale to use and how many pixels to move every barrel to the right.
+ * `free` is the margin in front of the barrels. `fixed` keeps the scale, for life size.
+ */
+export function makeRoom(darts, { s, room, free, span, shift, fixed }) {
+  if (!showGrip()) return { s, lead: 0 };
+  const { front, back } = gripEnds(darts, saved.fingers, shift);
+  if (!fixed) s = Math.min(s, (room + free) / (Math.max(span, back) + front));
+  return { s, lead: Math.max(0, front * s - free) };
+}
 /** A barrel with my grip on it, if that's switched on. */
 export const held = (html, d, s, reach) => (showGrip() ? `<div class="held">${html}${fingersOn(d, s, reach)}</div>` : html);

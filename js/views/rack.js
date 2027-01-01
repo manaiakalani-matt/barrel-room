@@ -11,7 +11,7 @@ import { esc, field, num, safeUrl, shortName, $, $$, debounce, redraw } from '..
 import { openDialog, pick, ruler, oursSwitch, bindOurs } from '../ui.js';
 import { openEditor } from './edit.js';
 import { openCalibrate } from './calibrate.js';
-import { held } from '../grip.js';
+import { held, makeRoom } from '../grip.js';
 import { gripSwitch, bindGrip } from './grip.js';
 
 const QUICK = [
@@ -71,9 +71,10 @@ export function render(el, shelf = 'ours') {
     const pad = parseFloat(getComputedStyle($('.rackhead', el)).paddingLeft);
     const names = narrow ? 0 : Math.min(330, W * 0.26);
     const side = 330;
-    const x0 = narrow ? pad : names;
     const room = narrow ? W - pad * 2 : W - names - side - pad;
-    const s = life ? lifeSize() : Math.min(16, room / 55);
+    const { s, lead } = makeRoom(sized, { s: life ? lifeSize() : Math.min(16, room / 55), room, free: narrow ? pad - 4 : 0, span: 55, fixed: life });
+    // At life size on a small phone, don't push the back of the longest barrel off the screen to fit a finger in.
+    const x0 = (narrow ? pad : names) + (life ? Math.min(lead, Math.max(0, room - Math.max(...lens) * s)) : lead);
     rows.style.cssText = `--s:${s}px;--x0:${x0}px;--names:${names}px`;
     $('#ruler', el).innerHTML = ruler(s, x0, 55);
     const list = apply(darts, f);

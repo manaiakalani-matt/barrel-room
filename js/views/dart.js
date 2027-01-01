@@ -8,7 +8,7 @@ import { pick, toast } from '../ui.js';
 import { similar } from '../similar.js';
 import { openEditor } from './edit.js';
 import { SHOPS } from '../shops.js';
-import { held } from '../grip.js';
+import { held, makeRoom } from '../grip.js';
 import { gripSwitch, bindGrip } from './grip.js';
 
 const SPAN = 54; // every dart page shows this many mm, so barrels stay comparable between pages
@@ -65,15 +65,17 @@ export function render(el, id) {
   function stage() {
     const box = $('#stage', el);
     const W = box.clientWidth;
-    const s = W / SPAN;
+    let s = W / SPAN, lead = 0;
     if (!sized) { box.innerHTML = `<div class="stage" style="cursor:default;padding-block:20px">${barrel(d, s)}</div>`; return; }
     if (zoomed) { box.innerHTML = `<div class="scroller">${barrel(d, Math.max(s * 2.6, 22))}</div><p class="small" style="font-weight:600">Swipe along the barrel to see the grip up close.</p>`; return; }
+    // Room for the finger that sticks out furthest on any dart, so the scale is still the same on every page.
+    ({ s, lead } = makeRoom([d, ...store.all(), ...Object.keys(SHOPS).flatMap((k) => store.shop(k))].filter(hasSize), { s, room: W, free: box.getBoundingClientRect().left - 4, span: SPAN }));
     const h = Math.max(8.6 * s, 60), chart = 86, w = d.length * s;
     box.innerHTML = `
-      <div class="stage" id="grab"><div class="hold" style="height:${h}px">${held(barrel(d, s), d, s, h / 2 + 12)}</div>
+      <div class="stage" id="grab" style="margin-left:${lead}px"><div class="hold" style="height:${h}px">${held(barrel(d, s), d, s, h / 2 + 12)}</div>
         <svg style="display:block;overflow:visible" width="${w}" height="${chart}" aria-hidden="true">${chartSvg(d, w, chart)}</svg>
         <svg class="over" width="100%" height="100%" aria-hidden="true"><g id="jaws" fill="currentColor"></g></svg></div>
-      <input class="cal" id="cal" type="range" min="0" max="${d.length}" step="0.1" value="${at}" aria-label="Caliper position, millimetres from the nose" style="width:${w + 30}px;margin-left:-15px">
+      <input class="cal" id="cal" type="range" min="0" max="${d.length}" step="0.1" value="${at}" aria-label="Caliper position, millimetres from the nose" style="width:${w + 30}px;margin-left:${lead - 15}px">
       <p class="read"><b id="dia"></b><span id="where"></span></p>`;
     const cal = $('#cal', box);
     const paint = () => {

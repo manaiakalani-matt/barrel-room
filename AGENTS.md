@@ -74,7 +74,7 @@ Keep them apart: counts and closest matches rely on `all()` meaning our darts on
 
 Each person has their own, so it is only in `localStorage` (`barrel-room:grip`), never in the database or a link. It is a picture and nothing more, by the owner's choice: no widths, tips or scores about it. It is off until someone switches it on.
 
-A finger is saved as its distance from the barrel's estimated balance point, so it lands in the matching place on a longer or shorter dart. `held()` wraps a barrel with the fingers on top. The barrel itself must not move or change size. A photo is only ever a canvas in the open dialog: two taps on the ends of the barrel give its scale and angle, and it is turned level, nose left.
+A finger is saved as its distance from the barrel's estimated balance point, so it lands in the matching place on a longer or shorter dart. `held()` wraps a barrel with the fingers on top. The barrel itself must not change shape or stretch. A finger can land on the point, ahead of a short barrel, so each screen calls `makeRoom()` first, which moves every barrel right by the same amount. A photo is only ever a canvas in the open dialog: two taps on the ends of the barrel give its scale and angle, and it is turned level, nose left.
 
 ## Traps
 

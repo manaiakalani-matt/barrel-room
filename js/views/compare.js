@@ -8,7 +8,7 @@ import { drawTray, oursSwitch, bindOurs, toast } from '../ui.js';
 import { SHOPS, RACKS, distinct } from '../shops.js';
 import { similar } from '../similar.js';
 import { plot } from '../plot.js';
-import { held } from '../grip.js';
+import { held, makeRoom } from '../grip.js';
 import { gripSwitch, bindGrip } from './grip.js';
 
 const LINES = ['#e0301e', '#1f6fe5', '#12936a', '#b45ad9', '#e08a00'];
@@ -34,23 +34,24 @@ export function render(el) {
     <section class="block"><div class="tools split"><h2>Every spec</h2><button class="chip" id="diff" aria-pressed="${view.onlyDiff}">Only show differences</button></div><div class="scroll">${table(darts)}</div></section></div>`;
 
   const s = () => $('#cmp', el).clientWidth;
-  function offsets(scale, W) {
-    const pad = 14, L = Math.max(...sized.map((d) => d.length));
+  // How far back each nose sits, in mm.
+  function offsets() {
+    const L = Math.max(...sized.map((d) => d.length));
     const wide = sized.map(widestAt), far = Math.max(...wide);
-    return sized.map((d, i) => pad + scale * ({ nose: 0, rear: L - d.length, middle: (L - d.length) / 2, widest: far - wide[i] }[view.align]));
+    return sized.map((d, i) => ({ nose: 0, rear: L - d.length, middle: (L - d.length) / 2, widest: far - wide[i] }[view.align]));
   }
-  function scaleFor(W) {
-    // "Widest" can push barrels past the longest one's end, so measure the real span.
-    const wide = sized.map(widestAt), far = Math.max(...wide);
-    const span = view.align === 'widest' ? Math.max(...sized.map((d, i) => far - wide[i] + d.length)) : Math.max(...sized.map((d) => d.length));
-    return Math.min(20, (W - 28) / Math.max(span, 54));
-  }
-  let off = [], sc = 1;
+  let off = [], sc = 1, left = 14; // `left` is where 0 on the caliper is, in px
   function stage() {
     if (!sized.length) return;
     const box = $('#cmp', el), W = s();
     $('#xw', el).hidden = view.mode !== 'over';
-    sc = scaleFor(W); off = offsets(sc, W);
+    const back = offsets();
+    // "Widest" can push barrels past the longest one's end, so measure the real span.
+    const span = Math.max(54, ...sized.map((d, i) => back[i] + d.length));
+    sc = Math.min(20, (W - 28) / span); left = 14;
+    if (view.mode === 'stack') { const r = makeRoom(sized, { s: sc, room: W - 28, free: 10, span, shift: (d, i) => back[i] }); sc = r.s; left += r.lead; }
+    off = back.map((mm) => left + mm * sc);
+    cursor = Math.min(cursor, (W - 15 - left) / sc);
     if (view.mode === 'stack') {
       const h = 9.2 * sc + 40;
       box.className = 'cmp';
@@ -61,14 +62,14 @@ export function render(el) {
       box.innerHTML = `<svg height="${h}" role="img" aria-label="Outlines laid over each other">${sized.map((d, i) => `<path d="${outlinePath({ ...d, diameter: d.diameter * k }, sc, { x: off[i], cy, smoothGrooves: true })}" fill="${LINES[darts.indexOf(d)]}" fill-opacity=".07" stroke="${LINES[darts.indexOf(d)]}" stroke-width="2" stroke-linejoin="round"/>`).join('')}</svg><div class="cur"></div>`;
     }
     const cal = $('#cal', el);
-    cal.max = ((W - 28) / sc).toFixed(1);
+    cal.max = ((W - 15 - left) / sc).toFixed(1);
     cal.value = cursor;
-    cal.style.cssText = `width:${(W - 28) + 30}px;margin-left:calc(var(--pad)*-1 - 1px)`;
+    cal.style.cssText = `width:${W + 15 - left}px;margin-left:calc(var(--pad)*-1 + ${left - 15}px)`;
     read();
     $$('[data-drop]', box).forEach((b) => { b.onpointerdown = (e) => e.stopPropagation(); b.onclick = () => { togglePick(b.dataset.drop); drawTray(); redraw(); }; });
   }
   function read() {
-    const x = 14 + cursor * sc;
+    const x = left + cursor * sc;
     $('.cur', el).style.left = `${x}px`;
     const vals = sized.map((d, i) => diameterAt(d, (x - off[i]) / sc));
     const txt = (v) => (v == null ? 'off the end' : `${v.toFixed(2)} mm`);
@@ -92,7 +93,7 @@ export function render(el) {
 
   if (sized.length) {
     const box = $('#cmp', el);
-    const drag = (e) => { cursor = Math.max(0, Math.min((s() - 28) / sc, (e.clientX - box.getBoundingClientRect().left - 14) / sc)); $('#cal', el).value = cursor; read(); };
+    const drag = (e) => { cursor = Math.max(0, Math.min((s() - 15 - left) / sc, (e.clientX - box.getBoundingClientRect().left - left) / sc)); $('#cal', el).value = cursor; read(); };
     box.onpointerdown = (e) => { box.setPointerCapture(e.pointerId); drag(e); };
     box.onpointermove = (e) => { if (box.hasPointerCapture(e.pointerId)) drag(e); };
     $('#cal', el).oninput = (e) => { cursor = +e.target.value; read(); };

@@ -76,7 +76,7 @@ label input,label select,label textarea{margin-top:4px;font-weight:400}
 .nm b{display:block;font-size:30px;line-height:1;font-weight:850;font-stretch:66%;text-wrap:balance}
 .nm span{font-weight:600;font-size:15px}
 /* Its height is fixed, so barrels off screen can be left undrawn without moving anything. */
-.zone{content-visibility:auto;position:relative;height:calc(var(--s)*9 + 34px);display:flex;align-items:center}
+.zone{padding-left:calc(var(--x0) - var(--names));content-visibility:auto;position:relative;height:calc(var(--s)*9 + 34px);display:flex;align-items:center}
 .sp{pointer-events:none;display:flex;gap:22px;padding-right:18px;position:relative}
 .sp div{display:flex;flex-direction:column;align-items:flex-end}
 .sp b{font-size:26px;line-height:1.05;font-weight:800;font-stretch:72%;font-variant-numeric:tabular-nums}
@@ -90,7 +90,7 @@ label input,label select,label textarea{margin-top:4px;font-weight:400}
   .row{grid-template-columns:1fr auto;padding-block:14px 12px}
   .nm{padding:0 0 0 var(--pad);grid-column:1;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px}
   .nm b{font-size:28px}
-  .zone{grid-column:1/-1;grid-row:2;padding-left:var(--x0);height:calc(var(--s)*8.4 + 22px)}
+  .zone{grid-column:1/-1;grid-row:2;height:calc(var(--s)*8.4 + 22px)}
   .sp{grid-column:1/-1;grid-row:3;padding:0 var(--pad);gap:16px;flex-wrap:wrap}
   .sp div{flex-direction:row;align-items:baseline;gap:4px}
   .sp b{font-size:19px}.sp span{font-size:14px}
@@ -201,8 +201,8 @@ input.cal::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;ba
 /* compare */
 .band{background:var(--field);color:var(--on);position:relative;display:flex;align-items:center;overflow:hidden}
 .band+.band{border-top:1px solid color-mix(in srgb,var(--on) 38%,transparent)}
-.band .lab{position:absolute;left:12px;top:7px;font-weight:750;font-stretch:78%;font-size:17px;line-height:1}
-.band .val{position:absolute;right:10px;top:6px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.band .lab{z-index:2;position:absolute;left:12px;top:7px;font-weight:750;font-stretch:78%;font-size:17px;line-height:1}
+.band .val{z-index:2;position:absolute;right:10px;top:6px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
 .band .barrel{transition:none;transform:none!important}
 .band .drop{position:absolute;right:2px;bottom:0;width:44px;height:44px;border:0;background:none;color:inherit;font-size:28px;line-height:1;z-index:3}
 .cmp{position:relative;touch-action:pan-y;cursor:ew-resize;margin-inline:calc(var(--pad)*-1)}
