@@ -85,8 +85,7 @@
       "summary": "Wide body, maximum bite. The faceted middle is the hook, and it rates 5 out of 5 for grip.",
       "colour": {
         "field": "#1c3f94",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "future-knights-darkstar-turbo-point-90-steel-tip-darts"
@@ -183,8 +182,7 @@
       "summary": "Tyre tread on a torpedo. Chunky pattern under the front fingers, plain rings behind.",
       "colour": {
         "field": "#e3a02b",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "badlands-tova-turbo-point-90-steel-tip-darts"
@@ -275,8 +273,7 @@
       "summary": "Front-weighted with three separate places to hold, so your fingers always know where they are.",
       "colour": {
         "field": "#4b2a86",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "viking-shield-maiden-turbo-point-90-steel-tip-darts"
@@ -368,8 +365,7 @@
       "summary": "Slim, straight and rated 5 out of 5. The dip in the middle gives your thumb a home.",
       "colour": {
         "field": "#9c3f1e",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "viking-wolf-turbo-point-90-steel-tip-darts"
@@ -465,8 +461,7 @@
       "summary": "The front and back match, with a dip between them to push from.",
       "colour": {
         "field": "#c9d3da",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "ai-scorpula-turbo-point-90-steel-tip-darts"
@@ -556,8 +551,7 @@
       "summary": "A slick missile with a different feel every few millimetres.",
       "colour": {
         "field": "#0b6e77",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "ai-replicant-turbo-point-90-steel-tip-darts"
@@ -648,8 +642,7 @@
       "summary": "Looks like patterned steel. The etching adds a little grip on top of the shark cuts.",
       "colour": {
         "field": "#f0a21e",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "alchemy-runstel-turbo-point-90-steel-tip-darts"
@@ -740,8 +733,7 @@
       "summary": "Short and stocky with the weight up front. The swept nose is like nothing else in the range.",
       "colour": {
         "field": "#17b3bf",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "alchemy-volta-turbo-point-90-steel-tip-darts"
@@ -832,8 +824,7 @@
       "summary": "95% tungsten, so it stays slim for a torpedo. The wide spiral windows are the place to hold it.",
       "colour": {
         "field": "#17130c",
-        "ink": "#f0c659",
-        "accent": "#f0c659"
+        "ink": "#f0c659"
       },
       "shop": {
         "handle": "alchemy-auro-turbo-point-95-steel-tip-darts"
@@ -924,8 +915,7 @@
       "summary": "Long, slim and rated 5 out of 5 for grip.",
       "colour": {
         "field": "#33415c",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "future-knights-ironsoul-turbo-point-90-steel-tip-darts"
@@ -1012,8 +1002,7 @@
       "summary": "Slim and simple. The black band in the middle tells your fingers where they are.",
       "colour": {
         "field": "#c81f2d",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "michael-smith-achieve-turbo-point-90-steel-tip-darts"
@@ -1104,8 +1093,7 @@
       "summary": "95% tungsten and the busiest barrel here. The scaly tail is the grip to look at.",
       "colour": {
         "field": "#a3171c",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "future-knights-st-george-turbo-point-95-steel-tip-darts"
@@ -1196,8 +1184,7 @@
       "summary": "Two gentle dips cut with 45-degree channels give you a firm push point at the back.",
       "colour": {
         "field": "#0c7a45",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "alchemy-mythril-turbo-point-90-steel-tip-darts"
@@ -1282,8 +1269,7 @@
       "summary": "Three very different grips on one missile, with a spiral tail that suits rolling the dart as you draw back.",
       "colour": {
         "field": "#17482c",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "celt-druid-turbo-point-90-steel-tip-darts"
@@ -1381,8 +1367,7 @@
       "summary": "Fat at the front and thinning quickly, so the weight sits right behind the point.",
       "colour": {
         "field": "#d3a441",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "celt-cernunnos-turbo-point-90-steel-tip-darts"
@@ -1478,8 +1463,7 @@
       "summary": "The carving is by master carver Whare Thompson. Slim, straight and the only one here that goes down to 21g.",
       "colour": {
         "field": "#8f1d1d",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "warrior-taiaha-turbo-point-90-steel-tip-darts"
@@ -1497,8 +1481,8 @@
       "id": "shot-oconnor",
       "listOrder": 717,
       "brand": "Shot",
-      "name": "Willie O'Connor",
-      "player": "Willie O'Connor",
+      "name": "Willie O’Connor",
+      "player": "Willie O’Connor",
       "range": "Pro Series",
       "weight": 23,
       "length": 50,
@@ -1541,7 +1525,7 @@
         "length": null
       },
       "flight": {
-        "name": "Willie O'Connor",
+        "name": "Willie O’Connor",
         "shape": "Small standard"
       },
       "thread": "2BA",
@@ -1560,11 +1544,10 @@
           "sku": "WOTP-24"
         }
       ],
-      "summary": "Built around O'Connor's rear grip: sharp slots up front, a clean tail to push from.",
+      "summary": "Built around O’Connor’s rear grip: sharp slots up front, a clean tail to push from.",
       "colour": {
         "field": "#0e7a34",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "pro-series-willie-oconnor-turbo-point-90-steel-tip-darts"
@@ -1582,9 +1565,9 @@
       "id": "shot-magpie",
       "listOrder": 718,
       "brand": "Shot",
-      "name": "Willie O'Connor Magpie",
-      "shortName": "O'Connor Magpie",
-      "player": "Willie O'Connor",
+      "name": "Willie O’Connor Magpie",
+      "shortName": "O’Connor Magpie",
+      "player": "Willie O’Connor",
       "range": "Pro Series",
       "weight": 23,
       "length": 50,
@@ -1627,7 +1610,7 @@
         "length": null
       },
       "flight": {
-        "name": "Willie O'Connor",
+        "name": "Willie O’Connor",
         "shape": "Small standard"
       },
       "thread": "2BA",
@@ -1646,11 +1629,10 @@
           "sku": "WOMTP-24"
         }
       ],
-      "summary": "The same barrel as the green and orange O'Connor, in black and silver, for less.",
+      "summary": "The same barrel as the green and orange O’Connor, in black and silver.",
       "colour": {
         "field": "#1d1f22",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "pro-series-willie-oconnor-magpie-turbo-point-90-steel-tip-darts"
@@ -1739,8 +1721,7 @@
       "summary": "Rated 5 out of 5 for grip. The blasted finish makes it dry and matt to touch.",
       "colour": {
         "field": "#dfe6ec",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "camo-polar-turbo-point-90-steel-tip-darts"
@@ -1830,8 +1811,7 @@
       "summary": "The camo is a ceramic coating with grip in it, meant to hold in dry or sweaty hands.",
       "colour": {
         "field": "#4a5a3a",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "camo-ghillie-turbo-point-90-steel-tip-darts"
@@ -1921,8 +1901,7 @@
       "summary": "95% tungsten with four raised dials, like a rifle scope. The shortest scallop here.",
       "colour": {
         "field": "#a3946a",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "camo-longshot-turbo-point-95-steel-tip-darts"
@@ -2000,8 +1979,7 @@
       "summary": "One big sweeping dip in the middle that you can find with your eyes shut. Comes in 23g only.",
       "colour": {
         "field": "#e8bd4a",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "pro-series-alexander-merkx-turbo-point-90-steel-tip-darts"
@@ -2079,8 +2057,7 @@
       "summary": "A teardrop with plain, even rings. Nothing tricky about it, in 22g only.",
       "colour": {
         "field": "#d9703f",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "pro-series-raymond-smith-guru-turbo-point-90-steel-tip-darts"
@@ -2158,8 +2135,7 @@
       "summary": "The only rear-weighted dart in the range. Made with Tata, who threw the first nine-darter on the DPNZ Pro Tour.",
       "colour": {
         "field": "#2b3a42",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "pro-series-jonny-tata-turbo-point-90-steel-tip-darts"
@@ -2238,8 +2214,7 @@
       "summary": "The longest and slimmest here at 55 by 6.3 mm. Every set comes out of the coating a different colour.",
       "colour": {
         "field": "#5b2a86",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "pro-series-stowe-buntz-3-0-turbo-point-90-steel-tip-darts"
@@ -2318,8 +2293,7 @@
       "summary": "More than 300 contact points on a slim barrel. The 2.0 is nearly the same size.",
       "colour": {
         "field": "#0f8f98",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "niels-zonneveld-turbo-point-90-steel-tip-darts"
@@ -2404,8 +2378,7 @@
       "summary": "Slim, straight and grippy at both ends, with fine rings right at the tail if you hold it far back.",
       "colour": {
         "field": "#d9dbdd",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "pro-series-niels-zonneveld-2-0-turbo-point-90-steel-tip-darts"
@@ -2501,8 +2474,7 @@
       "summary": "Short and front-weighted, with a feather pattern by Whare Thompson. Comes in four weights.",
       "colour": {
         "field": "#e8604a",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "warrior-awe-turbo-point-90-steel-tip-darts"
@@ -2589,11 +2561,10 @@
           "sku": "WKTP-25"
         }
       ],
-      "summary": "Shot's 50th birthday dart, with a ta moko design by Whare Thompson running the whole length.",
+      "summary": "Shot’s 50th birthday dart, with a ta moko design by Whare Thompson running the whole length.",
       "colour": {
         "field": "#6d1f24",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "warrior-kapene-turbo-point-90-steel-tip-darts"
@@ -2690,8 +2661,7 @@
       "summary": "A wide dip at the back and long ridges at the front. The number 4 is the black one.",
       "colour": {
         "field": "#275d7b",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "tribal-weapon-4-turbo-point-90-steel-tip-darts"
@@ -2776,8 +2746,7 @@
       "summary": "The bronze one of the pair. Fat in the middle with a deep dip to push from.",
       "colour": {
         "field": "#8a4518",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "tribal-weapon-1-turbo-point-90-steel-tip-darts"
@@ -2868,8 +2837,7 @@
       "summary": "Shot rates it 6 out of 5 for grip. A straight barrel with a lot of bite at the back.",
       "colour": {
         "field": "#d9772b",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "gnarly-shredda-turbo-point-90-steel-tip-darts"
@@ -2966,8 +2934,7 @@
       "summary": "Shot rates it 6 out of 5 for grip. A fat torpedo, and one of the widest choices of weight.",
       "colour": {
         "field": "#1b8a8f",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "gnarly-rippah-turbo-point-90-steel-tip-darts"
@@ -3059,8 +3026,7 @@
       "summary": "The grippiest dart Shot makes: 7 out of 5, by its own scale. Short, fat and front-weighted.",
       "colour": {
         "field": "#f0c419",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "gnarly-smasha-turbo-point-90-steel-tip-darts"
@@ -3150,8 +3116,7 @@
       "summary": "From the same Zen range as the Zen Tanto, but shaped with a dip that steers your fingers to one spot.",
       "colour": {
         "field": "#efe4d0",
-        "ink": "#17120a",
-        "accent": "#17120a"
+        "ink": "#17120a"
       },
       "shop": {
         "handle": "zen-scallop-steel-tip-dart-set"
@@ -3241,8 +3206,7 @@
       "summary": "The plain one, and the closest of these to the Zen Tanto. Same length, a little fatter.",
       "colour": {
         "field": "#e9d5c0",
-        "ink": "#17120a",
-        "accent": "#17120a"
+        "ink": "#17120a"
       },
       "shop": {
         "handle": "zen-straight-steel-tip-dart-set"
@@ -3331,8 +3295,7 @@
       "summary": "Short and front-weighted, for holding near the front.",
       "colour": {
         "field": "#dcd0bd",
-        "ink": "#17120a",
-        "accent": "#17120a"
+        "ink": "#17120a"
       },
       "shop": {
         "handle": "zen-torpedo-steel-tip-dart-set"
@@ -3421,8 +3384,7 @@
       "summary": "Only 37 mm long and 8.5 mm wide. The shortest and fattest dart in the whole app.",
       "colour": {
         "field": "#f3ead9",
-        "ink": "#17120a",
-        "accent": "#17120a"
+        "ink": "#17120a"
       },
       "shop": {
         "handle": "zen-bomber-steel-tip-dart-set"
@@ -3512,8 +3474,7 @@
       "summary": "Tapered at both ends with the weight in the middle, and comes in a lighter 22g.",
       "colour": {
         "field": "#e4dccb",
-        "ink": "#17120a",
-        "accent": "#17120a"
+        "ink": "#17120a"
       },
       "shop": {
         "handle": "zen-missile-steel-tip-dart-set"
@@ -3608,8 +3569,7 @@
       "summary": "Short, fat and front-weighted, with a smooth rolling grip and bright pink bands. The points are fixed, so you can’t swap them.",
       "colour": {
         "field": "#d94fa0",
-        "ink": "#1a0612",
-        "accent": "#1a0612"
+        "ink": "#1a0612"
       },
       "shop": {
         "handle": "zen-juji-steel-tip-dart-set"
@@ -3717,11 +3677,10 @@
           "sku": "MSS2TP-25"
         }
       ],
-      "summary": "Michael Smith's own shape: slim, straight and dry to touch.",
+      "summary": "Michael Smith’s own shape: slim, straight and dry to touch.",
       "colour": {
         "field": "#b3202c",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "michael-smith-series-ii-steel-tip-dart-set"
@@ -3812,8 +3771,7 @@
       "summary": "95% tungsten with a different grip in each third, rated 6 out of 5.",
       "colour": {
         "field": "#4a3426",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "gnarly-gnasha-steel-tip-dart-set-95-tungsten-barrels"
@@ -3904,14 +3862,13 @@
       "summary": "Wide, woven-looking fins at the front and a square grid at the tail.",
       "colour": {
         "field": "#5a6672",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "goths-wulfaz-steel-tip-dart-set-90-tungsten-barrels"
       },
       "notes": [
-        "Shot's product codes for the 23, 24 and 25g don't match its own size table. Check the weight on the order before you pay."
+        "Shot’s product codes for the 23, 24 and 25g don’t match its own size table. Check the weight on the order before you pay."
       ],
       "sources": [
         {
@@ -3998,8 +3955,7 @@
       "summary": "Rated 5 out of 5. The woven purple tail is the part your fingers will notice.",
       "colour": {
         "field": "#3c2a78",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "goths-visara-steel-tip-dart-set-90-tungsten-barrels"
@@ -4092,14 +4048,13 @@
       "summary": "95% tungsten with the grip up front, then a smooth gold band as a landmark.",
       "colour": {
         "field": "#7d1517",
-        "ink": "#ffe08a",
-        "accent": "#ffe08a"
+        "ink": "#ffe08a"
       },
       "shop": {
         "handle": "goths-alaric-steel-tip-dart-set-95-tungsten-barrels"
       },
       "notes": [
-        "Shot's description says the front grip is 5 out of 5. Its spec list says 4 out of 5, which is used here."
+        "Shot’s description says the front grip is 5 out of 5. Its spec list says 4 out of 5, which is used here."
       ],
       "sources": [
         {
@@ -4176,14 +4131,13 @@
       "summary": "Version two of the dart made with Haupai Puha, known as Hopes.",
       "colour": {
         "field": "#454b52",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "haupai-puha-steel-tip-dart-set"
       },
       "notes": [
-        "Shot's shop tags call this straight and its spec list says torpedo. Torpedo is used here."
+        "Shot’s shop tags call this straight and its spec list says torpedo. Torpedo is used here."
       ],
       "sources": [
         {

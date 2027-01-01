@@ -5,7 +5,7 @@ Read this before changing anything. `docs/` has the detail.
 ## Rules that must hold
 
 1. **True scale is the point of the app.** A barrel is always drawn `length × s` by `diameter × s` pixels, where `s` is one pixels-per-mm value shared by everything on that screen. Never size a barrel to fit its container, and never let CSS `max-width` or `object-fit` touch `.barrel`.
-2. **Never invent a spec.** Every figure in `data/darts.json` needs a source. Unknown is `null`, and the interface says "Not published". If sources disagree, choose one and explain it in `notes`.
+2. **Never invent a spec.** Every figure in `data/` needs a source. Unknown is `null`, and the interface says "Not published". If sources disagree, choose one and explain it in `notes`.
 3. **The maker's specs always win.** This is the owner's rule. Use a shop's size only when the maker lists none, and say so in `notes`. **Use the size for the owner's weight.** Other weights of the same dart have different diameters. The headline `length` and `diameter` must equal the matching row in `variants` (a test checks this).
 4. **This repository is public, and `main` is live.** GitHub Pages serves it at https://manaiakalani-matt.github.io/barrel-room/, so anything pushed to `main` is published. Never commit personal details, private notes or secrets.
 5. **No photos in this repo, unless they are locked.** The makers haven't given permission to publish them. Without the team password every barrel is drawn by `js/barrel.js` from the outline and colours in `data/*profiles.json`. `locked/` holds the photos encrypted, for the owner's darts team: see [Locked photos](docs/ARCHITECTURE.md#locked-photos). Unlocked cut-outs and photos go in `private/`, which git ignores. Tests fail if a dart gains an `image` or `photos`, or if a file in `locked/` isn't encrypted. **Never write the team password in a file git tracks, a commit message, an issue or a link.**
@@ -27,9 +27,9 @@ python3 tools/cutout.py --redraw                # redo only the drawings, from p
 
 | To change | Edit |
 | --- | --- |
-| A dart's specs, colour or sources | `data/darts.json` |
-| A Target, Shot or Dart Depot dart | `data/target.json`, `data/shot.json`, `data/depot.json` |
-| A shop's name, intro or quick filters, or a new shop | `js/shops.js` |
+| One of the owner's darts | `data/darts.json` |
+| A dart on another rack | `data/target.json`, `data/shot.json`, `data/depot.json`, `data/boys.json` |
+| A rack's name, intro or quick filters, or a new one | `js/shops.js`, and a tab in `index.html` |
 | "Most similar darts" | `js/similar.js`, on the dart page and on Compare with one dart picked |
 | Measuring, balance or similarity | `js/geometry.js` (pure, tested) |
 | A filter or sort | `FACETS`, `RANGES`, `SORTS` in `js/filters.js` (pure, tested) |
@@ -38,6 +38,18 @@ python3 tools/cutout.py --redraw                # redo only the drawings, from p
 | The length by width map, on the Map and Compare pages | `js/plot.js` |
 | Saving and syncing | `js/store.js` |
 | A screen | `js/views/<name>.js` |
+
+## Words and order
+
+Keep these the same everywhere, so the app reads as one thing:
+
+- The racks always go Target, Shot, Dart Depot, The Boys Rack, My rack. For a row of buttons use `RACKS` in `js/shops.js`.
+- The owner's rack is "My rack", or "Mine" on a button. The app speaks as the owner: "my", not "your". The address is still `#rack`.
+- Darts get shortlisted on a shop's rack and favourited on My rack. It is one setting, `fav`.
+- "Length" and "width", with "widest point" for the published maximum diameter.
+- Apostrophes in text are ’, not ' (a test checks the data). Search treats them as the same.
+
+## Views
 
 Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns routing and decides when to redraw. The site opens on Target (`HOME`), by the owner's choice, and `#rack` is their own darts. The rack and the shop screens are the same view: `render(el, shelf)`, where shelf is `'mine'` or a key in `SHOPS`.
 

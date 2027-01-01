@@ -63,6 +63,8 @@ test('filters combine, and unknown sizes sort last', () => {
   assert.equal(ids({ ranges: { length: [40, 45] } }), 'b');
   assert.equal(ids({ fav: true }), 'b');
   assert.equal(ids({ q: 'y bomb' }), 'b');
+  const oc = [cyl({ name: 'O’Connor' })];
+  for (const q of ["o'connor", 'O’Connor']) assert.equal(apply(oc, { ...emptyFilters(), q }).length, 1, 'either kind of apostrophe');
 });
 test('facet counts ignore their own facet but respect the others', () => {
   const f = { ...emptyFilters(), facets: { shape: ['Bomb'] } };

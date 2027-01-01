@@ -21,11 +21,11 @@ export const FACETS = {
 
 export const RANGES = {
   length: { label: 'Barrel length', unit: 'mm', step: 0.5 },
-  diameter: { label: 'Maximum diameter', unit: 'mm', step: 0.05 },
+  diameter: { label: 'Widest point', unit: 'mm', step: 0.05 },
 };
 
 export const SORTS = {
-  list: { label: 'My list order', by: (d) => d.listOrder, dir: 1 },
+  list: { label: 'My order', by: (d) => d.listOrder, dir: 1 },
   alike: { label: 'Most like mine', on: 'shop', by: (d) => d.match?.score, dir: -1 },
   fresh: { label: 'Least like mine', on: 'shop', by: (d) => d.match?.score, dir: 1 },
   long: { label: 'Longest first', by: (d) => d.length, dir: -1 },
@@ -49,16 +49,18 @@ export function bounds(darts, key) {
     .map((x) => +x.toFixed(2));
 }
 
+// iPhones type ’ where most keyboards type '.
+const plain = (s) => s.toLowerCase().replaceAll('’', "'");
 const text = (d) =>
-  [d.brand, d.name, d.range, d.player, ...(d.aliases || []), d.shape, d.balance, d.gripType,
+  plain([d.brand, d.name, d.range, d.player, ...(d.aliases || []), d.shape, d.balance, d.gripType,
     ...(d.gripFeatures || []), d.finish, ...weights(d).map((w) => `${w}g`), d.point?.system, d.mine?.notes]
-    .filter(Boolean).join(' ').toLowerCase();
+    .filter(Boolean).join(' '));
 
 export function matches(d, f, skipFacet) {
   if (f.fav && !d.mine?.fav) return false;
   if (f.q) {
     const hay = text(d);
-    if (!f.q.toLowerCase().trim().split(/\s+/).every((w) => hay.includes(w))) return false;
+    if (!plain(f.q).trim().split(/\s+/).every((w) => hay.includes(w))) return false;
   }
   for (const [k, wanted] of Object.entries(f.facets)) {
     if (k === skipFacet || !wanted?.length || !FACETS[k]) continue;

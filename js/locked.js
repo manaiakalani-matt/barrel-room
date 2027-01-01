@@ -37,7 +37,6 @@ let list = null;   // { barrels: [dart id], photos: { [dart id]: [{ name, w, h, 
 const loading = new Map(); // name -> promise of a blob address
 const ready = new Map();   // name -> blob address
 
-export const hasLock = () => !!lock;
 export const isOpen = () => !!list;
 /** What to add to a dart: the name of its cut-out, and its product photos. */
 export const photosOf = (id) => (list ? { photo: list.barrels.includes(id) ? id : null, photos: list.photos[id] || [] } : {});

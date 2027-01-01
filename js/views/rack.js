@@ -1,5 +1,5 @@
 // The rack: every barrel zeroed on one ruler, all at the same scale. Every shelf uses this same code:
-// 'mine' (the collection, #rack) and one for each shop in js/shops.js (#target, #shot).
+// 'mine' (the owner's darts, #rack) and one for each entry in js/shops.js (#target, #shot...).
 import * as store from '../store.js';
 import { view, remember, filtersFor } from '../session.js';
 import { SHOPS } from '../shops.js';
@@ -41,12 +41,14 @@ export function render(el, shelf = 'mine') {
   const life = view.scale === 'life' || (view.scale === 'auto' && narrow);
   const sized = darts.filter(hasSize);
   const lens = sized.map((d) => d.length);
+  // On a maker's own shelf its name says nothing, so show the range there.
+  const maker = (d) => (shop && d.range && d.brand.startsWith(shop.label) ? d.range : d.brand);
 
   el.innerHTML = `
-  <div class="rackhead" style="padding-inline:var(--pad)">
+  <div class="rackhead">
     <div>${shop ? `<h1>${shop.title(darts.length)}</h1>
-    <p class="soft">${shop.intro}${view.withMine ? ' The % match is size and outline, not grip.' : ''}</p>` : `<h1>${darts.length} sets, one ruler</h1>
-    <p class="soft">Every barrel is drawn to the same scale, from ${num(Math.min(...lens))} to ${num(Math.max(...lens))} mm long. Tap one for the full story, or + to compare.</p>`}</div>
+    <p class="soft">${shop.intro}${view.withMine ? ' The % match is size and outline, not grip.' : ''}</p>` : `<h1>My rack: ${darts.length} darts</h1>
+    <p class="soft">From ${num(Math.min(...lens))} to ${num(Math.max(...lens))} mm long, all drawn to one scale. Tap one for the full story, or + to compare.</p>`}</div>
     <div class="bar">
       <input class="find" id="q" type="search" placeholder="Search name, player, grip…" aria-label="Search" value="${esc(f.q)}">
       <button class="btn quiet" id="openFilters">Filters${activeCount(f) ? `<b class="n">${activeCount(f)}</b>` : ''}</button>
@@ -76,7 +78,7 @@ export function render(el, shelf = 'mine') {
     rows.innerHTML = list.map((d) => `
       <article class="row" style="${field(d)}">
         <a href="#dart-${esc(d.id)}" aria-label="${esc(d.brand)} ${esc(d.name)}, ${num(d.weight)} grams">
-          <div class="nm"><b>${esc(shortName(d))}</b><span>${esc((shop && d.range) || d.brand)}${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}${d.mine.fav ? ' ♥' : ''}</span>${d.match ? `<span class="match">${d.match.score}% like my ${esc(shortName(d.match.dart))}</span>` : ''}</div>
+          <div class="nm"><b>${esc(shortName(d))}</b><span>${esc(maker(d))}${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}${d.mine.fav ? ' ♥' : ''}</span>${d.match ? `<span class="match">${d.match.score}% like my ${esc(shortName(d.match.dart))}</span>` : ''}</div>
           <div class="zone">${barrel(d, s, { lazy: true })}</div>
         </a>
         <div class="sp"><div class="long"><b>${num(d.length)}</b><span>mm long</span></div><div class="wide"><b>${num(d.diameter)}</b><span>mm wide</span></div><div class="wt"><b>${num(d.weight)}</b><span>g</span></div>
@@ -132,14 +134,14 @@ function openFilters(shelf, done) {
     .filter(([k, x, o]) => (!x.on || (x.on === 'shop' && shelf !== 'mine')) && (o.length > 1 || f.facets[k]?.length)).map(([k, x]) => [k, x]);
   const dlg = openDialog('Filters', '<div id="fbody" class="db" style="padding:0"></div>',
     '<button class="btn quiet" id="fclear">Clear all</button><button class="btn solid" id="fshow" data-close></button>');
-  const count = () => { $('#fshow', dlg).textContent = `Show ${apply(darts, f).length} darts`; };
+  const count = () => { const n = apply(darts, f).length; $('#fshow', dlg).textContent = `Show ${n} ${n === 1 ? 'dart' : 'darts'}`; };
 
   function draw() {
     $('#fbody', dlg).innerHTML = `
       ${Object.entries(RANGES).filter(([k]) => new Set(darts.map((d) => d[k]).filter(Boolean)).size > 1).map(([k, r]) => dual(k, r)).join('')}
       ${facets.map(([k, x]) => `<div class="facet"><h3>${x.label}</h3><div class="chips">${facetCounts(darts, f, k).map((o) =>
         `<button class="chip" data-f="${k}" data-v="${esc(o.value)}" aria-pressed="${o.on}" ${!o.count && !o.on ? 'disabled' : ''}>${esc(o.value)} <i>${o.count}</i></button>`).join('')}</div></div>`).join('')}
-      <div class="facet"><h3>Mine</h3><button class="chip" id="ffav" aria-pressed="${f.fav}">${shelf !== 'mine' ? 'My shortlist only' : 'Favourites only'}</button></div>`;
+      <div class="facet"><h3>${shelf === 'mine' ? 'Favourites' : 'Shortlist'}</h3><button class="chip" id="ffav" aria-pressed="${f.fav}">${shelf === 'mine' ? 'Only my favourites' : 'Only my shortlist'}</button></div>`;
     $$('[data-f]', dlg).forEach((b) => {
       b.onclick = () => {
         const { f: k, v } = b.dataset;

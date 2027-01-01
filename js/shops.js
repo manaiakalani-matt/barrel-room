@@ -6,9 +6,9 @@ export const SHOPS = {
   target: {
     label: 'Target',
     marker: 'squares',
-    title: (n) => `Target Swiss Point: ${n} to try`,
-    intro: 'Target’s tungsten darts with Swiss Points, the kind you can pull out and swap. Every barrel is drawn to the same scale.',
-    order: 'Target’s own order',
+    title: (n) => `Target: ${n} to try`,
+    intro: 'Tungsten darts with Swiss Points, which you can pull out and swap. All drawn to one scale.',
+    order: 'Target’s order',
     quick: [
       ['My shortlist', { fav: true }],
       ['Comes in 23g', { facets: { weight: ['23g'] } }],
@@ -24,8 +24,8 @@ export const SHOPS = {
     label: 'Shot',
     marker: 'diamonds',
     title: (n) => `Shot: ${n} to try`,
-    intro: 'Every dart in Shot’s Turbo Point range, with points you can unscrew and swap, plus the Zen Juji. Every barrel is drawn to the same scale.',
-    order: 'Shot’s own order',
+    intro: 'The Turbo Point range, with points you can unscrew and swap, plus the Zen Juji. All drawn to one scale.',
+    order: 'Shot’s order',
     quick: [
       ['My shortlist', { fav: true }],
       ['Comes in 23g', { facets: { weight: ['23g'] } }],
@@ -41,7 +41,7 @@ export const SHOPS = {
     short: 'Depot', // where there isn't room for the label
     marker: 'triangles',
     title: (n) => `Dart Depot: ${n} to try`,
-    intro: 'Every steel tip dart at The Dart Depot with points you can unscrew and swap, whichever system they use. Some are on the Target and Shot tabs too. Every barrel is drawn to the same scale.',
+    intro: 'Steel tip darts with points you can swap, whichever system they use. All drawn to one scale.',
     order: 'Best sellers first',
     quick: [
       ['My shortlist', { fav: true }],
@@ -62,11 +62,14 @@ export const SHOPS = {
     whose: 'the boys’',
     marker: 'stars',
     title: (n) => `The Boys Rack: ${n} ${n === 1 ? 'dart' : 'darts'}`,
-    intro: 'The boys’ darts, from any maker or shop. Every barrel is drawn to the same scale.',
+    intro: 'The boys’ darts, from any maker or shop. All drawn to one scale.',
     order: 'Order added',
     quick: [],
   },
 };
+
+/** Every rack as [key, name], for a row of buttons. The same order as the tabs. */
+export const RACKS = [['all', 'All'], ...Object.entries(SHOPS).map(([k, s]) => [k, s.short || s.label]), ['mine', 'Mine']];
 
 /**
  * A shop can sell a dart that is already in the app. Its entry then has `same`, the id of that dart, and only what

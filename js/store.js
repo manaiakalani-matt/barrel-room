@@ -177,7 +177,3 @@ export async function removePhoto(id, asset) {
   save(id, { photos: (mine[id]?.photos || []).filter((p) => p.asset !== asset) });
   try { await assets?.delete(asset); } catch { /* the record is gone, which is what matters */ }
 }
-
-/** Everything personal, for backup or for merging into data/darts.json. */
-export const exportMine = () => JSON.stringify(
-  Object.fromEntries(Object.entries(mine).filter(([, r]) => !r.deleted).map(([k, { dirty, ...r }]) => [k, r])), null, 2);

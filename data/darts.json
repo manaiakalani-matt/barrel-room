@@ -1,11 +1,4 @@
 {
-  "version": 1,
-  "updated": "2026-12-22",
-  "units": {
-    "weight": "g",
-    "length": "mm",
-    "diameter": "mm (maximum)"
-  },
   "darts": [
     {
       "id": "goodwin-gen1",
@@ -52,11 +45,10 @@
           "sku": null
         }
       ],
-      "summary": "Your own custom barrel. It is the same length, width and weight as the Bolide 02, with a rounder nose and square-cut rings.",
+      "summary": "My own custom barrel: the same length, width and weight as the Bolide 02, with a rounder nose and square-cut rings.",
       "colour": {
         "field": "#2357c5",
-        "ink": "#ffffff",
-        "accent": "#b9d0ff"
+        "ink": "#ffffff"
       },
       "notes": [
         "Custom dart, so there is no public spec sheet. The size and weight are from the order details.",
@@ -66,7 +58,7 @@
         {
           "name": "Cuesoul order details",
           "url": null,
-          "covers": "48 x 7 mm, 23g"
+          "covers": "48 × 7 mm, 23g"
         }
       ]
     },
@@ -142,11 +134,10 @@
           "sku": "RDD3043"
         }
       ],
-      "summary": "The shortest barrel here. A smooth torpedo that puts its weight up front, with the lightest grip in the collection.",
+      "summary": "The shortest barrel on my rack. A smooth torpedo that puts its weight up front, with my lightest grip.",
       "colour": {
         "field": "#17246b",
-        "ink": "#ffffff",
-        "accent": "#8fb2ff"
+        "ink": "#ffffff"
       },
       "notes": [
         "Diameter: Red Dragon does not list one for the Switch Point version. Retailers give 7.16, 7.2 and 7.3 mm for the 22g, so this uses the middle figure.",
@@ -258,11 +249,10 @@
       "summary": "The fattest barrel here, and the only 80% tungsten one. That lower density is why it needs the extra width.",
       "colour": {
         "field": "#0c6a86",
-        "ink": "#ffffff",
-        "accent": "#c5e86c"
+        "ink": "#ffffff"
       },
       "notes": [
-        "Size: Shot's New Zealand shop has the size table. Its main site leaves it blank. Two retailers list the same."
+        "Size: Shot’s New Zealand shop has the size table. Its main site leaves it blank. Two retailers list the same."
       ],
       "sources": [
         {
@@ -361,14 +351,13 @@
           "sku": null
         }
       ],
-      "summary": "Joint slimmest in the collection. The pyramid grip has its corners rounded off, so it holds without biting.",
+      "summary": "Joint slimmest on my rack. The pyramid grip has its corners rounded off, so it holds without biting.",
       "colour": {
         "field": "#f7a400",
-        "ink": "#171004",
-        "accent": "#6e3f00"
+        "ink": "#171004"
       },
       "notes": [
-        "Size: from Shot's New Zealand shop. Two retailers list the same."
+        "Size: from Shot’s New Zealand shop. Two retailers list the same."
       ],
       "sources": [
         {
@@ -465,8 +454,7 @@
       "summary": "The longest barrel here: long, slim and straight, with a tapered nose.",
       "colour": {
         "field": "#f5e100",
-        "ink": "#15140a",
-        "accent": "#6b6200"
+        "ink": "#15140a"
       },
       "notes": [],
       "sources": [
@@ -563,8 +551,7 @@
       "summary": "A mid-length all-rounder with widely spaced ring pairs that are easy to find with your fingers.",
       "colour": {
         "field": "#f5e100",
-        "ink": "#15140a",
-        "accent": "#6b6200"
+        "ink": "#15140a"
       },
       "notes": [],
       "sources": [
@@ -660,8 +647,7 @@
       "summary": "Front-weighted, with two deep scoops that give your fingers a natural place to stop.",
       "colour": {
         "field": "#f5e100",
-        "ink": "#15140a",
-        "accent": "#6b6200"
+        "ink": "#15140a"
       },
       "notes": [],
       "sources": [
@@ -759,8 +745,7 @@
       "summary": "The subtle one. It narrows slightly in the middle, so it settles between your fingers.",
       "colour": {
         "field": "#f5e100",
-        "ink": "#15140a",
-        "accent": "#6b6200"
+        "ink": "#15140a"
       },
       "notes": [],
       "sources": [
@@ -851,8 +836,7 @@
       "summary": "Short and fat, with a steep ramp behind the belly. The most different feel in the Bolide family.",
       "colour": {
         "field": "#f5e100",
-        "ink": "#15140a",
-        "accent": "#6b6200"
+        "ink": "#15140a"
       },
       "notes": [
         "Balance: Darts Corner says centre, Arrowheadz says front."
@@ -962,8 +946,7 @@
       "summary": "The only 95% tungsten barrel here, which keeps it slim at just 47 mm. Grippy at the front, smooth at the back.",
       "colour": {
         "field": "#c4161f",
-        "ink": "#ffffff",
-        "accent": "#ffd68a"
+        "ink": "#ffffff"
       },
       "notes": [
         "Balance: Target calls it front-loaded. Darts Corner lists it as straight and even. This follows Target.",
@@ -1059,8 +1042,7 @@
       "summary": "The heaviest dart here, yet one of the slimmest. The extra weight comes from length, not width.",
       "colour": {
         "field": "#009e94",
-        "ink": "#04211f",
-        "accent": "#c9fff8"
+        "ink": "#04211f"
       },
       "notes": [
         "Length: Target lists the 26g at 52.5 mm. Retailers say 52.2 mm."
@@ -1159,8 +1141,7 @@
       "summary": "Long, straight and joint slimmest. The coloured grooves double as markers for finding the same grip every time.",
       "colour": {
         "field": "#4a2a8c",
-        "ink": "#ffffff",
-        "accent": "#ffdd1f"
+        "ink": "#ffffff"
       },
       "notes": [],
       "sources": [
@@ -1259,11 +1240,10 @@
       "summary": "Short, fat and heavily textured. Bolide 05 is its closest relative in size, with a very different grip.",
       "colour": {
         "field": "#d9c08c",
-        "ink": "#17130a",
-        "accent": "#6a4f12"
+        "ink": "#17130a"
       },
       "notes": [
-        "Point length: Target's description and box list say 30 mm. Its size table says 26 mm."
+        "Point length: Target’s description and box list say 30 mm. Its size table says 26 mm."
       ],
       "sources": [
         {
@@ -1354,11 +1334,10 @@
       "summary": "Moon-shaped cut-outs up front and arrow cuts behind. Very close in size to the Bunting Gen5.",
       "colour": {
         "field": "#c9ced6",
-        "ink": "#121418",
-        "accent": "#4a5261"
+        "ink": "#121418"
       },
       "notes": [
-        "Target's site now calls this dart Skyra. The packaging in its photos still says Eclipse, and the weights and sizes match."
+        "Target’s site now calls this dart Skyra. The packaging in its photos still says Eclipse, and the weights and sizes match."
       ],
       "sources": [
         {
@@ -1449,8 +1428,7 @@
       "summary": "Two snakes coil round the nose. Tan Phuay Wei won the CC1K grand final in 2022, and this is his second barrel.",
       "colour": {
         "field": "#2c7a4b",
-        "ink": "#ffffff",
-        "accent": "#d8f0a8"
+        "ink": "#ffffff"
       },
       "notes": [],
       "sources": [

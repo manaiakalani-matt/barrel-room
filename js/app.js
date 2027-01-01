@@ -52,7 +52,7 @@ function refresh() { if (busy()) stale = true; else show(); }
 
 const start = async (saved) => {
   try { await store.init(); } catch (e) {
-    el.innerHTML = '<div class="empty"><p>The collection didn’t load. Check your connection and open the page again.</p></div>';
+    el.innerHTML = '<div class="empty"><p>The darts didn’t load. Check your connection and open the page again.</p></div>';
     console.error(e);
     return;
   }

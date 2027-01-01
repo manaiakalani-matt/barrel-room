@@ -2,7 +2,7 @@
 
 ## In the app
 
-Tap **+ Add a dart** on the rack. It is drawn as a generic outline for its shape, at its true size. These darts are personal records, not part of the library file.
+Tap **+ Add a dart** on My rack, at the end of the row of quick filters. It is drawn as a generic outline for its shape, at its true size. These darts are personal records, not part of the library file.
 
 ## In the library, with a traced outline
 

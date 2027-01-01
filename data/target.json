@@ -71,8 +71,7 @@
       "summary": "Target calls this its first influencer dart. Bold triangles under the front fingers, plain deep rings behind.",
       "colour": {
         "field": "#c4242b",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "charlie-murphy-sp"
@@ -161,8 +160,7 @@
       "summary": "The whole suit wrapped around a torpedo, in 95% tungsten.",
       "colour": {
         "field": "#b3141d",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "marvel-spider-man-sp"
@@ -252,8 +250,7 @@
       "summary": "Straight with a slight rear taper. The Arc Reactor sits right in the middle, so your thumb finds it.",
       "colour": {
         "field": "#6d1a24",
-        "ink": "#ffd98a",
-        "accent": "#ffd98a"
+        "ink": "#ffd98a"
       },
       "shop": {
         "handle": "marvel-iron-man-sp"
@@ -343,8 +340,7 @@
       "summary": "Short and stocky, as it should be. Target marks the balance point with a purple ring.",
       "colour": {
         "field": "#4c8f1f",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "marvel-hulk-sp"
@@ -431,11 +427,10 @@
           "sku": "190942"
         }
       ],
-      "summary": "Littler's straight 52 mm shape with a new front: three big hexagons instead of pixels.",
+      "summary": "Littler’s straight 52 mm shape with a new front: three big hexagons instead of pixels.",
       "colour": {
         "field": "#f2d21b",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "luke-littler-nuke-fallout-sp"
@@ -525,8 +520,7 @@
       "summary": "Looks like a car part, on purpose. The coating is from racing engines and it comes in a metal toolbox.",
       "colour": {
         "field": "#c61a27",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "shift-sp"
@@ -612,11 +606,10 @@
           "sku": "190797"
         }
       ],
-      "summary": "Manby's first dart with Target. Wide body, rings at the front and a sharp chevron tail.",
+      "summary": "Manby’s first dart with Target. Wide body, rings at the front and a sharp chevron tail.",
       "colour": {
         "field": "#e9e4d6",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "charlie-manby-sp"
@@ -700,8 +693,7 @@
       "summary": "Simple, wide bands you can roll your fingers along, with a gold studded patch if you hold the back.",
       "colour": {
         "field": "#d8bd84",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "adrian-lewis-showdown-sp"
@@ -789,8 +781,7 @@
       "summary": "The straight one of three bee-striped darts.",
       "colour": {
         "field": "#f4c81e",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "buzz-01-sp"
@@ -878,8 +869,7 @@
       "summary": "The Buzz for rear grippers: the stripes and the sharper rings are at the back.",
       "colour": {
         "field": "#f4c81e",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "buzz-02-sp"
@@ -961,8 +951,7 @@
       "summary": "Tapers all the way down to the point, for holding it right at the front.",
       "colour": {
         "field": "#f4c81e",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "buzz-03-sp"
@@ -1050,8 +1039,7 @@
       "summary": "Only 50% tungsten, so it is fat for its weight: 55 mm long and up to 7.9 mm wide. Thinner at the back.",
       "colour": {
         "field": "#d6352f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "group-o-01-sp"
@@ -1139,8 +1127,7 @@
       "summary": "Long, wide and thinner at the front.",
       "colour": {
         "field": "#d6352f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "group-o-02-sp"
@@ -1230,8 +1217,7 @@
       "summary": "Short, front-weighted and very orange. The smooth nose is long, so your fingers sit a little further back.",
       "colour": {
         "field": "#e8641b",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "raymond-van-barneveld-95k-sp"
@@ -1321,8 +1307,7 @@
       "summary": "A luxury-watch take on the classic short Taylor torpedo. Comes with three kinds of flight.",
       "colour": {
         "field": "#1d4fa3",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "phil-taylor-power-chrono-sp"
@@ -1399,8 +1384,7 @@
       "summary": "Long at 54 mm and slim for 25g. One steady ring pattern for most of the barrel.",
       "colour": {
         "field": "#6b4a3c",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "adam-lipscombe-90-sp"
@@ -1476,8 +1460,7 @@
       "summary": "As plain as darts get: straight, silver, simple rings. From the player who hit 11 doubles in a row at the 2026 World Championship.",
       "colour": {
         "field": "#3b4650",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "justin-hood-90-sp"
@@ -1550,11 +1533,10 @@
           "sku": "190714"
         }
       ],
-      "summary": "Slim and straight at 6.4 mm wide, made with the WDF Girls' World Champion. 22g only.",
+      "summary": "Slim and straight at 6.4 mm wide, made with the WDF Girls’ World Champion. 22g only.",
       "colour": {
         "field": "#1a56b0",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "paige-pauling-90-sp"
@@ -1644,8 +1626,7 @@
       "summary": "Aspinall’s three red rings in a new black finish, with the front thinned down to suit where they hold it.",
       "colour": {
         "field": "#c0151f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "nathan-aspinall-95k-sp"
@@ -1741,8 +1722,7 @@
       "summary": "Compact and straight. Toothed black rings alternate with smooth silver ones the whole way along.",
       "colour": {
         "field": "#0f8a93",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "rob-cross-95k-sp"
@@ -1834,8 +1814,7 @@
       "summary": "Very slim: 6.2 to 6.45 mm. The bricks come in two bands with a smooth gap between.",
       "colour": {
         "field": "#e4d2a8",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "dimitri-van-den-bergh-95k-sp"
@@ -1926,8 +1905,7 @@
       "summary": "Short like the Bunting Gen 5, with a different grip: square grids front and back and a smooth middle.",
       "colour": {
         "field": "#7a1f33",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "stephen-bunting-95k-sp"
@@ -2018,8 +1996,7 @@
       "summary": "Long and slim, with a very smooth nose and a dotted patch at the back.",
       "colour": {
         "field": "#a5121b",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "gabriel-clemens-95k-sp"
@@ -2106,11 +2083,10 @@
           "sku": "190481"
         }
       ],
-      "summary": "The same barrel as Littler's Gen 1, in gold and silver with a trading-card box.",
+      "summary": "The same barrel as Littler’s Gen 1, in gold and silver with a trading-card box.",
       "colour": {
         "field": "#5b2a92",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "luke-littler-g1-prodigy-sp"
@@ -2185,11 +2161,10 @@
           "sku": "190700"
         }
       ],
-      "summary": "Marks Littler's 2025 world title, with the trophy engraved on the barrel. 23g only.",
+      "summary": "Marks Littler’s 2025 world title, with the trophy engraved on the barrel. 23g only.",
       "colour": {
         "field": "#4a1f7c",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "luke-littler-g1-world-champion-sp"
@@ -2276,11 +2251,10 @@
           "sku": "190324"
         }
       ],
-      "summary": "Made to Littler's own specification. Slim and straight, with grippy pixels up front and gentle rings behind.",
+      "summary": "Made to Littler’s own specification. Slim and straight, with grippy pixels up front and gentle rings behind.",
       "colour": {
         "field": "#f3d02c",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "luke-littler-90-sp"
@@ -2370,8 +2344,7 @@
       "summary": "The same pattern both sides of a smooth centre, so front and rear grips feel alike.",
       "colour": {
         "field": "#ececec",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "chris-dobey-95k-sp"
@@ -2468,8 +2441,7 @@
       "summary": "The straight, longer sister of the Redux 02. Same pixel cuts, on a slimmer barrel.",
       "colour": {
         "field": "#e2e5e7",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "redux-01-sp"
@@ -2558,8 +2530,7 @@
       "summary": "Fuller at the front and thinner at the back than the 01, with the same pixel middle as the Redux 02.",
       "colour": {
         "field": "#e2e5e7",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "redux-03-sp"
@@ -2647,8 +2618,7 @@
       "summary": "From the same range as the Hydro 03. Plain and front-weighted.",
       "colour": {
         "field": "#35a9b8",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "hydro-01-sp"
@@ -2736,14 +2706,13 @@
       "summary": "The gentlest grip of the three Hydros, with long smooth stretches between the rings.",
       "colour": {
         "field": "#35a9b8",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "hydro-02-sp"
       },
       "notes": [
-        "Target's filter calls this straight and its description says torpedo. The photo is close to straight, so that is used."
+        "Target’s filter calls this straight and its description says torpedo. The photo is close to straight, so that is used."
       ],
       "sources": [
         {
@@ -2821,8 +2790,7 @@
       "summary": "Simple rings that change from round to fine as you move back.",
       "colour": {
         "field": "#cbb58d",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "exo-01-sp"
@@ -2905,8 +2873,7 @@
       "summary": "Thins right down at the front.",
       "colour": {
         "field": "#cbb58d",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "exo-02-sp"
@@ -2988,8 +2955,7 @@
       "summary": "The slimmest of the three EXOs, with the grip gathered in the middle.",
       "colour": {
         "field": "#cbb58d",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "exo-03-sp"
@@ -3080,8 +3046,7 @@
       "summary": "There is a tiny helmet on the front of each dart. Long, slim and 95% tungsten.",
       "colour": {
         "field": "#5a4236",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "star-wars-mandalorian-sp"
@@ -3171,8 +3136,7 @@
       "summary": "The Imperial walker as a barrel: a faceted head, a ringed neck and four round knees.",
       "colour": {
         "field": "#aeb4b9",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "star-wars-at-at-sp"
@@ -3262,8 +3226,7 @@
       "summary": "Rows of small helmets for grip and the chest panel in the middle. Slim for its weight at 95% tungsten.",
       "colour": {
         "field": "#1a1a1d",
-        "ink": "#ff5a52",
-        "accent": "#ff5a52"
+        "ink": "#ff5a52"
       },
       "shop": {
         "handle": "darth-vader-sp"
@@ -3353,8 +3316,7 @@
       "summary": "Long, slim and mostly smooth, with the grip in one gridded panel.",
       "colour": {
         "field": "#c9331f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "star-wars-x-wing-sp"
@@ -3444,8 +3406,7 @@
       "summary": "A chunky bullet with solar panels milled into the fat part.",
       "colour": {
         "field": "#16211b",
-        "ink": "#5fe08a",
-        "accent": "#5fe08a"
+        "ink": "#5fe08a"
       },
       "shop": {
         "handle": "star-wars-tie-fighter-sp"
@@ -3541,8 +3502,7 @@
       "summary": "The black version of the Bunting Gen 5, and it comes in 18g as well.",
       "colour": {
         "field": "#8e1b2c",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "stephen-bunting-g5-void-sp"
@@ -3633,8 +3593,7 @@
       "summary": "The grip spirals around the barrel, so it meets your fingers at an angle. Comes with 30 and 42 mm points.",
       "colour": {
         "field": "#2b2f8f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "luke-littler-edge-sp"
@@ -3721,11 +3680,10 @@
           "sku": "190492"
         }
       ],
-      "summary": "Taylor's old Generation 2 grip, brought back in blue. Short, front-weighted and grippy.",
+      "summary": "Taylor’s old Generation 2 grip, brought back in blue. Short, front-weighted and grippy.",
       "colour": {
         "field": "#1c63c4",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "phil-taylor-power-gx2-sp"
@@ -3808,8 +3766,7 @@
       "summary": "The short, fat Rove: up to 8.1 mm wide.",
       "colour": {
         "field": "#0f7f74",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "rove-02-sp"
@@ -3898,8 +3855,7 @@
       "summary": "Diamond-shaped studs with a tiny ball at each corner. The straight one.",
       "colour": {
         "field": "#0f7f74",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "rove-01-sp"
@@ -3982,8 +3938,7 @@
       "summary": "Narrows towards the point to bring your fingers forward.",
       "colour": {
         "field": "#0f7f74",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "rove-03-sp"
@@ -4074,8 +4029,7 @@
       "summary": "Aspinall’s shape in black and grey, with a softer feel than the 95K.",
       "colour": {
         "field": "#53595f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "nathan-aspinall-x-echo-sp"
@@ -4170,8 +4124,7 @@
       "summary": "The same design as the original Bolide 01, in gold.",
       "colour": {
         "field": "#c79a45",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "bolide-envy-01-sp"
@@ -4259,8 +4212,7 @@
       "summary": "The same design as the original Bolide 02, in gold.",
       "colour": {
         "field": "#c79a45",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "bolide-envy-02-sp"
@@ -4348,8 +4300,7 @@
       "summary": "The same design as the original Bolide 03, in gold. Front-weighted.",
       "colour": {
         "field": "#c79a45",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "bolide-envy-03-sp"
@@ -4438,8 +4389,7 @@
       "summary": "The same design as the original Bolide 04, in gold, and listed 0.2 mm slimmer in 23g.",
       "colour": {
         "field": "#c79a45",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "bolide-envy-04-sp"
@@ -4527,8 +4477,7 @@
       "summary": "The same design as the original Bolide 05, in gold. Short and fat.",
       "colour": {
         "field": "#c79a45",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "bolide-envy-05-sp"
@@ -4623,8 +4572,7 @@
       "summary": "The same design as the original Bolide 01, in black.",
       "colour": {
         "field": "#26262a",
-        "ink": "#f5d94a",
-        "accent": "#f5d94a"
+        "ink": "#f5d94a"
       },
       "shop": {
         "handle": "bolide-void-01"
@@ -4714,8 +4662,7 @@
       "summary": "The same design as the original Bolide 02, in black.",
       "colour": {
         "field": "#26262a",
-        "ink": "#f5d94a",
-        "accent": "#f5d94a"
+        "ink": "#f5d94a"
       },
       "shop": {
         "handle": "bolide-void-02"
@@ -4805,8 +4752,7 @@
       "summary": "The same design as the original Bolide 03, in black.",
       "colour": {
         "field": "#26262a",
-        "ink": "#f5d94a",
-        "accent": "#f5d94a"
+        "ink": "#f5d94a"
       },
       "shop": {
         "handle": "bolide-void-03"
@@ -4895,8 +4841,7 @@
       "summary": "The same design as the original Bolide 04, in black.",
       "colour": {
         "field": "#26262a",
-        "ink": "#f5d94a",
-        "accent": "#f5d94a"
+        "ink": "#f5d94a"
       },
       "shop": {
         "handle": "bolide-void-04"
@@ -4986,8 +4931,7 @@
       "summary": "The same design as the original Bolide 05, in black.",
       "colour": {
         "field": "#26262a",
-        "ink": "#f5d94a",
-        "accent": "#f5d94a"
+        "ink": "#f5d94a"
       },
       "shop": {
         "handle": "bolide-void-05"
@@ -5068,11 +5012,10 @@
           "sku": "190671"
         }
       ],
-      "summary": "Seven even blocks of grip and a smooth tail, from the 2024 WDF Women's World Champion.",
+      "summary": "Seven even blocks of grip and a smooth tail, from the 2024 WDF Women’s World Champion.",
       "colour": {
         "field": "#2f7f86",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "beau-greaves-g1-sp"
@@ -5163,8 +5106,7 @@
       "summary": "Four different grips in a row. If you hold the very front, the knurled nose is made for it.",
       "colour": {
         "field": "#d2a63c",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "raymond-van-barneveld-g6-sp"
@@ -5242,8 +5184,7 @@
       "summary": "Short and fat at 44 by 7.86 mm, with the deep scoops right over the widest part.",
       "colour": {
         "field": "#5c2580",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "lorraine-winstanley-g2-sp"
@@ -5321,8 +5262,7 @@
       "summary": "All the grip is in the front two thirds. From the 2024 WDF World Champion, in 23g only.",
       "colour": {
         "field": "#1f7a45",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "shane-mc-guirk-g1-sp"
@@ -5405,8 +5345,7 @@
       "summary": "One of the smoothest darts on the shelf. Short, slim and plain.",
       "colour": {
         "field": "#2c3f4f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "rob-cross-g1-sp"
@@ -5484,8 +5423,7 @@
       "summary": "Smooth at the front, grippy at the back. 23g only.",
       "colour": {
         "field": "#1b6fc4",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "jeffrey-de-graaf-g1-sp"
@@ -5569,8 +5507,7 @@
       "summary": "Only 43.5 mm long and up to 8.4 mm wide. A true bomber, with more rings than the first version.",
       "colour": {
         "field": "#f2cf1f",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "scott-williams-g2-sp"
@@ -5655,8 +5592,7 @@
       "summary": "The Gen 1 shape in black. Forward weight, by design, and a mostly smooth nose.",
       "colour": {
         "field": "#1f1d1c",
-        "ink": "#f2cf1f",
-        "accent": "#f2cf1f"
+        "ink": "#f2cf1f"
       },
       "shop": {
         "handle": "scott-williams-black-sp"
@@ -5751,8 +5687,7 @@
       "summary": "Made to look like a camera lens. Slim, straight and dry to touch.",
       "colour": {
         "field": "#34373b",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "scope-01-sp"
@@ -5841,8 +5776,7 @@
       "summary": "The Scope with a long smooth nose and a fatter middle.",
       "colour": {
         "field": "#34373b",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "scope-02-sp"
@@ -5931,8 +5865,7 @@
       "summary": "The short, fat Scope, and the only one that comes in 21g.",
       "colour": {
         "field": "#34373b",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "scope-03-sp"
@@ -6021,8 +5954,7 @@
       "summary": "Between the 01 and the 03: 52 mm long with a slim front.",
       "colour": {
         "field": "#34373b",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "scope-04-sp"
@@ -6110,8 +6042,7 @@
       "summary": "Rows of raised hexagons, gold at the front and black behind. Strong grip without sharp edges.",
       "colour": {
         "field": "#c9a13f",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "cult-envy-01"
@@ -6199,8 +6130,7 @@
       "summary": "The same cells as the 01 on a rounder front.",
       "colour": {
         "field": "#c9a13f",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "cult-envy-02"
@@ -6290,8 +6220,7 @@
       "summary": "The straight Cult Envy.",
       "colour": {
         "field": "#c9a13f",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "cult-envy-03"
@@ -6378,11 +6307,10 @@
           "sku": "190294"
         }
       ],
-      "summary": "The dart from Taylor's last year of competition. Short, with three grips in clear thirds.",
+      "summary": "The dart from Taylor’s last year of competition. Short, with three grips in clear thirds.",
       "colour": {
         "field": "#232426",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "phil-taylor-power-9five-g11-sp"
@@ -6460,8 +6388,7 @@
       "summary": "Fine rings almost end to end. 23g only.",
       "colour": {
         "field": "#e07a1f",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "kevin-doets-g1-sp"
@@ -6539,8 +6466,7 @@
       "summary": "Slim at 6.4 mm and straight the whole way, in 22g only.",
       "colour": {
         "field": "#c3283a",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "sebastian-bialecki-g1-sp"
@@ -6630,8 +6556,7 @@
       "summary": "Most of the barrel is one pattern: wide rings crossed by silver H-shaped cuts.",
       "colour": {
         "field": "#d9b33c",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "hollywood-action-sp"
@@ -6722,8 +6647,7 @@
       "summary": "Slanted cuts across matt black rings.",
       "colour": {
         "field": "#7d858c",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "dimitri-van-den-bergh-x-echo-sp"
@@ -6814,8 +6738,7 @@
       "summary": "Short and fat, with three separate grip areas.",
       "colour": {
         "field": "#232426",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "power-9five-g10-sp"
@@ -6913,8 +6836,7 @@
       "summary": "There is a snake milled into the nose, for The Asp. Different grips along the barrel, 95% tungsten.",
       "colour": {
         "field": "#c0151f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "nathan-aspinall-g2-sp"
@@ -7001,11 +6923,10 @@
           "sku": "190232"
         }
       ],
-      "summary": "Slim and straight. The black and white stripes are for Dobey's football team, Newcastle.",
+      "summary": "Slim and straight. The black and white stripes are for Dobey’s football team, Newcastle.",
       "colour": {
         "field": "#202226",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "chris-dobey-g1-sp"
@@ -7089,8 +7010,7 @@
       "summary": "Sandblasted all over, so it is dry and even to touch. Long, slim nose.",
       "colour": {
         "field": "#8a8f94",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "gabriel-clemens-g2-sp"
@@ -7180,8 +7100,7 @@
       "summary": "97.5% tungsten, the purest on the shelf. Sharp raised pyramids.",
       "colour": {
         "field": "#1546c0",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "975-ultra-marine-02-sp"
@@ -7266,8 +7185,7 @@
       "summary": "80% tungsten, so it is wider than the others for its weight.",
       "colour": {
         "field": "#c0151f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "nathan-aspinall-80-black-sp"
@@ -7345,8 +7263,7 @@
       "summary": "Traditional and slim: 53.5 mm long, plain rings and bright bands. 24g only.",
       "colour": {
         "field": "#d63fc0",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "eleanor-cairns-90-sp"
@@ -7436,8 +7353,7 @@
       "summary": "All silver and slim. The rounded rings in the middle do most of the work.",
       "colour": {
         "field": "#d9a62e",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "dimitri-van-den-bergh-g2-steel-tip"
@@ -7522,8 +7438,7 @@
       "summary": "A big smooth nose with aggressive steps right behind it. 43.5 mm long.",
       "colour": {
         "field": "#f2cf1f",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "scott-williams-90-tungsten-steel-tip-darts"
@@ -7613,8 +7528,7 @@
       "summary": "Bands of studs with teal rings between them, end to end. One of the firmer grips here.",
       "colour": {
         "field": "#12a5a0",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "rob-cross-black-edition"
@@ -7706,8 +7620,7 @@
       "summary": "Grip starts right at the tip and gets gentler going back.",
       "colour": {
         "field": "#6e757b",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "rvb-95-x-echo-sp"
@@ -7791,8 +7704,7 @@
       "summary": "The original of the Cult Envy, in black with small green flecks.",
       "colour": {
         "field": "#1f5c33",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "cult-01-sp"
@@ -7885,8 +7797,7 @@
       "summary": "Two-tone silver with a sandpapery nose for a forward grip.",
       "colour": {
         "field": "#d9a62e",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "dimitri-van-den-bergh-gen-1-sp"
@@ -7976,8 +7887,7 @@
       "summary": "80% tungsten, where most of the player darts are 90 or 95%.",
       "colour": {
         "field": "#2a2a30",
-        "ink": "#f0c659",
-        "accent": "#f0c659"
+        "ink": "#f0c659"
       },
       "shop": {
         "handle": "dimitri-van-den-bergh-80-sp"
@@ -8068,8 +7978,7 @@
       "summary": "Easy, even rings with bright teal bands. Straight and quite slim.",
       "colour": {
         "field": "#12a5a0",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "rob-cross-gen-2-sp"
@@ -8116,7 +8025,7 @@
         },
         {
           "at": "Rear",
-          "what": "Blasted tail with Taylor's signature"
+          "what": "Blasted tail with Taylor’s signature"
         }
       ],
       "finish": "Silver, blasted tail",
@@ -8157,11 +8066,10 @@
           "sku": "200949"
         }
       ],
-      "summary": "Taylor's Gen 4 shape with extra cuts on the nose. Only 40 to 42 mm long.",
+      "summary": "Taylor’s Gen 4 shape with extra cuts on the nose. Only 40 to 42 mm long.",
       "colour": {
         "field": "#9aa1a7",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "phil-taylor-power-9-five-gen-7-sp"
@@ -8244,8 +8152,7 @@
       "summary": "Half teal, half gold, with a different grip in each half.",
       "colour": {
         "field": "#0f5e78",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "prime-series-zenith-gen2-5"
@@ -8329,8 +8236,7 @@
       "summary": "Shares the PW name with the Black Marque PW2. Dark green, and fat in the front half.",
       "colour": {
         "field": "#1e4434",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "prime-series-pw-g3-sp"
@@ -8414,8 +8320,7 @@
       "summary": "Three raised rings, meant as alien eyes, show your fingers where to go.",
       "colour": {
         "field": "#12833f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "prime-series-xeno-g1-sp"
@@ -8496,11 +8401,10 @@
           "sku": "191042"
         }
       ],
-      "summary": "Mikuru Suzuki's Gen 7 in gold and black. Suits a front or middle grip.",
+      "summary": "Mikuru Suzuki’s Gen 7 in gold and black. Suits a front or middle grip.",
       "colour": {
         "field": "#bf9a3e",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "the-miracle-g75-sp"
@@ -8583,8 +8487,7 @@
       "summary": "Three bands like stacked jewellery rings, each cut to a different depth.",
       "colour": {
         "field": "#a5161f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "prime-series-diamond-g4-sp"
@@ -8668,8 +8571,7 @@
       "summary": "The front is a slot machine, with cat paws. The back is proper shark cuts.",
       "colour": {
         "field": "#7a1f7d",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "prime-series-mayo-g8-sp"
@@ -8752,8 +8654,7 @@
       "summary": "Smooth waist at the back, big snowflake cuts in the middle. The clearest finger spot on the shelf.",
       "colour": {
         "field": "#1c5aa8",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "sereno-g3-sp"
@@ -8834,11 +8735,10 @@
           "sku": "191087"
         }
       ],
-      "summary": "Two champions, married to each other, one dart: The Miracle's front and the Rising Sun's back. Each set is numbered.",
+      "summary": "Two champions, married to each other, one dart: The Miracle’s front and the Rising Sun’s back. Each set is numbered.",
       "colour": {
         "field": "#0f9b94",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "the-miracle-rising-sun-champions-sp"
@@ -8923,8 +8823,7 @@
       "summary": "Exhaust flames milled into the nose, and weight pushed forward. Plenty to feel at both ends.",
       "colour": {
         "field": "#e5561f",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "pyro-g12-sp"
@@ -9008,14 +8907,13 @@
       "summary": "Straight and slim, with a pixel patch as a marker.",
       "colour": {
         "field": "#1e62b8",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "mizu-01-sp"
       },
       "notes": [
-        "Target's filter calls this a torpedo and its description says front-tapered. Front-tapered matches the photo, so that is used."
+        "Target’s filter calls this a torpedo and its description says front-tapered. Front-tapered matches the photo, so that is used."
       ],
       "sources": [
         {
@@ -9095,8 +8993,7 @@
       "summary": "A very slight dip in the middle guides your fingers. Rows of beads mark the edges.",
       "colour": {
         "field": "#1e62b8",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "mizu-02-sp"
@@ -9180,14 +9077,13 @@
       "summary": "The short, wide Mizu, with two bands of sharp blocks behind the middle.",
       "colour": {
         "field": "#1e62b8",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "mizu-03-sp"
       },
       "notes": [
-        "Target's filter calls this front-tapered and its description says torpedo. Torpedo matches the photo, so that is used."
+        "Target’s filter calls this front-tapered and its description says torpedo. Torpedo matches the photo, so that is used."
       ],
       "sources": [
         {
@@ -9268,8 +9164,7 @@
       "summary": "Shaped after a dagger: slim in front, with a grippy gold handle.",
       "colour": {
         "field": "#c39b35",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "black-marque-warrior-sp"
@@ -9354,8 +9249,7 @@
       "summary": "A racing car: smooth painted nose, and a matt black tyre at the back to hold. For rear grippers.",
       "colour": {
         "field": "#23479a",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "rising-sun-g10-sp"
@@ -9436,11 +9330,10 @@
           "sku": "191093"
         }
       ],
-      "summary": "Paul Lim's horse-riding dart: a bridle plate in the middle and small pyramids either side.",
+      "summary": "Paul Lim’s horse-riding dart: a bridle plate in the middle and small pyramids either side.",
       "colour": {
         "field": "#7a4b38",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "the-legend-g10-sp"
@@ -9521,11 +9414,10 @@
           "sku": "191012"
         }
       ],
-      "summary": "Mikuru Suzuki's signature dart, made to look like a mirror in a mirror. Best held at the back.",
+      "summary": "Mikuru Suzuki’s signature dart, made to look like a mirror in a mirror. Best held at the back.",
       "colour": {
         "field": "#0f8c78",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "the-miracle-g7-sp"
@@ -9607,11 +9499,10 @@
           "sku": "190592"
         }
       ],
-      "summary": "The one before Paul Lim's Gen 10. Fine blocks at the front, bigger ones behind.",
+      "summary": "The one before Paul Lim’s Gen 10. Fine blocks at the front, bigger ones behind.",
       "colour": {
         "field": "#1f2124",
-        "ink": "#e8c14a",
-        "accent": "#e8c14a"
+        "ink": "#e8c14a"
       },
       "shop": {
         "handle": "the-legend-g9-sp"
@@ -9695,8 +9586,7 @@
       "summary": "The flat-sided cuts at the back are unusual, and easy to find without looking.",
       "colour": {
         "field": "#1f9a34",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "black-marque-lightning-3-sp"
@@ -9782,8 +9672,7 @@
       "summary": "Made for holding at the back: your fingers drop into a narrow waist behind the fat part.",
       "colour": {
         "field": "#5b4a86",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "black-marque-heracles-g1-sp"
@@ -9870,8 +9759,7 @@
       "summary": "Silly name, serious grip. Deep cut blocks in the middle and an orange beak at the front.",
       "colour": {
         "field": "#e8701a",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "black-marque-dancing-duck-g4-sp"
@@ -9963,8 +9851,7 @@
       "summary": "The gold watch to match the Taylor Chrono. Thinner at the back, 47 mm long.",
       "colour": {
         "field": "#cfa23b",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "raymond-van-barneveld-chrono-sp"
@@ -10054,8 +9941,7 @@
       "summary": "The slim one of the three at 97.5% tungsten.",
       "colour": {
         "field": "#1546c0",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "975-ultra-marine-01-sp"
@@ -10147,8 +10033,7 @@
       "summary": "Marks 25 years since Barneveld first became world champion.",
       "colour": {
         "field": "#e8732a",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "barney25-sp"
@@ -10244,8 +10129,7 @@
       "summary": "Rings under your thumb and gold honeycomb behind. Four weights, 22 to 25g.",
       "colour": {
         "field": "#17428f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "josh-rock-g1-sp"
@@ -10329,8 +10213,7 @@
       "summary": "The front-tapered one of three at 97.5% tungsten. Raised pyramids give it serious bite.",
       "colour": {
         "field": "#1546c0",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "975-ultra-marine-03-sp"
@@ -10420,8 +10303,7 @@
       "summary": "Smooth at the front, ringed at the back.",
       "colour": {
         "field": "#c0151f",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "nathan-aspinall-g1-sp"
@@ -10506,8 +10388,7 @@
       "summary": "An 80% dart with soft rings and a matt feel. Long and straight.",
       "colour": {
         "field": "#9aa1a7",
-        "ink": "#101112",
-        "accent": "#101112"
+        "ink": "#101112"
       },
       "shop": {
         "handle": "the-power-series-silver-sp"
@@ -10592,8 +10473,7 @@
       "summary": "80% tungsten, long and straight, with silver ring bands on matt black.",
       "colour": {
         "field": "#1e2023",
-        "ink": "#ffffff",
-        "accent": "#ffffff"
+        "ink": "#ffffff"
       },
       "shop": {
         "handle": "the-power-series-black-sp"

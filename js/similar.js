@@ -1,15 +1,16 @@
 // "Most similar darts": the section on a dart's page, and on Compare when only one dart is picked.
 import * as store from './store.js';
 import { view, remember } from './session.js';
-import { SHOPS, distinct } from './shops.js';
+import { SHOPS, RACKS, distinct } from './shops.js';
 import { barrel, outlinePath } from './barrel.js';
 import { mostSimilar, describeDifference } from './geometry.js';
-import { esc, field, num, shortName, $, $$ } from './util.js';
+import { esc, field, list, num, shortName, $, $$ } from './util.js';
 import { pick, mineSwitch, bindMine } from './ui.js';
 
 let rack = 'all'; // which rack to suggest from. Kept while moving from dart to dart.
 const cap = (s) => s && s[0].toUpperCase() + s.slice(1);
-const list = (words) => new Intl.ListFormat('en').format(words);
+// Grip labels that don't read well after "with".
+const GRIPS = { Milled: 'milling', Shark: 'shark cuts', Pyramid: 'pyramids', Pixel: 'pixels' };
 
 /** The darts to suggest from. The owner's own only join in for their own darts, or when someone asks for them. */
 function pool(key, d) {
@@ -19,11 +20,11 @@ function pool(key, d) {
 }
 
 /** What the two have in common that the score leaves out, such as "Both torpedo, front-weighted, with rings". */
-export function inCommon(a, b) {
+function inCommon(a, b) {
   const both = [];
   if (a.shape && a.shape === b.shape) both.push(a.shape.toLowerCase());
   if (a.balance && a.balance === b.balance) both.push(`${a.balance.toLowerCase()}-weighted`);
-  const grip = (a.gripFeatures || []).filter((g) => (b.gripFeatures || []).includes(g)).map((g) => g.toLowerCase());
+  const grip = (a.gripFeatures || []).filter((g) => (b.gripFeatures || []).includes(g)).map((g) => GRIPS[g] || g.toLowerCase());
   if (!both.length && !grip.length) return '';
   return `Both ${both.join(', ')}${grip.length ? `${both.length ? ', ' : ''}with ${list(grip)}` : ''}.`;
 }
@@ -38,8 +39,7 @@ function where(d) {
 export function similar(el, d, { picked } = {}) {
   let more = 0;
   function draw() {
-    const racks = [['all', 'All'], ...Object.entries(SHOPS).map(([k, s]) => [k, s.short || s.label]), ['mine', 'Mine']]
-      .filter(([k]) => pool(k, d).some((x) => x.id !== d.id));
+    const racks = RACKS.filter(([k]) => pool(k, d).some((x) => x.id !== d.id));
     const from = racks.some(([k]) => k === rack) ? rack : 'all';
     const W = Math.max(280, el.clientWidth), gap = 12, cols = Math.max(1, Math.floor((W + gap) / (300 + gap)));
     const show = Math.max(3, cols * 2) + more;

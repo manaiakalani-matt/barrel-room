@@ -1,16 +1,16 @@
 // Add a dart, or correct one. "Look it up" asks Claude to search the web when the page runs in Claude.
 import * as store from '../store.js';
-import { SHAPES } from '../geometry.js';
 import { barrel } from '../barrel.js';
-import { presetProfile, hasSize } from '../geometry.js';
+import { SHAPES, presetProfile, hasSize } from '../geometry.js';
 import { esc, num, safeUrl, $, $$ } from '../util.js';
 import { openDialog, toast } from '../ui.js';
 
 const COLOURS = [['#2357c5', '#ffffff'], ['#c4161f', '#ffffff'], ['#f5e100', '#15140a'], ['#f7a400', '#171004'], ['#2c7a4b', '#ffffff'], ['#009e94', '#04211f'], ['#4a2a8c', '#ffffff'], ['#c9ced6', '#121418'], ['#d9c08c', '#17130a'], ['#17246b', '#ffffff'], ['#e8557f', '#1c060d'], ['#3a3d42', '#ffffff']];
+const SYSTEMS = ['Fixed', 'Swiss Point', 'Quick Point', 'Switch Point', 'Turbo Point', 'Ax Point', 'Other'];
 const FIELDS = {
   brand: ['Brand', 'text'], name: ['Name', 'text'], weight: ['Weight (g)', 'number', 10, 50], length: ['Barrel length (mm)', 'number', 20, 80], diameter: ['Widest point (mm)', 'number', 4, 14],
   tungsten: ['Tungsten (%)', 'number', 0, 100], shape: ['Shape', ['', ...SHAPES]], balance: ['Balance', ['', 'Front', 'Centre', 'Rear']], gripType: ['Grip', 'text'],
-  finish: ['Finish', 'text'], finishGroup: ['Finish colour', ['', 'Silver', 'Black', 'Black and silver', 'Colour']], pointSystem: ['Point system', ['', 'Fixed', 'Swiss Point', 'Quick Point', 'Switch Point', 'Turbo Point', 'Ax Point', 'Other']], url: ['Product link', 'url'],
+  finish: ['Finish', 'text'], finishGroup: ['Finish colour', ['', 'Silver', 'Black', 'Black and silver', 'Colour']], pointSystem: ['Point system', ['', ...SYSTEMS]], url: ['Product link', 'url'],
 };
 let draft = null;
 window.claude?.hot?.snapshot?.(() => ({ draft: $('#dlg')?.open ? draft : null }));
@@ -30,7 +30,7 @@ export function openEditor(id, values) {
       ? `<select id="e-${k}">${t.map((o) => `<option value="${o}" ${o === v[k] ? 'selected' : ''}>${o || 'Not known'}</option>`).join('')}</select>`
       : `<input id="e-${k}" type="${t}" value="${esc(v[k])}" ${t === 'number' ? `step="any" min="${lo}" max="${hi}" inputmode="decimal"` : ''} autocomplete="off">`}</label>`).join('')}</div>
     <div><p style="font-weight:600;margin-bottom:8px">Colour</p><div class="chips">${COLOURS.map(([c]) => `<button class="chip" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c === v.field}" style="background:${c};width:44px;height:44px;padding:0;border-width:4px"></button>`).join('')}</div></div>
-    <p id="err" role="alert" style="color:light-dark(#b3121b,#ff8b8b);font-weight:600"></p>`,
+    <p class="err" id="err" role="alert"></p>`,
   `${added ? '<button class="btn quiet" id="del" style="margin-right:auto">Delete</button>' : ''}${d && d.mine.specs ? '<button class="btn quiet" id="undo" style="margin-right:auto">Undo my edits</button>' : ''}<button class="btn solid" id="ok">Save</button>`);
   dlg.onclose = () => { draft = null; };
 
@@ -63,7 +63,7 @@ export function openEditor(id, values) {
       dlg.close(); toast('Specs saved');
     } else if (added) { store.save(d.id, { added: { ...d.mine.added, ...out } }); dlg.close(); toast('Saved'); } else {
       const nid = store.addDart(out);
-      dlg.close(); toast('Added to your rack'); location.hash = `dart-${nid}`;
+      dlg.close(); toast('Added to My rack'); location.hash = `dart-${nid}`;
     }
   };
   $('#undo', dlg)?.addEventListener('click', () => { store.save(d.id, { specs: null }); dlg.close(); toast('Back to the published specs'); });
@@ -92,7 +92,7 @@ function toSpecs(v) {
     shape: v.shape || null, balance: v.balance || null, gripType: v.gripType.trim() || null, finish: v.finish.trim() || null, finishGroup: v.finishGroup || null,
     point: v.pointSystem ? { system: v.pointSystem, name: v.pointSystem } : null,
     sources: v.url ? [{ name: new URL(v.url).hostname.replace(/^www\./, ''), url: v.url, covers: 'Added by me' }] : [],
-    colour: { field: v.field, ink: (COLOURS.find((c) => c[0] === v.field) || [0, '#ffffff'])[1], accent: '#ffffff' },
+    colour: { field: v.field, ink: (COLOURS.find((c) => c[0] === v.field) || [0, '#ffffff'])[1] },
   };
 }
 
@@ -112,7 +112,7 @@ async function lookup(dlg, v, paint) {
 Brand: ${v.brand}\nModel: ${v.name}\nWeight: ${v.weight} g
 Prefer the maker's own page, then specialist dart retailers. Dimensions must be for exactly this weight: barrels in other weights have different diameters. Never guess: use null for anything you do not find published.
 Reply with only one JSON object:
-{"length": barrel length in mm or null, "diameter": maximum barrel diameter in mm or null, "tungsten": percent or null, "shape": one of ${JSON.stringify(SHAPES)} or null, "balance": "Front" | "Centre" | "Rear" | null, "gripType": short text or null, "finish": short text or null, "finishGroup": "Silver" | "Black" | "Black and silver" | "Colour" | null, "pointSystem": "Fixed" | "Swiss Point" | "Switch Point" | "Other" | null, "url": the https page the dimensions came from or null}`, { webSearch: true });
+{"length": barrel length in mm or null, "diameter": maximum barrel diameter in mm or null, "tungsten": percent or null, "shape": one of ${JSON.stringify(SHAPES)} or null, "balance": "Front" | "Centre" | "Rear" | null, "gripType": short text or null, "finish": short text or null, "finishGroup": "Silver" | "Black" | "Black and silver" | "Colour" | null, "pointSystem": one of ${JSON.stringify(SYSTEMS)} or null, "url": the https page the dimensions came from or null}`, { webSearch: true });
       let filled = 0;
       Object.keys(FIELDS).forEach((k) => {
         const inp = $(`#e-${k}`, dlg);

@@ -1,4 +1,4 @@
-// Guards data/darts.json. If you add a dart and something is missing or implausible, this says so.
+// Guards the files in data/. If you add a dart and something is missing or implausible, this says so.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -24,6 +24,7 @@ test('ids are unique and safe in a link', () => {
 for (const d of everyDart) {
   test(`${d.brand} ${d.name}`, () => {
     assert.ok(d.brand && d.name && d.weight && d.summary);
+    assert.doesNotMatch([d.name, d.summary, ...d.notes].join(' '), /'/, 'use ’ in text, like the rest of the app');
     assert.match(d.colour.field, /^#[0-9a-f]{6}$/i);
     assert.match(d.colour.ink, /^#[0-9a-f]{6}$/i);
     assert.ok(contrast(d.colour.field, d.colour.ink) >= 4.5, 'text must be readable on the colour');

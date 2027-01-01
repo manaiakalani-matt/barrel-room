@@ -1,4 +1,4 @@
-// One dart: caliper, width profile, full specs, other weights, similar darts, photos, my notes, sources.
+// One dart: caliper, width profile, similar darts, full specs, other weights, photos, my notes, sources.
 import * as store from '../store.js';
 import { view, remember } from '../session.js';
 import { barrel, outlinePath } from '../barrel.js';
@@ -14,7 +14,7 @@ let zoomed = false;
 
 export function render(el, id) {
   const d = store.get(id);
-  if (!d) { el.innerHTML = '<div class="empty"><p>That dart isn’t in the collection.</p><a class="btn" href="#rack">Back to the rack</a></div>'; return {}; }
+  if (!d) { el.innerHTML = '<div class="empty"><p>That dart isn’t here.</p><a class="btn" href="#target">Browse the darts</a></div>'; return {}; }
   const sized = hasSize(d);
   const sale = d.forSale;
   const all = sale ? store.shop(d.shelf) : store.all();
@@ -24,7 +24,7 @@ export function render(el, id) {
 
   el.innerHTML = `
   <section class="hero" style="${field(d)}"><div class="wrap">
-    <div class="crumb"><a href="${sale ? `#${d.shelf}">← ${SHOPS[d.shelf].label}` : '#rack">← Rack'}</a><span ${all.length > 1 ? '' : 'hidden'}><a href="#dart-${esc(prev.id)}" aria-label="Previous: ${esc(prev.name)}" style="display:inline-flex">‹</a><a href="#dart-${esc(next.id)}" aria-label="Next: ${esc(next.name)}" style="display:inline-flex">›</a></span></div>
+    <div class="crumb"><a href="${sale ? `#${d.shelf}">← ${SHOPS[d.shelf].label}` : '#rack">← My rack'}</a><span ${all.length > 1 ? '' : 'hidden'}><a href="#dart-${esc(prev.id)}" aria-label="Previous: ${esc(prev.name)}" style="display:inline-flex">‹</a><a href="#dart-${esc(next.id)}" aria-label="Next: ${esc(next.name)}" style="display:inline-flex">›</a></span></div>
     <p style="font-weight:650">${esc(d.brand)}${d.range && !shortName(d).includes(d.range) ? `, ${esc(d.range)}` : ''}</p>
     <h1>${esc(shortName(d))}</h1>
     ${d.summary ? `<p class="lede">${esc(d.summary)}</p>` : ''}
@@ -36,16 +36,15 @@ export function render(el, id) {
     <div><b>${num(d.weight)}<small> g</small></b><span>weight</span></div>
     <div><b>${num(d.length)}<small> mm</small></b><span>barrel length</span></div>
     <div><b>${num(d.diameter)}<small> mm</small></b><span>widest point</span></div>
-    <div><b>${num(d.tungsten)}<small> %</small></b><span>tungsten</span></div>
+    <div><b>${d.tungsten ? `${num(d.tungsten)}<small> %</small>` : '–'}</b><span>tungsten</span></div>
   </div>
   <div class="wrap">
-    ${sized ? '<section class="block" id="like" style="padding-top:32px"></section>' : ''}
+    ${sized ? '<section class="block" id="like"></section>' : ''}
     <div class="cols">
       <section><h2>Specs</h2><dl class="spec">${specs(d).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section>
       <div style="display:grid;gap:40px;align-content:start">
         ${d.gripZones?.length ? `<section><h2>The grip, front to back</h2><ul class="zones">${d.gripZones.map((z) => `<li><b>${esc(z.at)}</b>${esc(z.what)}</li>`).join('')}</ul></section>` : ''}
-        ${sale ? '<section id="fam"></section>' : ''}
-        ${!sale && d.variants?.length > 1 && sized ? '<section id="fam"></section>' : ''}
+        ${sale || (d.variants?.length > 1 && sized) ? '<section id="fam"></section>' : ''}
       </div>
     </div>
     <section class="block" id="gal" style="padding-bottom:36px"></section>
@@ -54,7 +53,7 @@ export function render(el, id) {
       <section><h2>Where this came from</h2>
         ${d.notes?.length ? `<div class="flag">${d.notes.map((n) => `<p>${esc(n)}</p>`).join('')}</div>` : ''}
         <ul class="src" style="margin-top:12px">${(d.sources || []).map((s) => `<li>${safeUrl(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}<br><span class="soft small">${esc(s.covers || '')}</span></li>`).join('') || '<li class="soft">No published source.</li>'}</ul>
-        <p class="soft small" style="margin-top:12px">${d.traced ? 'The outline and colours are traced from the maker’s product photo, then stretched to the published size. Widths between the ends are close estimates, not caliper readings.' : 'There is no photo to trace, so this outline is a generic shape at the size given.'}</p>
+        <p class="soft small" style="margin-top:12px">${d.traced ? `The outline and colours are traced from ${d.custom ? 'a photo' : 'the maker’s product photo'}, then stretched to the ${d.custom ? 'size above' : 'published size'}. Widths between the ends are close estimates, not caliper readings.` : 'There is no photo to trace, so this outline is a generic shape at the size given.'}</p>
       </section>
     </div>
   </div>`;
@@ -188,16 +187,16 @@ function gallery(el, d) {
 function mineForm(el, d) {
   const m = d.mine, set = m.setup || {};
   const shop = SHOPS[d.seller]?.label;
-  const owned = d.shop && `<div><button class="btn" id="own">${m.owned ? `Move back to ${shop}` : `I bought these in ${num(d.weight)}g`}</button><p class="soft small" style="margin-top:8px">${m.owned ? 'Takes them off your rack. Your notes stay.' : 'Moves them onto your own rack.'}</p></div>`;
+  const owned = d.shop && `<div><button class="btn" id="own">${m.owned ? `Move back to ${shop}` : `I bought these in ${num(d.weight)}g`}</button><p class="soft small" style="margin-top:8px">${m.owned ? 'Takes them off My rack. Your notes stay.' : 'Moves them to My rack.'}</p></div>`;
   if (d.forSale) {
-    el.innerHTML = `<label>Notes<textarea id="notes" placeholder="Tried them? What did you think?">${esc(m.notes || '')}</textarea></label><p class="soft small" id="sync"></p>${owned}`;
+    el.innerHTML = `<textarea id="notes" aria-label="My notes" placeholder="Tried them? What did you think?">${esc(m.notes || '')}</textarea><p class="soft small" id="sync"></p>${owned}`;
   } else el.innerHTML = `
     <div><p style="font-weight:600">How do they feel?</p><div class="stars">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}" class="${n <= (m.rating || 0) ? 'on' : ''}" aria-label="${n} out of 5" aria-pressed="${n === m.rating}">★</button>`).join('')}</div></div>
     <label>Status<select id="status">${['', 'Playing with now', 'In the case', 'Backup', 'Retired', 'Lent out'].map((x) => `<option ${x === (m.status || '') ? 'selected' : ''} value="${x}">${x || 'Not set'}</option>`).join('')}</select></label>
     <div class="two">${[['points', 'My points'], ['stems', 'My stems'], ['flights', 'My flights']].map(([k, l]) => `<label>${l}<input type="text" id="set-${k}" value="${esc(set[k] || '')}" autocomplete="off"></label>`).join('')}</div>
     <label>Notes<textarea id="notes" placeholder="Grip, release, what you’d change…">${esc(m.notes || '')}</textarea></label>
     <p class="soft small" id="sync"></p>${owned || ''}`;
-  $('#own', el)?.addEventListener('click', () => { store.setOwned(d.id, !m.owned); toast(m.owned ? `Moved back to ${shop}` : 'Added to your rack'); });
+  $('#own', el)?.addEventListener('click', () => { store.setOwned(d.id, !m.owned); toast(m.owned ? `Moved back to ${shop}` : 'Added to My rack'); });
   const sync = () => {
     $('#sync', el).textContent = { account: 'Saved to this page, on all your devices.', offline: 'Saved on this device. It will sync when the connection is back.', device: 'Saved on this device.' }[store.state.sync];
   };

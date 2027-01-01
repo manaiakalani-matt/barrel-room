@@ -76,8 +76,7 @@
       "summary": "A short black torpedo that’s widest near the front, with rings and smooth dips down the back.",
       "colour": {
         "field": "#8ab6f2",
-        "ink": "#0d1520",
-        "accent": "#c8321f"
+        "ink": "#0d1520"
       },
       "shop": {
         "name": "Shogun Darts",
