@@ -219,5 +219,5 @@
   "depot-chaos-2": {"src": "depot-chaos-2.jpg", "crop": [0.528, 0.678], "rotate": -90, "enlarge": 2, "threshold": 14, "nose": 171, "rear": 1940, "shelf": "depot"},
   "depot-fornax-parallel": {"src": "depot-fornax-parallel.jpg", "crop": [0.493, 0.614], "rotate": -90, "enlarge": 2, "threshold": 14, "nose": 216, "rear": 1873, "shelf": "depot"},
   "depot-pyro-g11": {"src": "depot-pyro-g11.jpg", "crop": [0.518, 0.683], "rotate": -90, "enlarge": 2, "threshold": 14, "nose": 86, "rear": 1907, "shelf": "depot"},
-  "boys-night-hunter-silence": {"src": "boys-night-hunter-silence.jpg", "crop": [0.2, 0.55], "rows": [0.53, 0.71], "rotate": 0, "enlarge": 3, "nose": 234, "rear": 1752, "logo": [925, 975], "shelf": "boys"}
+  "boys-night-hunter-silence": {"src": "boys-night-hunter-silence.jpg", "crop": [0.2, 0.55], "rows": [0.53, 0.71], "rotate": 0, "enlarge": 3, "nose": 234, "rear": 1752, "logo": [925, 975]}
 }

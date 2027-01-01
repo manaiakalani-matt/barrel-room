@@ -8,7 +8,6 @@ const MARKERS = {
   squares: square,
   diamonds: (x, y, r, paint) => square(x, y, r, paint, ` transform="rotate(45 ${x} ${y})"`),
   triangles: (x, y, r, paint) => `<path ${paint} stroke-linejoin="round" d="M${x} ${y - r * 1.25}L${x + r * 1.15} ${y + r * 0.8}H${x - r * 1.15}Z"/>`,
-  stars: (x, y, r, paint) => `<path ${paint} stroke-linejoin="round" d="M${Array.from({ length: 10 }, (_, i) => { const a = (i * Math.PI) / 5, q = r * (i % 2 ? 0.68 : 1.4); return `${(x + q * Math.sin(a)).toFixed(1)} ${(y - q * Math.cos(a)).toFixed(1)}`; }).join('L')}Z"/>`,
 };
 
 /**

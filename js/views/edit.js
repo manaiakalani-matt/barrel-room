@@ -63,7 +63,7 @@ export function openEditor(id, values) {
       dlg.close(); toast('Specs saved');
     } else if (added) { store.save(d.id, { added: { ...d.mine.added, ...out } }); dlg.close(); toast('Saved'); } else {
       const nid = store.addDart(out);
-      dlg.close(); toast('Added to My rack'); location.hash = `dart-${nid}`;
+      dlg.close(); toast('Added to Our darts'); location.hash = `dart-${nid}`;
     }
   };
   $('#undo', dlg)?.addEventListener('click', () => { store.save(d.id, { specs: null }); dlg.close(); toast('Back to the published specs'); });

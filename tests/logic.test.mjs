@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { diameterAt, widestAt, balancePoint, similarity, mostSimilar, describeDifference, volume, SAMPLES } from '../js/geometry.js';
+import { diameterAt, widestAt, balancePoint, similarity, mostSimilar, describeDifference, volume, fingerAt, gripOn, SAMPLES } from '../js/geometry.js';
 import { apply, matches, facetCounts, emptyFilters, activeCount, bounds } from '../js/filters.js';
 import { outlinePath, barrel } from '../js/barrel.js';
 
@@ -81,4 +81,16 @@ test('a shop dart matches every weight it comes in, an owned one only its own', 
   assert.ok(matches(shop, f('24g')));
   assert.ok(!matches(shop, f('26g')));
   assert.ok(!matches({ ...shop, forSale: false }, f('24g')));
+});
+test('a finger stays the same distance from the balance point on every barrel', () => {
+  const long = cyl(), short = cyl({ length: 40, diameter: 8 });
+  const thumb = fingerAt(long, 28, 1.75, -1);
+  assert.deepEqual(gripOn(long, { thumb }), [{ key: 'thumb', at: 28, y: 1.75, from: -1 }]);
+  assert.deepEqual(gripOn(short, { thumb }), [{ key: 'thumb', at: 23, y: 2, from: -1 }], '3 mm behind the middle, and as far up the fatter barrel');
+});
+test('a finger swaps sides only once it is clear of the barrel', () => {
+  assert.equal(fingerAt(cyl(), 20, 3, -1).from, -1);
+  assert.equal(fingerAt(cyl(), 20, 9, -1).from, 1);
+  assert.equal(fingerAt(cyl(), 20, -9, 1).from, -1);
+  assert.equal(fingerAt(cyl(), 20, 9, 1).v, 1, 'and never leaves it');
 });

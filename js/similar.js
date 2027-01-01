@@ -5,18 +5,18 @@ import { SHOPS, RACKS, distinct } from './shops.js';
 import { barrel, outlinePath } from './barrel.js';
 import { mostSimilar, describeDifference } from './geometry.js';
 import { esc, field, list, num, shortName, $, $$ } from './util.js';
-import { pick, mineSwitch, bindMine } from './ui.js';
+import { pick, oursSwitch, bindOurs } from './ui.js';
 
 let rack = 'all'; // which rack to suggest from. Kept while moving from dart to dart.
 const cap = (s) => s && s[0].toUpperCase() + s.slice(1);
 // Grip labels that don't read well after "with".
 const GRIPS = { Milled: 'milling', Shark: 'shark cuts', Pyramid: 'pyramids', Pixel: 'pixels' };
 
-/** The darts to suggest from. The owner's own only join in for their own darts, or when someone asks for them. */
+/** The darts to suggest from. Ours only join in for our own darts, or when someone asks for them. */
 function pool(key, d) {
-  if (key === 'mine') return store.all();
+  if (key === 'ours') return store.all();
   if (key !== 'all') return store.shop(key);
-  return distinct([...(view.withMine || !d.forSale ? store.all() : []), ...store.shop()]);
+  return distinct([...(view.withOurs || !d.forSale ? store.all() : []), ...store.shop()]);
 }
 
 /** What the two have in common that the score leaves out, such as "Both torpedo, front-weighted, with rings". */
@@ -30,9 +30,10 @@ function inCommon(a, b) {
 }
 
 function where(d) {
-  const racks = d.forSale ? [d, ...store.alsoAt(d)].map((x) => SHOPS[x.shelf].label) : ['my rack'];
+  const racks = d.forSale ? [d, ...store.alsoAt(d)].map((x) => SHOPS[x.shelf].label) : [];
   const others = racks.filter((r) => !d.brand.startsWith(r)); // no need to say that a Target dart is on Target
-  return `${esc(d.brand)}, ${num(d.weight)}g${others.length ? `, ${others.length < racks.length ? 'also ' : ''}on ${list(others)}` : ''}`;
+  const also = others.length ? `, ${others.length < racks.length ? 'also ' : ''}on ${list(others)}` : '';
+  return `${esc(d.brand)}, ${num(d.weight)}g${d.forSale ? also : ', one of ours'}`;
 }
 
 /** Fills `el` with the darts closest to `d`. `picked` runs after one is added to or taken out of the comparison. */
@@ -47,7 +48,7 @@ export function similar(el, d, { picked } = {}) {
     const s = Math.min(7, ((W - gap * (cols - 1)) / cols - 32) / 57); // room for the longest barrel
     el.innerHTML = `<h2>Most similar darts</h2>
       <p class="soft">The dashed line is the ${esc(shortName(d))}’s outline, to the same scale.</p>
-      <div class="tools"><div class="seg" role="group" aria-label="Suggest from">${racks.map(([k, l]) => `<button data-from="${k}" aria-pressed="${k === from}">${l}</button>`).join('')}</div>${d.forSale && from === 'all' ? mineSwitch() : ''}</div>
+      <div class="tools"><div class="seg" role="group" aria-label="Suggest from">${racks.map(([k, l]) => `<button data-from="${k}" aria-pressed="${k === from}">${l}</button>`).join('')}</div>${d.forSale && from === 'all' ? oursSwitch() : ''}</div>
       <div class="twins" style="grid-template-columns:repeat(${cols},1fr)">${found.slice(0, show).map((x) => card(d, x, s)).join('')}</div>
       ${found.length > show ? '<button class="btn" id="moreLike" style="margin-top:12px">Show more</button>' : ''}
       <p class="soft small" style="margin-top:10px">The % is length, width, weight and outline, using whichever weight is closest. It doesn’t count grip.</p>`;
@@ -66,7 +67,7 @@ export function similar(el, d, { picked } = {}) {
       };
       mark(b);
     });
-    bindMine(el);
+    bindOurs(el);
   }
   const mark = (b) => {
     const on = view.picks.includes(b.dataset.pick);

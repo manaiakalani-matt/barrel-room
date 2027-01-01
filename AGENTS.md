@@ -27,12 +27,13 @@ python3 tools/cutout.py --redraw                # redo only the drawings, from p
 
 | To change | Edit |
 | --- | --- |
-| One of the owner's darts | `data/darts.json` |
-| A dart on another rack | `data/target.json`, `data/shot.json`, `data/depot.json`, `data/boys.json` |
+| One of our darts (the owner's and their mates') | `data/darts.json` |
+| A dart on another rack | `data/target.json`, `data/shot.json`, `data/depot.json` |
 | A rack's name, intro or quick filters, or a new one | `js/shops.js`, and a tab in `index.html` |
 | "Most similar darts" | `js/similar.js`, on the dart page and on Compare with one dart picked |
 | Measuring, balance or similarity | `js/geometry.js` (pure, tested) |
 | A filter or sort | `FACETS`, `RANGES`, `SORTS` in `js/filters.js` (pure, tested) |
+| "My grip" | `js/grip.js` keeps and draws it, `js/views/grip.js` is the switch and the set-up screen, and the sums are `fingerAt()` and `gripOn()` in `js/geometry.js` |
 | Life size | `js/scale.js` |
 | How a barrel is drawn | `js/barrel.js` |
 | The length by width map, on the Map and Compare pages | `js/plot.js` |
@@ -43,31 +44,37 @@ python3 tools/cutout.py --redraw                # redo only the drawings, from p
 
 Keep these the same everywhere, so the app reads as one thing:
 
-- The racks always go Target, Shot, Dart Depot, The Boys Rack, My rack. For a row of buttons use `RACKS` in `js/shops.js`.
-- The owner's rack is "My rack", or "Mine" on a button. The app speaks as the owner: "my", not "your". The address is still `#rack`.
-- Darts get shortlisted on a shop's rack and favourited on My rack. It is one setting, `fav`.
+- The racks always go Target, Shot, Dart Depot, Our darts. For a row of buttons use `RACKS` in `js/shops.js`.
+- "Our darts" ("Ours" on a button, `#ours`) is one rack for the owner and their darts mates. It used to be two, so `#rack` and `#boys` still lead there. "Our" is for the team's darts. "My" is for what belongs to whoever is holding the phone: my notes, my shortlist, my grip.
+- Darts get shortlisted on a shop's rack and favourited in Our darts. It is one setting, `fav`.
 - "Length" and "width", with "widest point" for the published maximum diameter.
 - Apostrophes in text are ’, not ' (a test checks the data). Search treats them as the same.
 
 ## Views
 
-Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns routing and decides when to redraw. The site opens on Target (`HOME`), by the owner's choice, and `#rack` is their own darts. The rack and the shop screens are the same view: `render(el, shelf)`, where shelf is `'mine'` or a key in `SHOPS`.
+Each view exports `render(el)` and returns `{ resize, picks }`. `js/app.js` owns routing and decides when to redraw. The site opens on Target (`HOME`), by the owner's choice, and `#ours` is Our darts. That and the shop screens are the same view: `render(el, shelf)`, where shelf is `'ours'` or a key in `SHOPS`.
 
 ## Shelves
 
-`store.all()` is the owner's darts. `store.shop('shot')` is one shop's shelf, and `store.shop()` is every shop's. `store.get(id)` finds any dart. Each dart has `shelf` (`'mine'` or the shop's key) and `forSale`.
+`store.all()` is our darts. `store.shop('shot')` is one shop's shelf, and `store.shop()` is every shop's. `store.get(id)` finds any dart. Each dart has `shelf` (`'ours'` or the shop's key) and `forSale`.
 
 Target's shelf is, by the owner's choice, only tungsten darts with Swiss Points, and leaves out the ones they already own. Dart Depot's shelf is only darts with points that can be swapped, and doubles are fine there.
 
 Where two shops sell the same dart, the second entry has `same` (the first one's id), and `fill()` in `js/shops.js` copies the rest when the app loads. Use `distinct()` for any list that mixes shops, or the dart will show twice. `store.alsoAt(d)` finds its copies, and `mostSimilar()` already leaves them out.
 
-The Boys Rack (`boys`, tab name "Boys") isn't a shop, so it has `team: true` in `SHOPS`. The owner chooses what goes on it, one link at a time. Each dart's `shop` is `{ name, url }`, the page the owner sent, in place of a `handle`. Its ids start `boys-`, and `same` works there too.
+Our darts can come from any maker or shop. The owner chooses what goes in, one link at a time.
 
 The app has no prices, stock or sale information, also by the owner's choice (a test checks this). `forSale` in the code only means "on a shop shelf, not owned".
 
-The owner's darts and the shops' are only shown together when `view.withMine` is on, which is the "Compare with my darts" switch (`mineSwitch()` and `bindMine()` in `js/ui.js`). It is off by default because the owner shares the site with friends. The exception is a "Mine" button, on the map and in `js/similar.js`: tapping it is asking. Anything new that sets a shop dart beside the owner's, or says "mine", must check it. Don't mention the owner's darts in shop data either.
+Our darts and the shops' are only shown together when `view.withOurs` is on, which is the "Compare with our darts" switch (`oursSwitch()` and `bindOurs()` in `js/ui.js`). It is off by default because the owner shares the site with friends. The exceptions are the list in "My grip", where people look for the dart they throw, and an "Ours" button, on the map and in `js/similar.js`: tapping it is asking. Anything new that sets a shop dart beside one of ours must check it. Don't mention our darts in shop data either. In the code, `d.mine` is something else: this device's personal record for a dart.
 
-Keep them apart: counts, "my collection" wording and closest matches all rely on `all()` meaning owned darts only. "I bought these" sets `owned` in the personal record, which moves a shop dart onto the rack at the chosen weight.
+Keep them apart: counts and closest matches rely on `all()` meaning our darts only. "I bought these" sets `owned` in the personal record, which moves a shop dart to Our darts, on that device only, at the chosen weight.
+
+## My grip
+
+Each person has their own, so it is only in `localStorage` (`barrel-room:grip`), never in the database or a link. It is a picture and nothing more, by the owner's choice: no widths, tips or scores about it. It is off until someone switches it on.
+
+A finger is saved as its distance from the barrel's estimated balance point, so it lands in the matching place on a longer or shorter dart. `held()` wraps a barrel with the fingers on top. The barrel itself must not move or change size. A photo is only ever a canvas in the open dialog: two taps on the ends of the barrel give its scale and angle, and it is turned level, nose left.
 
 ## Traps
 

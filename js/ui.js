@@ -1,6 +1,6 @@
 // Shared interface pieces: toast, dialog, tray, ruler.
 import { $, esc, redraw } from './util.js';
-import { view, togglePick, toggleMine, MAX_PICKS } from './session.js';
+import { view, togglePick, toggleOurs, MAX_PICKS } from './session.js';
 import * as store from './store.js';
 
 let timer;
@@ -34,17 +34,18 @@ export function drawTray() {
   tray.innerHTML = `<span><b>${n}</b> picked</span><button class="btn" id="trayClear">Clear</button><a class="btn solid" href="#compare">${n === 1 ? 'See similar' : 'Compare'}</a>`;
   $('#trayClear').onclick = () => { known.forEach(togglePick); drawTray(); document.dispatchEvent(new Event('picks')); };
 }
-/** The "Compare with my darts" switch. Put mineSwitch() in the page, then call bindMine(page). */
-export const mineSwitch = () => `<button class="chip" id="withMine" aria-pressed="${view.withMine}">Compare with my darts</button>`;
-export function bindMine(el) {
-  $('#withMine', el)?.addEventListener('click', () => {
-    const y = scrollY, x = $('.quick', el)?.scrollLeft;
-    toggleMine();
-    redraw();
-    scrollTo(0, y);
-    if (x) $('.quick', el).scrollLeft = x;
-    $('#withMine', el)?.focus({ preventScroll: true });
-  });
+/** The "Compare with our darts" switch. Put oursSwitch() in the page, then call bindOurs(page). */
+export const oursSwitch = () => `<button class="chip" id="withOurs" aria-pressed="${view.withOurs}">Compare with our darts</button>`;
+export function bindOurs(el) {
+  $('#withOurs', el)?.addEventListener('click', () => { toggleOurs(); stay(el, '#withOurs'); });
+}
+/** Redraws after a switch is tapped, without moving the page or losing the switch. */
+export function stay(el, button) {
+  const y = scrollY, x = $('.quick', el)?.scrollLeft;
+  redraw();
+  scrollTo(0, y);
+  if (x) $('.quick', el).scrollLeft = x;
+  $(button, el)?.focus({ preventScroll: true });
 }
 export function pick(id) {
   if (!togglePick(id)) toast(`You can compare up to ${MAX_PICKS} at once`);

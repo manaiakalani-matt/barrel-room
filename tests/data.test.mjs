@@ -11,7 +11,6 @@ const files = Object.keys(SHOPS).map((k) => read(`data/${k}.json`));
 const known = new Map([...darts, ...files.flatMap((s) => s.darts)].map((d) => [d.id, d]));
 const shops = files.map((s) => ({ ...s, darts: s.darts.map((d) => fill(d, (id) => known.get(id))) }));
 const profiles = Object.assign({}, ...['', ...Object.keys(SHOPS).map((k) => `${k}-`)].map((k) => read(`data/${k}profiles.json`)));
-const isTeam = (d) => d.id.startsWith('boys-'); // on The Boys Rack, so from any shop
 const everyDart = [...darts, ...shops.flatMap((s) => s.darts)];
 
 test('no photos in the public folder', () => assert.deepEqual(readdirSync(new URL('../assets', import.meta.url)), ['fonts']));
@@ -40,9 +39,9 @@ for (const d of everyDart) {
     const heavier = d.variants.filter((v) => v.length).sort((a, b) => a.weight - b.weight);
     heavier.slice(1).forEach((v, i) => assert.ok(v.length * v.diameter ** 2 >= heavier[i].length * heavier[i].diameter ** 2, 'heavier versions should be bigger'));
     if (d.shop) {
-      if (isTeam(d)) assert.match(d.shop.url, /^https:\/\//); else assert.match(d.shop.handle, /^[a-z0-9-]+$/);
+      assert.match(d.shop.handle, /^[a-z0-9-]+$/);
       // The owner doesn't want prices or stock in the app.
-      assert.deepEqual(Object.keys(d.shop), isTeam(d) ? ['name', 'url'] : ['handle']);
+      assert.deepEqual(Object.keys(d.shop), ['handle']);
       assert.ok(d.variants.every((v) => !('stock' in v)), 'no stock');
     }
     // Photos stay out of this public repo. Every barrel is drawn from its outline and colours.
@@ -64,9 +63,8 @@ for (const d of everyDart) {
   });
 }
 
-test('each shop shelf says where and when it was checked', () => shops.forEach(({ shop, darts: list }) => {
+test('each shop shelf says where and when it was checked', () => shops.forEach(({ shop }) => {
   assert.match(shop.checked, /^\d{4}-\d\d-\d\d$/);
-  if (list.every(isTeam)) return; // not a shop
   assert.ok(shop.name && shop.list && shop.path);
   assert.match(shop.url, /^https:\/\//);
 }));
@@ -80,7 +78,7 @@ test('the Target shelf is only tungsten darts with Swiss Points', () => {
   });
 });
 
-test('no maker\'s shelf has a dart that is already on the rack', () => {
+test('no maker\'s shelf has a dart that is already ours', () => {
   const owned = new Set(darts.map((d) => d.id));
   ['target', 'shot'].flatMap((k) => read(`data/${k}.json`).darts).forEach((d) => assert.ok(!owned.has(d.id.replace(/^(target|shot)-/, '')), d.id));
 });
@@ -105,7 +103,7 @@ test('a dart sold in two shops points at a full entry and sells weights it has',
   assert.ok(o && !o.same, `${d.id}: ${d.same} must be a full entry`);
   assert.ok(!profiles[d.id], 'it uses the outline of the original');
   assert.ok(d.weights.includes(d.weight) && d.weights.every((w) => o.variants.some((v) => v.weight === w && v.length)), d.id);
-  // Written for the owner's rack, so it would mention their other darts.
+  // Written for Our darts, so it would mention the others there.
   if (darts.includes(o)) assert.ok(d.summary, `${d.id} needs its own summary`);
   assert.ok(!distinct([d, o]).includes(d));
 }));

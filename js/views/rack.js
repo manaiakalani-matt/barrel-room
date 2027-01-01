@@ -1,5 +1,5 @@
 // The rack: every barrel zeroed on one ruler, all at the same scale. Every shelf uses this same code:
-// 'mine' (the owner's darts, #rack) and one for each entry in js/shops.js (#target, #shot...).
+// 'ours' (our own darts, #ours) and one for each entry in js/shops.js (#target, #shot...).
 import * as store from '../store.js';
 import { view, remember, filtersFor } from '../session.js';
 import { SHOPS } from '../shops.js';
@@ -8,9 +8,11 @@ import { barrel } from '../barrel.js';
 import { hasSize, mostSimilar } from '../geometry.js';
 import { lifeSize, isCalibrated, knownScreen } from '../scale.js';
 import { esc, field, num, safeUrl, shortName, $, $$, debounce, redraw } from '../util.js';
-import { openDialog, pick, ruler, mineSwitch, bindMine } from '../ui.js';
+import { openDialog, pick, ruler, oursSwitch, bindOurs } from '../ui.js';
 import { openEditor } from './edit.js';
 import { openCalibrate } from './calibrate.js';
+import { held } from '../grip.js';
+import { gripSwitch, bindGrip } from './grip.js';
 
 const QUICK = [
   ['My favourites', { fav: true }],
@@ -25,18 +27,18 @@ const same = (a, b) => JSON.stringify({ ...emptyFilters(), ...a, sort: 0, q: '' 
 const day = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' });
 const load = (shelf) => {
   const own = store.all();
-  if (shelf === 'mine') return own;
-  if (!view.withMine) return store.shop(shelf);
+  if (shelf === 'ours') return own;
+  if (!view.withOurs) return store.shop(shelf);
   return store.shop(shelf).map((d) => ({ ...d, match: mostSimilar(d, own, 1)[0] }));
 };
 
-export function render(el, shelf = 'mine') {
+export function render(el, shelf = 'ours') {
   const shop = SHOPS[shelf], info = store.shopInfo[shelf];
   const f = filtersFor(shelf);
   const quick = shop?.quick || QUICK;
   const darts = load(shelf);
   // Leave out orders that would do nothing here, such as grip for a shop that doesn't rate it.
-  const sorts = Object.entries(SORTS).filter(([k, s]) => (!s.on || s.on === (shop ? 'shop' : 'mine')) && (k === f.sort || k === 'rating' || darts.some((d) => s.by(d) != null)));
+  const sorts = Object.entries(SORTS).filter(([k, s]) => (!s.on || s.on === (shop ? 'shop' : 'ours')) && (k === f.sort || k === 'rating' || darts.some((d) => s.by(d) != null)));
   const narrow = innerWidth <= 820;
   const life = view.scale === 'life' || (view.scale === 'auto' && narrow);
   const sized = darts.filter(hasSize);
@@ -47,7 +49,7 @@ export function render(el, shelf = 'mine') {
   el.innerHTML = `
   <div class="rackhead">
     <div>${shop ? `<h1>${shop.title(darts.length)}</h1>
-    <p class="soft">${shop.intro}${view.withMine ? ' The % match is size and outline, not grip.' : ''}</p>` : `<h1>My rack: ${darts.length} darts</h1>
+    <p class="soft">${shop.intro}${view.withOurs ? ' The % match is size and outline, not grip.' : ''}</p>` : `<h1>Our darts: ${darts.length}</h1>
     <p class="soft">From ${num(Math.min(...lens))} to ${num(Math.max(...lens))} mm long, all drawn to one scale. Tap one for the full story, or + to compare.</p>`}</div>
     <div class="bar">
       <input class="find" id="q" type="search" placeholder="Search name, player, grip…" aria-label="Search" value="${esc(f.q)}">
@@ -55,7 +57,7 @@ export function render(el, shelf = 'mine') {
       <select id="sort" aria-label="Sort by">${sorts.map(([k, s]) => `<option value="${k}" ${k === f.sort ? 'selected' : ''}>${(k === 'list' && shop?.order) || s.label}</option>`).join('')}</select>
       <div class="seg" role="group" aria-label="Scale"><button data-scale="life" aria-pressed="${life}">Life size</button><button data-scale="fit" aria-pressed="${!life}">Enlarged</button></div>
     </div>
-    <div class="quick">${shop ? mineSwitch() : ''}${quick.map(([n, q], i) => `<button class="chip" data-quick="${i}" aria-pressed="${same(q, f)}">${n}</button>`).join('')}
+    <div class="quick">${shop ? oursSwitch() : ''}${gripSwitch()}${quick.map(([n, q], i) => `<button class="chip" data-quick="${i}" aria-pressed="${same(q, f)}">${n}</button>`).join('')}
       ${shop ? '' : '<button class="chip" id="add">+ Add a dart</button>'}${life ? '<button class="chip" id="cal">Check life size</button>' : ''}</div>
   </div>
   <div class="ruler" id="ruler"></div>
@@ -78,15 +80,15 @@ export function render(el, shelf = 'mine') {
     rows.innerHTML = list.map((d) => `
       <article class="row" style="${field(d)}">
         <a href="#dart-${esc(d.id)}" aria-label="${esc(d.brand)} ${esc(d.name)}, ${num(d.weight)} grams">
-          <div class="nm"><b>${esc(shortName(d))}</b><span>${esc(maker(d))}${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}${d.mine.fav ? ' ♥' : ''}</span>${d.match ? `<span class="match">${d.match.score}% like my ${esc(shortName(d.match.dart))}</span>` : ''}</div>
-          <div class="zone">${barrel(d, s, { lazy: true })}</div>
+          <div class="nm"><b>${esc(shortName(d))}</b><span>${esc(maker(d))}${d.shape ? `, ${esc(d.shape.toLowerCase())}` : ''}${d.mine.fav ? ' ♥' : ''}</span>${d.match ? `<span class="match">${d.match.score}% like our ${esc(shortName(d.match.dart))}</span>` : ''}</div>
+          <div class="zone">${held(barrel(d, s, { lazy: true }), d, s, narrow ? s * 4.2 + 11 : s * 4.5 + 17)}</div>
         </a>
         <div class="sp"><div class="long"><b>${num(d.length)}</b><span>mm long</span></div><div class="wide"><b>${num(d.diameter)}</b><span>mm wide</span></div><div class="wt"><b>${num(d.weight)}</b><span>g</span></div>
         ${narrow ? '' : pickBtn(d)}</div>${narrow ? pickBtn(d) : ''}
       </article>`).join('') || (darts.length ? '<div class="empty"><p>No darts match those filters.</p><button class="btn" id="clear">Clear filters</button></div>' : '<div class="empty"><p>No darts here at the moment.</p></div>');
     $('#clear', rows)?.addEventListener('click', () => { Object.assign(f, emptyFilters()); remember(); redraw(); });
     const off = list.length < darts.length ? `Showing ${list.length} of ${darts.length}.` : '';
-    if (shop && !shop.team) $('#count', el).innerHTML = `${off} Sizes and specs are from <a href="${esc(safeUrl(info.url) || '#')}" target="_blank" rel="noopener">${esc(info.name)}</a>, checked ${esc(day(info.checked))}. This page isn’t run by them.`;
+    if (shop) $('#count', el).innerHTML = `${off} Sizes and specs are from <a href="${esc(safeUrl(info.url) || '#')}" target="_blank" rel="noopener">${esc(info.name)}</a>, checked ${esc(day(info.checked))}. This page isn’t run by them.`;
     else $('#count', el).textContent = `${off} Sizes are the makers’ published figures, or retailers’ where the maker doesn’t list them.`.trim();
   }
   const pickBtn = (d) => { const on = view.picks.includes(d.id); return `<button class="pick" data-pick="${esc(d.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Add to'} comparison: ${esc(d.name)}">${on ? '✓' : '+'}</button>`; };
@@ -120,7 +122,8 @@ export function render(el, shelf = 'mine') {
       $('.quick', el).scrollLeft = x;
     };
   });
-  bindMine(el);
+  bindOurs(el);
+  bindGrip(el);
   $('#add', el)?.addEventListener('click', () => openEditor(null));
   $('#cal', el)?.addEventListener('click', () => openCalibrate(() => redraw()));
   return { resize: () => { if ((innerWidth <= 820) !== narrow) redraw(); else draw(); }, picks: draw };
@@ -131,7 +134,7 @@ function openFilters(shelf, done) {
   const darts = load(shelf);
   // A filter with only one possible answer is no use, such as Brand when every dart is from Shot.
   const facets = Object.entries(FACETS).map(([k, x]) => [k, x, facetCounts(darts, f, k)])
-    .filter(([k, x, o]) => (!x.on || (x.on === 'shop' && shelf !== 'mine')) && (o.length > 1 || f.facets[k]?.length)).map(([k, x]) => [k, x]);
+    .filter(([k, x, o]) => (!x.on || (x.on === 'shop' && shelf !== 'ours')) && (o.length > 1 || f.facets[k]?.length)).map(([k, x]) => [k, x]);
   const dlg = openDialog('Filters', '<div id="fbody" class="db" style="padding:0"></div>',
     '<button class="btn quiet" id="fclear">Clear all</button><button class="btn solid" id="fshow" data-close></button>');
   const count = () => { const n = apply(darts, f).length; $('#fshow', dlg).textContent = `Show ${n} ${n === 1 ? 'dart' : 'darts'}`; };
@@ -141,7 +144,7 @@ function openFilters(shelf, done) {
       ${Object.entries(RANGES).filter(([k]) => new Set(darts.map((d) => d[k]).filter(Boolean)).size > 1).map(([k, r]) => dual(k, r)).join('')}
       ${facets.map(([k, x]) => `<div class="facet"><h3>${x.label}</h3><div class="chips">${facetCounts(darts, f, k).map((o) =>
         `<button class="chip" data-f="${k}" data-v="${esc(o.value)}" aria-pressed="${o.on}" ${!o.count && !o.on ? 'disabled' : ''}>${esc(o.value)} <i>${o.count}</i></button>`).join('')}</div></div>`).join('')}
-      <div class="facet"><h3>${shelf === 'mine' ? 'Favourites' : 'Shortlist'}</h3><button class="chip" id="ffav" aria-pressed="${f.fav}">${shelf === 'mine' ? 'Only my favourites' : 'Only my shortlist'}</button></div>`;
+      <div class="facet"><h3>${shelf === 'ours' ? 'Favourites' : 'Shortlist'}</h3><button class="chip" id="ffav" aria-pressed="${f.fav}">${shelf === 'ours' ? 'Only my favourites' : 'Only my shortlist'}</button></div>`;
     $$('[data-f]', dlg).forEach((b) => {
       b.onclick = () => {
         const { f: k, v } = b.dataset;

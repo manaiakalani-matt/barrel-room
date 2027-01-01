@@ -1,6 +1,6 @@
 # The data
 
-`data/darts.json` holds the owner's darts. The other racks have a file each: see [The shop shelves](#the-shop-shelves). Lengths and diameters are in mm, weights in grams.
+`data/darts.json` holds our darts, from any maker or shop. The other racks have a file each: see [The shop shelves](#the-shop-shelves). Lengths and diameters are in mm, weights in grams.
 
 | Field | Notes |
 | --- | --- |
@@ -69,29 +69,23 @@ Balance and grip level are the shop's. `shape` follows the photo where the shop'
 
 Grip names, zones, finishes and summaries were written for this app from the photos and text.
 
-### What is on The Boys Rack
-
-`data/boys.json` holds darts the owner asks for by link, from any shop. It isn't a shop itself, so its `shop` has only `name` and `checked`, and each dart has `shop: { name, url }` instead of a handle. The maker's size still wins. Ids start `boys-`, and `listOrder` counts up from 2001.
-
-The One80 Night Hunter Silence uses One80's own size table, which gives 46 × 7.6 mm for both weights.
-
 ### Sold in two places
 
-47 of Dart Depot's 85 are already on My rack, Target or Shot. Their entries hold only what differs, and the app fills in the rest from the original, including its outline:
+47 of Dart Depot's 85 are already in Our darts, Target or Shot. Their entries hold only what differs, and the app fills in the rest from the original, including its outline:
 
 | Field | Meaning |
 | --- | --- |
 | `same` | The id of the original, which must be a full entry |
 | `weights` | The weights this shop sells. The sizes come from the original |
 | `weight` | The one shown first |
-| `summary`, `notes` | Only if the original's would be wrong or odd here. Darts from My rack always need a new `summary` |
+| `summary`, `notes` | Only if the original's would be wrong or odd here. Darts from Our darts always need a new `summary` |
 | `sources` | Added to the original's |
 
 ### What is on the Target shelf
 
 Every tungsten steel tip dart in Target's global store on 30 December 2026 whose page says it takes Swiss Points: 120 darts. Left out:
 
-- The nine Target darts already on My rack.
+- The nine Target darts already in Our darts.
 - Brass sets, and older darts with fixed or standard points (Gabriel Clemens G1 and Black, Taylor 9Five G4 and G5, Glen Durrant, Keane Barry, Danny Lauby, Danny Baggish).
 - The two Star Wars lightsaber sets, because their only photos are at an angle and can't be traced.
 - Taylor 9Five Gen 9, whose listing was unfinished, and the Marvel 100-piece set.

@@ -1,6 +1,6 @@
-// The shelves that can be browsed in the app. Each has its own tab (#target, #shot, #depot, #boys), its own data file
+// The shelves that can be browsed in the app. Each has its own tab (#target, #shot, #depot), its own data file
 // (data/<key>.json and data/<key>-profiles.json) and its own filters (view[key] in js/session.js).
-// `team` marks The Boys Rack, which isn't a shop: its darts come from anywhere, and each says where in its own `shop`.
+// Our own darts (#ours) aren't a shop: see store.all().
 // To add another: add an entry here (with its own map marker, see js/plot.js), the two data files, and a tab in index.html.
 export const SHOPS = {
   target: {
@@ -55,21 +55,10 @@ export const SHOPS = {
       ['Short, 47 mm or less', { ranges: { length: [0, 47] } }],
     ],
   },
-  boys: {
-    label: 'The Boys Rack',
-    short: 'Boys',
-    team: true,
-    whose: 'the boys’',
-    marker: 'stars',
-    title: (n) => `The Boys Rack: ${n} ${n === 1 ? 'dart' : 'darts'}`,
-    intro: 'The boys’ darts, from any maker or shop. All drawn to one scale.',
-    order: 'Order added',
-    quick: [],
-  },
 };
 
 /** Every rack as [key, name], for a row of buttons. The same order as the tabs. */
-export const RACKS = [['all', 'All'], ...Object.entries(SHOPS).map(([k, s]) => [k, s.short || s.label]), ['mine', 'Mine']];
+export const RACKS = [['all', 'All'], ...Object.entries(SHOPS).map(([k, s]) => [k, s.short || s.label]), ['ours', 'Ours']];
 
 /**
  * A shop can sell a dart that is already in the app. Its entry then has `same`, the id of that dart, and only what

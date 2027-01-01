@@ -45,7 +45,7 @@
           "sku": null
         }
       ],
-      "summary": "My own custom barrel: the same length, width and weight as the Bolide 02, with a rounder nose and square-cut rings.",
+      "summary": "A custom barrel: the same length, width and weight as the Bolide 02, with a rounder nose and square-cut rings.",
       "colour": {
         "field": "#2357c5",
         "ink": "#ffffff"
@@ -134,7 +134,7 @@
           "sku": "RDD3043"
         }
       ],
-      "summary": "The shortest barrel on my rack. A smooth torpedo that puts its weight up front, with my lightest grip.",
+      "summary": "Our shortest barrel. A smooth torpedo that puts its weight up front, with a very light grip.",
       "colour": {
         "field": "#17246b",
         "ink": "#ffffff"
@@ -351,7 +351,7 @@
           "sku": null
         }
       ],
-      "summary": "Joint slimmest on my rack. The pyramid grip has its corners rounded off, so it holds without biting.",
+      "summary": "Joint slimmest of our darts. The pyramid grip has its corners rounded off, so it holds without biting.",
       "colour": {
         "field": "#f7a400",
         "ink": "#171004"
@@ -1441,6 +1441,96 @@
           "name": "Premier Darts",
           "url": "https://premierdarts.co.uk/products/target-japan-black-marque-pw-2-0-sp-90-tungsten-steel-tip-darts",
           "covers": "Dimensions (they match), player background"
+        }
+      ]
+    },
+    {
+      "id": "boys-night-hunter-silence",
+      "listOrder": 16,
+      "brand": "One80",
+      "name": "Night Hunter Silence",
+      "shortName": "Night Hunter Silence",
+      "player": null,
+      "range": "Night Hunter",
+      "weight": 24,
+      "length": 46,
+      "diameter": 7.6,
+      "tungsten": 90,
+      "shape": "Torpedo",
+      "balance": "Front",
+      "nose": "Tapered",
+      "gripLevel": null,
+      "gripLevelSource": null,
+      "gripType": "Rings between smooth waves",
+      "gripFeatures": [
+        "Rings",
+        "Micro-rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Smooth cone, then eight fine rings up to the widest point"
+        },
+        {
+          "at": "Middle",
+          "what": "Wide smooth bands with thin cuts between them"
+        },
+        {
+          "at": "Rear",
+          "what": "Sets of rings split by smooth dips, then a smooth tail"
+        }
+      ],
+      "finish": "Black coating",
+      "finishGroup": "Black",
+      "point": {
+        "system": "Fixed",
+        "name": "Steel",
+        "length": null,
+        "colour": "Silver"
+      },
+      "stem": {
+        "name": "One80 Vice",
+        "length": null,
+        "colour": "Blue"
+      },
+      "flight": {
+        "name": "One80 Instinct",
+        "shape": "Not listed"
+      },
+      "thread": null,
+      "sku": "9526",
+      "variants": [
+        {
+          "weight": 22,
+          "length": 46,
+          "diameter": 7.6,
+          "sku": "9525"
+        },
+        {
+          "weight": 24,
+          "length": 46,
+          "diameter": 7.6,
+          "sku": "9526"
+        }
+      ],
+      "summary": "A short black torpedo that’s widest near the front, with rings and smooth dips down the back.",
+      "colour": {
+        "field": "#8ab6f2",
+        "ink": "#0d1520"
+      },
+      "notes": [
+        "One80 lists the same size for the 22g and 24g."
+      ],
+      "sources": [
+        {
+          "name": "One80",
+          "url": "https://www.one80dart.com/index.php?option=com_virtuemart&view=productdetails&virtuemart_product_id=1464&virtuemart_category_id=24&lang=en",
+          "covers": "Sizes, weights and product codes. Grip zones, stem and flight are described from its photos"
+        },
+        {
+          "name": "Shogun Darts",
+          "url": "https://shogundarts.com/store/one80-night-hunter-silence-90-tungsten-steel-tip-darts-24g",
+          "covers": "Tungsten, shape, balance and finish"
         }
       ]
     }

@@ -84,6 +84,21 @@ export function balancePoint(d) {
   return (mx / m / (d.profile.length - 1)) * d.length;
 }
 
+/**
+ * My grip. A finger is kept as `off`, its distance in mm behind the balance point (that is where people pick a dart up, so
+ * it carries over to a longer or shorter barrel), `v`, how far up or down the barrel its tip is (1 is the top edge, -1 the
+ * bottom), and `from`, the side it comes from (1 above, -1 below). `at` is mm from the nose and `y` is mm above the middle.
+ */
+export function fingerAt(d, at, y, from) {
+  const r = d.diameter / 2;
+  return { off: clamp(at, -6, d.length + 6) - balancePoint(d), v: clamp(y / r, -1, 1), from: y > r * 1.3 ? 1 : y < -r * 1.3 ? -1 : from };
+}
+/** Where saved fingers land on `d`: [{ key, at, y, from }]. They can be off the end of a short barrel. */
+export function gripOn(d, fingers) {
+  const b = balancePoint(d);
+  return Object.entries(fingers).map(([key, f]) => ({ key, at: b + f.off, y: (f.v * d.diameter) / 2, from: f.from }));
+}
+
 /** Length divided by diameter. Higher means slimmer. */
 export const slimness = (d) => (hasSize(d) ? d.length / d.diameter : null);
 
@@ -126,7 +141,7 @@ function closeness(a, b) {
 export function mostSimilar(d, all, n = 3, { anyWeight = false } = {}) {
   const each = (o) => (anyWeight && o.forSale ? [o, ...(o.variants || []).filter((v) => v.weight !== o.weight && hasSize(v)).map(({ weight, length, diameter }) => ({ ...o, weight, length, diameter }))] : [o]);
   return all
-    // A shop's copy of the same dart isn't "like" it. The owner's own one is worth showing.
+    // A shop's copy of the same dart isn't "like" it. Our own one is worth showing.
     .filter((o) => o.id !== d.id && hasSize(o) && !(o.forSale && (o.same || o.id) === (d.same || d.id)))
     .map((o) => each(o).map((dart) => ({ dart, close: closeness(d, dart) })).reduce((x, y) => (y.close > x.close ? y : x)))
     .filter((x) => x.close !== null)

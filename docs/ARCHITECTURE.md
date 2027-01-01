@@ -1,13 +1,13 @@
 # Architecture
 
 ```
-data/darts.json, target, shot, depot, boys ─┐
+data/darts.json, target, shot, depot ───────┐
 data/*profiles.json ────────────────────────┼─> store.js ──> dart objects ──> views/* ──> page
 personal records ───────────────────────────┘       ▲                            │
                                                     └──────── save() ────────────┘
 ```
 
-`store.all()` gives the owner's darts and `store.shop()` everyone else's. Each one is three layers merged:
+`store.all()` gives our darts and `store.shop()` everyone else's. Each one is three layers merged:
 
 1. the entry from its file in `data/`
 2. corrections made in the app (`specs`)

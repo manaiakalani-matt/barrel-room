@@ -3,7 +3,7 @@
 //
 // Library:  data/darts.json + data/profiles.json, read-only at runtime.
 // Shops:    data/<shop>.json + data/<shop>-profiles.json for each shop in js/shops.js. Those darts stay on
-//           the shop's shelf until the owner marks one as bought (`owned` in its personal record).
+//           the shop's shelf until someone marks one as bought (`owned` in its personal record).
 // Personal: one record per dart id, kept in two places:
 //   1. localStorage, always, so the app opens instantly and works on any host;
 //   2. the Claude artifact database (collection "mine"), when the page runs there. That copy is the
@@ -12,6 +12,7 @@ import { presetProfile } from './geometry.js';
 import { view } from './session.js';
 import { SHOPS, fill } from './shops.js';
 import { photosOf } from './locked.js';
+import { picture } from './util.js';
 
 const KEY = 'barrel-room:mine';
 const COLLECTION = 'mine';
@@ -38,7 +39,7 @@ function build(base, rec) {
   const d = { ...base, ...photosOf(base.same || base.id), ...(rec?.specs || {}) };
   d.mine = rec || {};
   d.forSale = !!base.shop && !rec?.owned;
-  d.shelf = d.forSale ? base.seller : 'mine';
+  d.shelf = d.forSale ? base.seller : 'ours';
   if (d.forSale) {
     // The weight being looked at. Each weight has its own published size.
     const v = base.variants.find((x) => x.weight === view.weights[base.id] && x.length);
@@ -51,7 +52,7 @@ function build(base, rec) {
   return d;
 }
 
-/** The owner's darts: the library, anything bought from the shop shelf, and darts added in the app. */
+/** Our darts: the library, anything bought from the shop shelf, and darts added in the app. */
 export function all() {
   const added = Object.entries(mine)
     .filter(([, r]) => r.added)
@@ -59,7 +60,7 @@ export function all() {
   const bought = forSale.filter((b) => mine[b.id]?.owned);
   return [...[...library, ...bought].map((b) => build(b, mine[b.id])), ...added];
 }
-/** Shop darts that the owner hasn't bought: one shop's, or every shop's if you don't say which. */
+/** Shop darts that aren't ours: one shop's, or every shop's if you don't say which. */
 export function shop(key) {
   return forSale.filter((b) => (!key || b.seller === key) && !mine[b.id]?.owned).map((b) => build(b, mine[b.id]));
 }
@@ -67,7 +68,7 @@ export function shop(key) {
 export const alsoAt = (d) => shop().filter((x) => x.id !== d.id && x.shelf !== d.shelf && (x.same || x.id) === (d.same || d.id));
 export const get = (id) => all().find((d) => d.id === id) || shop().find((d) => d.id === id);
 
-/** Move a shop dart onto the owner's rack at the weight being viewed, or put it back. */
+/** Move a shop dart to Our darts at the weight being viewed, or put it back. */
 export function setOwned(id, owned) {
   const { weight, length, diameter } = get(id);
   save(id, { owned, specs: owned ? { weight, length, diameter } : null });
@@ -161,10 +162,7 @@ export function removeAdded(id) {
 export const canStorePhotos = () => !!assets;
 
 async function shrink(file) {
-  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
-  const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
-  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  const c = await picture(file, 1800);
   const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.86));
   return { blob, w: c.width, h: c.height };
 }

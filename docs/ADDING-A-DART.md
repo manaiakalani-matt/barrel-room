@@ -2,7 +2,7 @@
 
 ## In the app
 
-Tap **+ Add a dart** on My rack, at the end of the row of quick filters. It is drawn as a generic outline for its shape, at its true size. These darts are personal records, not part of the library file.
+Tap **+ Add a dart** in Our darts, at the end of the row of quick filters. It is drawn as a generic outline for its shape, at its true size. These darts are personal records, not part of the library file.
 
 ## In the library, with a traced outline
 
@@ -18,11 +18,9 @@ Tap **+ Add a dart** on My rack, at the end of the row of quick filters. It is d
 ## On a shop shelf
 
 1. If the dart is already in the app, add only a `same` entry: see [Sold in two places](DATA.md#sold-in-two-places). Otherwise copy a full entry in that shop's file, such as `data/target.json`. Take the handle and weights from the shop's product page, and the sizes from the maker's page. If the maker lists none, use the shop's and add a note starting `Size:` that says so. The weight shown first must have a listed size. Leave out prices and stock.
-2. Add the product picture's address to `tools/image-sources.json`, and an entry with `"shelf": "target"`, `"shot"`, `"depot"` or `"boys"` to `tools/cutouts.json`. If there are words above or below the dart, `rows` leaves them out. If the barrel is at an angle, give `angle` in degrees instead of `crop` and `rotate`: the script keeps the biggest thing in the picture and turns it level.
+2. Add the product picture's address to `tools/image-sources.json`, and an entry with `"shelf": "target"`, `"shot"` or `"depot"` to `tools/cutouts.json`. If there are words above or below the dart, `rows` leaves them out. If the barrel is at an angle, give `angle` in degrees instead of `crop` and `rotate`: the script keeps the biggest thing in the picture and turns it level.
 3. Run `python3 tools/cutout.py <folder> <id>`. The outline and colours go in `data/<shop>-profiles.json`. The photo cut-out goes in `private/`, which git ignores. Do not commit it.
 4. Lock its photo with `npm run lock-photos`, as above.
 5. Run `npm test`.
-
-For The Boys Rack, see [What is on The Boys Rack](DATA.md#what-is-on-the-boys-rack).
 
 `npm run check-shops` lists new Shot and Dart Depot darts that aren't in the app yet. Target has to be done another way: see [DATA.md](DATA.md#refreshing-target).

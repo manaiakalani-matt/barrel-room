@@ -2,7 +2,7 @@
 import { balancePoint, slimness, hasSize } from './geometry.js';
 
 const uniq = (a) => [...new Set(a)];
-// A shop dart counts as every weight it comes in. An owned one is just the weight you have.
+// A shop dart counts as every weight it comes in. One of ours is just the weight we have.
 const weights = (d) => (d.forSale ? d.variants.map((v) => v.weight) : d.weight ? [d.weight] : []);
 
 // Each facet returns the list of values a dart has for it.
@@ -25,9 +25,9 @@ export const RANGES = {
 };
 
 export const SORTS = {
-  list: { label: 'My order', by: (d) => d.listOrder, dir: 1 },
-  alike: { label: 'Most like mine', on: 'shop', by: (d) => d.match?.score, dir: -1 },
-  fresh: { label: 'Least like mine', on: 'shop', by: (d) => d.match?.score, dir: 1 },
+  list: { label: 'Order added', by: (d) => d.listOrder, dir: 1 },
+  alike: { label: 'Most like ours', on: 'shop', by: (d) => d.match?.score, dir: -1 },
+  fresh: { label: 'Least like ours', on: 'shop', by: (d) => d.match?.score, dir: 1 },
   long: { label: 'Longest first', by: (d) => d.length, dir: -1 },
   short: { label: 'Shortest first', by: (d) => d.length, dir: 1 },
   fat: { label: 'Fattest first', by: (d) => d.diameter, dir: -1 },
@@ -35,7 +35,7 @@ export const SORTS = {
   heavy: { label: 'Heaviest first', by: (d) => d.weight, dir: -1 },
   front: { label: 'Most front-weighted', by: (d) => (hasSize(d) ? balancePoint(d) / d.length : null), dir: 1 },
   grippy: { label: 'Most grip first', by: (d) => d.gripLevel, dir: -1 },
-  rating: { label: 'My rating', on: 'mine', by: (d) => d.mine?.rating || null, dir: -1 },
+  rating: { label: 'My rating', on: 'ours', by: (d) => d.mine?.rating || null, dir: -1 },
   ratio: { label: 'Slimmest for its length', by: slimness, dir: -1 },
 };
 
