@@ -1533,6 +1533,107 @@
           "covers": "Tungsten, shape, balance and finish"
         }
       ]
+    },
+    {
+      "id": "zen-satori",
+      "listOrder": 17,
+      "brand": "Shot",
+      "name": "Zen Satori",
+      "range": "Zen",
+      "player": null,
+      "weight": 23,
+      "length": 49,
+      "diameter": 7.3,
+      "tungsten": 90,
+      "shape": "Missile",
+      "balance": "Centre",
+      "nose": "Tapered",
+      "gripLevel": 3,
+      "gripLevelSource": "Shot packaging",
+      "gripType": "Rings with square grooves",
+      "gripFeatures": [
+        "Rings"
+      ],
+      "gripZones": [
+        {
+          "at": "Front",
+          "what": "Stepped cone with five cuts, then a long smooth ramp"
+        },
+        {
+          "at": "Middle",
+          "what": "Pairs of raised rings with round scoops between them, and fine rings halfway"
+        },
+        {
+          "at": "Rear",
+          "what": "More rings, spaced wider apart, then a smooth tail"
+        }
+      ],
+      "finish": "Black titanium",
+      "finishGroup": "Black",
+      "thread": "2BA",
+      "sku": "ZSST-523",
+      "point": {
+        "system": "Fixed",
+        "name": "Standard",
+        "length": null,
+        "colour": "Black"
+      },
+      "stem": {
+        "name": "Shot Lock",
+        "length": null,
+        "colour": "Black"
+      },
+      "flight": {
+        "name": "Zen Satori",
+        "shape": "Small standard"
+      },
+      "variants": [
+        {
+          "weight": 23,
+          "length": 49,
+          "diameter": 7.3,
+          "sku": "ZSST-523"
+        },
+        {
+          "weight": 24,
+          "length": 52,
+          "diameter": 7.3,
+          "sku": "ZSST-524"
+        },
+        {
+          "weight": 25,
+          "length": 52,
+          "diameter": 7.4,
+          "sku": null
+        }
+      ],
+      "summary": "A black missile with a long stepped nose. Its rings have round scoops between them, and run almost the whole way back.",
+      "colour": {
+        "field": "#a3968f",
+        "ink": "#14100e"
+      },
+      "notes": [
+        "Size: from two retailers, who list the same. Shot’s own page for it is gone.",
+        "The photo’s proportions match the 24g, which is 3 mm longer, so this outline is squeezed to the 23g’s size.",
+        "The box says Shot Lock stems. One retailer lists Eagle Claw."
+      ],
+      "sources": [
+        {
+          "name": "Premier Darts",
+          "url": "https://premierdarts.co.uk/products/shot-zen-series-satori-90-tungsten-steel-tip-darts",
+          "covers": "Dimensions for every weight, grip, finish, and the photo of Shot’s box: tungsten, balance, grip rating, stems"
+        },
+        {
+          "name": "Arrowheadz",
+          "url": "https://arrowheadz.co.uk/products/shot-zen-satori-90-tungsten-darts",
+          "covers": "Dimensions for every weight, balance, grip rating, thread"
+        },
+        {
+          "name": "Canada Billiard",
+          "url": "https://canadabilliard.com/products/zen-satori-steel-tip-dart-set-90-tungsten-barrels",
+          "covers": "Shape, balance, flights, product code"
+        }
+      ]
     }
   ]
 }

@@ -12,6 +12,7 @@
   "black-marque-eclipse": {"src": "sky0", "crop": [0.82, 0.99], "rotate": -90, "nose": 155, "rear": 1595},
   "black-marque-pw2": {"src": "pw0", "crop": [0.83, 0.985], "rotate": -90, "nose": 183, "rear": 1390},
   "humphries-tx1-sp": {"src": "tx0", "crop": [0.8, 1.0], "rotate": -90, "nose": 190, "rear": 1693},
+  "zen-satori": {"src": "zen-satori.webp", "angle": -45.95, "threshold": 14, "nose": 179, "rear": 2508, "width": 1600},
   "zen-tanto": {"src": "tan0", "crop": [0.78, 0.98], "rotate": -90, "nose": 66, "rear": 1120},
   "kestrel": {"src": "kesa0", "crop": [0.555, 0.755], "rotate": -90, "nose": 0, "rear": 1600},
   "goodwin-gen1": {"src": "goodwin2", "crop": [0.2, 0.72], "rotate": 90, "threshold": 14, "nose": 1561, "rear": 4055, "width": 1600},
